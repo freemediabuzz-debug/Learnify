@@ -141,6 +141,45 @@ const LearnifyLogo = ({ variant = 'light', className = 'h-8 w-auto' }) => {
  * Note: Individual sampleVideoUrl fields are intentionally left empty ('')
  * so only verified channel/page URLs are used unless real sample embeds are supplied.
  */
+// Editorial portfolio labels, not official upload titles.
+const YOUTUBE_PORTFOLIO_LABELS = {
+  "sTq0ylHy6jQ": [
+    "Beyond Discovery — Documentary Editing Showcase",
+    "A portfolio example from our previous documentary channel work."
+  ],
+  "kF6NcK8Oa2U": [
+    "Beyond Discovery — Visual Storytelling Portfolio",
+    "Explore another published sample from the Beyond Discovery client project."
+  ],
+  "BVAOn6M0-Ek": [
+    "Beyond Discovery — Narrative Video Showcase",
+    "A third sample representing our previous client channel experience."
+  ],
+  "d1QRTQk5pAk": [
+    "Vintage Expose — Historical Video Showcase",
+    "Explore our historical media project through this published video sample."
+  ],
+  "JtXW-hzv1u0": [
+    "Vintage Expose — Archival Storytelling Portfolio",
+    "A second portfolio selection from the Vintage Expose channel."
+  ],
+  "kDdjCjRgL4k": [
+    "Vintage Expose — Documentary Production Showcase",
+    "Another published example from our historical storytelling portfolio."
+  ],
+  "xKUCyTu4za8": [
+    "Vintage Discovery — Cinematic Documentary Portfolio",
+    "Explore a published selection from our Vintage Discovery media project."
+  ],
+  "2YEclnhuzkA": [
+    "Vintage Discovery — Narrative Editing Showcase",
+    "A second video selection from the Vintage Discovery portfolio."
+  ],
+  "9S9om0Fm2zE": [
+    "Vintage Discovery — Visual Production Showcase",
+    "Discover another published sample from the Vintage Discovery channel."
+  ]
+};
 const PORTFOLIO_PROJECTS = [
   {
     id: 'beyond-discovery',
@@ -201,8 +240,8 @@ const PORTFOLIO_PROJECTS = [
 ].flatMap(project => project.samples.map((id, index) => ({
   ...project,
   id: project.id + '-' + (index + 1),
-  title: ({'1Ea9ggpsPJ':'Prince William’s Coronation Plans — Royal Future','1CbboFEn7x':'King Charles and Princess Catherine — The Truth Behind the Viral Crowning Rumors','1GEhx2P9Cm':'Princess Diana’s Legacy Returns to the Spotlight'})[id] || project.title + ' — Sample ' + (index + 1),
-  summary: ({'1Ea9ggpsPJ':'Royal history and coronation-themed Facebook video sample.','1CbboFEn7x':'Royal commentary video sample exploring Catherine’s future and crowning rumors.','1GEhx2P9Cm':'Princess Diana legacy video sample for Facebook audiences.'})[id] || project.summary,
+  title: YOUTUBE_PORTFOLIO_LABELS[id]?.[0] || ({'1Ea9ggpsPJ':'Prince William’s Coronation Plans — Royal Future','1CbboFEn7x':'King Charles and Princess Catherine — The Truth Behind the Viral Crowning Rumors','1GEhx2P9Cm':'Princess Diana’s Legacy Returns to the Spotlight'})[id] || project.title + ' — Sample ' + (index + 1),
+  summary: YOUTUBE_PORTFOLIO_LABELS[id]?.[1] || ({'1Ea9ggpsPJ':'Royal history and coronation-themed Facebook video sample.','1CbboFEn7x':'Royal commentary video sample exploring Catherine’s future and crowning rumors.','1GEhx2P9Cm':'Princess Diana legacy video sample for Facebook audiences.'})[id] || project.summary,
   number: project.number + '.' + (index + 1),
   url: project.platform === 'YouTube' ? 'https://www.youtube.com/watch?v=' + id : 'https://www.facebook.com/reel/' + ({'1Ea9ggpsPJ':'2460008961198790','1CbboFEn7x':'2302885823613619','1GEhx2P9Cm':'1162836062950201'})[id] + '/',
   sampleVideoUrl: project.platform === 'YouTube' ? 'https://www.youtube-nocookie.com/embed/' + id : 'https://www.facebook.com/plugins/video.php?height=314&href=' + encodeURIComponent('https://www.facebook.com/reel/' + ({'1Ea9ggpsPJ':'2460008961198790','1CbboFEn7x':'2302885823613619','1GEhx2P9Cm':'1162836062950201'})[id] + '/') + '&show_text=false&width=560&t=0',
