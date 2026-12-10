@@ -204,7 +204,7 @@ const PORTFOLIO_PROJECTS = [
   number: project.number + '.' + (index + 1),
   url: project.platform === 'YouTube' ? 'https://www.youtube.com/watch?v=' + id : 'https://www.facebook.com/share/v/' + id + '/',
   sampleVideoUrl: project.platform === 'YouTube' ? 'https://www.youtube-nocookie.com/embed/' + id : 'https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent('https://www.facebook.com/share/v/' + id + '/') + '&show_text=false&width=500',
-  thumbnail: project.platform === 'YouTube' ? 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg' : ''
+  thumbnail: project.platform === 'YouTube' ? 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg' : import.meta.env.BASE_URL + 'portfolio/' + id + '.webp'
 })));
 
 /**
