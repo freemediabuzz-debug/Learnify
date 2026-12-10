@@ -1878,6 +1878,24 @@ export default function App() {
               </div>
             </div>
 
+            {portfolioFilter === 'All Projects' && (
+              <div className="mt-10 rounded-2xl border border-[#333333] bg-[#1A1A1A] p-5 sm:p-6">
+                <h3 className="text-xl font-bold text-white">Featured Projects</h3>
+                <p className="mt-1 text-sm text-[#A3A3A3]">Explore selected examples across our media projects.</p>
+                <div className="mt-4 grid gap-4 sm:grid-cols-3">
+                  {[PORTFOLIO_PROJECTS[0], PORTFOLIO_PROJECTS[6], PORTFOLIO_PROJECTS[9]].map(project => (
+                    <button key={project.id} type="button" onClick={() => setSelectedProject(project)} className="group overflow-hidden rounded-xl border border-[#333333] text-left hover:border-[#FF8500] focus-visible:ring-2 focus-visible:ring-[#FF8500]">
+                      <div className="relative aspect-video bg-[#242424]">
+                        <img src={project.thumbnail} alt="" loading="lazy" decoding="async" onError={e => { e.currentTarget.hidden = true; }} className="absolute inset-0 h-full w-full object-cover" />
+                        <span className="absolute inset-0 flex items-center justify-center"><span className="rounded-full bg-[#FF8500] p-3 text-[#121212]"><Play className="h-5 w-5 fill-current" /></span></span>
+                      </div>
+                      <span className="block p-3 text-sm font-semibold text-white">{project.title}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+            <p className="mt-6 text-sm text-[#A3A3A3]" aria-live="polite">{filteredProjects.length} projects</p>
             {/* Responsive Portfolio Grid */}
             <div className="mt-10 grid gap-6 sm:grid-cols-2">
               {filteredProjects.map((project) => (
@@ -1888,7 +1906,7 @@ export default function App() {
                   <div>
                     <button type="button" onClick={() => setSelectedProject(project)} aria-label={`Preview ${project.title}`} className="relative block aspect-video w-full overflow-hidden border-b border-[#333333] bg-[#242424] text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#FF8500] focus-visible:outline-offset-[-3px]">
                       <span className="absolute inset-0 flex items-center justify-center text-sm text-[#D4D4D4]">Video preview</span>
-                      {project.thumbnail && <img src={project.thumbnail} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={e => { e.currentTarget.hidden = true; }} className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 motion-safe:group-hover:scale-105" />}
+                      {project.thumbnail && <img src={project.thumbnail} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={e => { e.currentTarget.hidden = true; }} className="absolute inset-0 h-full w-full object-cover opacity-0 transition duration-300 motion-safe:group-hover:scale-105" onLoad={e => { e.currentTarget.classList.remove('opacity-0'); }} />}
                       <span className="absolute left-3 top-3 rounded-full bg-[#121212]/90 px-3 py-1 text-xs font-semibold text-white">{project.category}</span>
                       <span className="absolute right-3 top-3 rounded-full bg-[#121212]/90 px-3 py-1 text-xs font-medium text-white">{project.platform}</span>
                       <span className="absolute inset-0 flex items-center justify-center"><span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#FF8500] text-[#121212] shadow-lg transition group-hover:bg-[#ff9624]"><Play className="ml-0.5 h-6 w-6 fill-current" /></span></span>
