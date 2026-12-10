@@ -49,6 +49,7 @@ import {
 const GA4_ID = 'G-MY9WDN4FBS'; // Set verified Google Analytics measurement ID here.
 const trackEvent = (name, params = {}) => { if (typeof window.gtag === 'function' && window.localStorage.getItem('learnify_analytics') === 'yes') window.gtag('event', name, params); };
 const AnalyticsPreferences = () => {
+  const [expanded, setExpanded] = useState(false);
   const [choice, setChoice] = useState(() => localStorage.getItem('learnify_analytics') || '');
   useEffect(() => {
     if (!/^G-[A-Z0-9]+$/.test(GA4_ID)) return;
@@ -65,7 +66,13 @@ const AnalyticsPreferences = () => {
   }, [choice]);
   const choose = value => { localStorage.setItem('learnify_analytics',value); setChoice(value); };
   if (!GA4_ID) return null;
-  return <aside className="fixed bottom-20 left-4 z-40 max-w-xs rounded-xl border bg-white p-4 text-sm shadow-lg" aria-label="Analytics preferences">{choice ? <button type="button" onClick={()=>choose('')} className="underline">Analytics preferences</button> : <><p>Allow optional analytics to help improve our website?</p><div className="mt-3 flex gap-3"><button type="button" onClick={()=>choose('yes')} className="rounded bg-[#FF8500] px-3 py-2 font-bold">Allow</button><button type="button" onClick={()=>choose('no')} className="rounded border px-3 py-2">Decline</button></div></>}</aside>;
+  return <div className="text-xs text-[#A3A3A3]">
+    <button type="button" aria-expanded={expanded} aria-controls="analytics-preferences-panel" onClick={()=>setExpanded(v=>!v)} className="min-h-[36px] transition hover:text-[#FF8500] focus:underline">Privacy &amp; Analytics Preferences</button>
+    {expanded && <div id="analytics-preferences-panel" className="mt-2 max-w-sm rounded-lg border border-[#444] p-3">
+      <p>Optional analytics help us improve the website. Current setting: {choice === 'yes' ? 'Allowed' : 'Not allowed'}.</p>
+      <div className="mt-3 flex gap-3"><button type="button" onClick={()=>{choose('yes');setExpanded(false);}} className="rounded bg-[#FF8500] px-3 py-2 font-bold text-[#121212]">Allow</button><button type="button" onClick={()=>{choose('no');setExpanded(false);}} className="rounded border border-[#777] px-3 py-2 text-white">Decline</button></div>
+    </div>}
+  </div>;
 };
 const localToday = () => {
   const d = new Date();
@@ -1254,7 +1261,6 @@ export default function App() {
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-white text-[#121212] antialiased selection:bg-[#FF8500] selection:text-[#121212]">
-      <AnalyticsPreferences />
       {/* Google Fonts Import for Poppins (Headings) & Inter (Body) */}
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap');
@@ -3226,6 +3232,7 @@ export default function App() {
               >
                 Terms of Service
               </button>
+              <AnalyticsPreferences />
             </div>
           </div>
         </div>
