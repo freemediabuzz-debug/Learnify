@@ -45,6 +45,11 @@ import {
  * Centralized configuration so agency details, domain settings, and optional
  * approved sample video URLs can be updated cleanly in one place.
  */
+const localToday = () => {
+  const d = new Date();
+  return [d.getFullYear(), String(d.getMonth()+1).padStart(2,'0'), String(d.getDate()).padStart(2,'0')].join('-');
+};
+const QUOTE_LIMITS = { fullName: 100, email: 254, channelName: 150, channelUrl: 500, projectDescription: 3000 };
 const SITE_CONFIG = {
   brandName: 'Learnify',
   registeredName: 'Learnify Computer Center',
@@ -1083,6 +1088,12 @@ export default function App() {
   // Validate Quote Request Form
   const validateQuoteForm = () => {
     const errors = {};
+    for (const [field, limit] of Object.entries(QUOTE_LIMITS)) {
+      if (formData[field].length > limit) errors[field] = 'Maximum ' + limit + ' characters.';
+    }
+    if (formData.preferredDeliveryDate && (!/^\d{4}-\d{2}-\d{2}$/.test(formData.preferredDeliveryDate) || formData.preferredDeliveryDate < localToday())) {
+      errors.preferredDeliveryDate = 'Please choose today or a future delivery date.';
+    }
     if (!formData.fullName.trim()) {
       errors.fullName = 'Please enter your full name.';
     }
@@ -1096,12 +1107,12 @@ export default function App() {
       errors.channelName = 'Please enter your company or YouTube channel name.';
     }
     const dur = Number(formData.duration);
-    if (!Number.isFinite(dur) || dur <= 0) {
-      errors.duration = 'Please enter a valid positive video duration in minutes.';
+    if (!Number.isFinite(dur) || dur < 0.5 || dur > 600) {
+      errors.duration = 'Please enter a duration between 0.5 and 600 minutes.';
     }
     const qty = Number(formData.numberOfVideos);
-    if (!Number.isSafeInteger(qty) || qty < 1) {
-      errors.numberOfVideos = 'Please enter at least 1 video.';
+    if (!Number.isSafeInteger(qty) || qty < 1 || qty > 100) {
+      errors.numberOfVideos = 'Please enter between 1 and 100 videos.';
     }
     if (!formData.projectDescription.trim()) {
       errors.projectDescription = 'Please briefly describe your video project requirements.';
@@ -2361,6 +2372,15 @@ export default function App() {
         {/* ===================================================================
             16. OUR TEAM SECTION (FOUNDER PROMINENT + 4 TEAM MEMBERS)
            =================================================================== */}
+        <section aria-labelledby="trust-heading" className="bg-[#121212] px-6 py-12 text-white">
+          <div className="mx-auto max-w-6xl">
+            <h2 id="trust-heading" className="text-2xl font-bold">Work with Learnify with confidence</h2>
+            <div className="mt-6 grid gap-4 sm:grid-cols-3">
+              {[[ShieldCheck, 'Established in 2023', 'A dedicated video editing agency based in Bangladesh.'], [Users, 'Five-person editing team', 'Collaborate with our founder and editing specialists.'], [MessageSquare, 'Direct communication', 'Discuss your scope, pricing and delivery expectations before starting.']].map(([Icon, title, copy]) => <article key={title} className="rounded-xl border border-[#333333] p-5"><Icon className="mb-3 h-6 w-6 text-[#FF8500]" /><h3 className="font-bold">{title}</h3><p className="mt-2 text-sm text-[#D4D4D4]">{copy}</p></article>)}
+            </div>
+            <button type="button" onClick={() => scrollToSection('contact')} className="mt-6 rounded-xl bg-[#FF8500] px-5 py-3 font-bold text-[#121212]">Discuss Your Project</button>
+          </div>
+        </section>
         <section id="team" className="bg-white py-16 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-2xl text-center">
@@ -2698,6 +2718,7 @@ export default function App() {
                       </label>
                       <input
                         id="quote-fullName"
+                        maxLength={100}
                         type="text"
                         required
                         value={formData.fullName}
@@ -2723,6 +2744,7 @@ export default function App() {
                       </label>
                       <input
                         id="quote-email"
+                        maxLength={254}
                         type="email"
                         required
                         value={formData.email}
@@ -2748,6 +2770,7 @@ export default function App() {
                       </label>
                       <input
                         id="quote-channelName"
+                        maxLength={150}
                         type="text"
                         required
                         value={formData.channelName}
@@ -2773,6 +2796,7 @@ export default function App() {
                       </label>
                       <input
                         id="quote-channelUrl"
+                        maxLength={500}
                         type="url"
                         value={formData.channelUrl}
                         onChange={(e) => handleFormChange('channelUrl', e.target.value)}
@@ -2814,6 +2838,7 @@ export default function App() {
                       </label>
                       <input
                         id="quote-duration"
+                        max="600"
                         type="number"
                         min="0.5"
                         step="0.5"
@@ -2840,6 +2865,7 @@ export default function App() {
                       </label>
                       <input
                         id="quote-numberOfVideos"
+                        max="100"
                         type="number"
                         min="1"
                         step="1"
@@ -2866,6 +2892,8 @@ export default function App() {
                       </label>
                       <input
                         id="quote-deliveryDate"
+                        min={localToday()}
+                        aria-invalid={Boolean(formErrors.preferredDeliveryDate)}
                         type="date"
                         value={formData.preferredDeliveryDate}
                         onChange={(e) => handleFormChange('preferredDeliveryDate', e.target.value)}
@@ -2873,6 +2901,7 @@ export default function App() {
                       />
                     </div>
 
+                    {formErrors.preferredDeliveryDate && <p role="alert" className="text-xs text-red-600">{formErrors.preferredDeliveryDate}</p>}
                     {/* Project Description */}
                     <div className="sm:col-span-2">
                       <label
@@ -2883,6 +2912,7 @@ export default function App() {
                       </label>
                       <textarea
                         id="quote-projectDescription"
+                        maxLength={3000}
                         rows={4}
                         required
                         value={formData.projectDescription}
