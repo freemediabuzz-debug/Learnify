@@ -855,6 +855,9 @@ export default function App() {
   // Portfolio Filter & Modal State
   const [portfolioFilter, setPortfolioFilter] = useState('All Projects');
   const [selectedProject, setSelectedProject] = useState(null);
+  const [teamId, setTeamId] = useState(null);
+  const TEAM_ID_FILES = {"SA":"Shiam.pdf","MY":"younos.pdf","MM":"Maruf.pdf","AH":"Abir.pdf","ME":"emran.pdf"};
+  const openTeamId = person => { setTeamId(person); document.getElementById('team-id-dialog').showModal(); };
 
   // Interactive Price Calculator State
   const [calcPackage, setCalcPackage] = useState('Complete Video Production');
@@ -2405,7 +2408,8 @@ export default function App() {
             {TEAM_MEMBERS.filter((m) => m.isFounder).map((founder) => (
               <div
                 key={founder.name}
-                className="mx-auto mt-10 max-w-3xl rounded-2xl border-2 border-[#FF8500]/40 bg-[#121212] p-6 text-white shadow-lg sm:p-8"
+                role="button" tabIndex={0} aria-label={'View company ID card for ' + founder.name} onClick={() => openTeamId(founder)} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openTeamId(founder); } }}
+                className="cursor-pointer focus-visible:ring-2 focus-visible:ring-orange-500 mx-auto mt-10 max-w-3xl rounded-2xl border-2 border-[#FF8500]/40 bg-[#121212] p-6 text-white shadow-lg sm:p-8"
               >
                 <div className="flex flex-col items-center gap-6 text-center sm:flex-row sm:text-left">
                   <div
@@ -2422,7 +2426,7 @@ export default function App() {
                     <p className="mt-2 text-xs text-[#A3A3A3]">
                       Leading creative direction, quality control, and international client
                       production workflows at Learnify.
-                    </p>
+                    </p><span className="mt-3 inline-block text-sm font-semibold underline text-[#FF8500]">View Company ID Card</span>
                   </div>
                 </div>
               </div>
@@ -2433,7 +2437,8 @@ export default function App() {
               {TEAM_MEMBERS.filter((m) => !m.isFounder).map((member) => (
                 <div
                   key={member.name}
-                  className="flex flex-col items-center rounded-2xl border border-[#E5E5E5] bg-[#F7F7F7] p-6 text-center transition hover:border-[#FF8500]/60 hover:bg-white hover:shadow-sm"
+                role="button" tabIndex={0} aria-label={'View company ID card for ' + member.name} onClick={() => openTeamId(member)} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openTeamId(member); } }}
+                  className="cursor-pointer focus-visible:ring-2 focus-visible:ring-orange-500 flex flex-col items-center rounded-2xl border border-[#E5E5E5] bg-[#F7F7F7] p-6 text-center transition hover:border-[#FF8500]/60 hover:bg-white hover:shadow-sm"
                 >
                   <div
                     className="relative flex aspect-[4/5] w-full max-w-[220px] items-center justify-center rounded-2xl border border-[#D4D4D4] bg-white font-heading text-lg font-bold text-[#121212]"
@@ -2441,12 +2446,12 @@ export default function App() {
                     <span>{member.initials}</span><img src={member.photo} alt={member.name} loading="lazy" className="absolute inset-0 h-full w-full rounded-2xl object-cover object-center" onError={e => { e.currentTarget.style.display = 'none'; }} />
                   </div>
                   <h3 className="mt-4 text-lg font-bold text-[#121212]">{member.name}</h3>
-                  <p className="mt-1 text-sm font-semibold text-[#D96B00]">{member.role}</p>
+                  <p className="mt-1 text-sm font-semibold text-[#D96B00]">{member.role}</p><span className="mt-3 text-xs font-semibold underline text-[#D96B00]">View Company ID Card</span>
                 </div>
               ))}
             </div>
           </div>
-        </section>
+        <dialog id="team-id-dialog" aria-labelledby="team-id-title" className="fixed inset-0 m-auto w-[94vw] max-w-3xl rounded-2xl bg-[#121212] p-4 text-white backdrop:bg-black/75" onClick={e => { if(e.target === e.currentTarget) e.currentTarget.close(); }}><div className="flex items-center justify-between gap-3"><h2 id="team-id-title" className="text-lg font-bold">{teamId?.name} — Company ID Card</h2><button type="button" autoFocus onClick={() => document.getElementById('team-id-dialog').close()} className="rounded-lg border border-white/40 px-4 py-2">Close</button></div>{teamId && <><p className="my-3 text-sm text-gray-300">Front and back are included in the two-page PDF. Scroll to see both sides.</p><iframe title={teamId.name + ' company ID card'} src={import.meta.env.BASE_URL + 'team/ids/' + TEAM_ID_FILES[teamId.initials]} className="h-[65vh] w-full rounded-lg bg-white" /><a className="mt-3 inline-block text-sm text-[#FF8500] underline" target="_blank" rel="noopener noreferrer" href={import.meta.env.BASE_URL + 'team/ids/' + TEAM_ID_FILES[teamId.initials]}>Open ID card in a new tab</a></>}</dialog></section>
 
         {/* ===================================================================
             17. OUR WORKING PROCESS (HORIZONTAL DESKTOP / VERTICAL MOBILE)
