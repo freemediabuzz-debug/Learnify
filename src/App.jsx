@@ -69,6 +69,7 @@ const SITE_CONFIG = {
    * Leave empty string '' unless a verified showreel video URL (YouTube embed or MP4) is supplied.
    * Per brand guidelines, the "Watch Our Showreel" button only renders when a real URL is configured.
    */
+  // Paste only the src URL from the official Facebook video iframe here.
   showreelVideoUrl: '',
   domainPlaceholder: 'https://your-configured-learnify-domain.com'
 };
@@ -1367,18 +1368,9 @@ export default function App() {
                     Explore Our Work
                   </button>
 
-                  {/* Showreel button renders ONLY when a real showreel URL is configured */}
-                  {SITE_CONFIG.showreelVideoUrl && (
-                    <a
-                      href={SITE_CONFIG.showreelVideoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold text-[#D4D4D4] transition hover:text-[#FF8500]"
-                    >
-                      <Play className="h-4 w-4 fill-current" />
-                      Watch Our Showreel
-                    </a>
-                  )}
+                  <a href="#showreel" className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold text-[#D4D4D4] transition hover:text-[#FF8500]">
+                    <Play className="h-4 w-4 fill-current" /> Watch Our Showreel
+                  </a>
                 </div>
 
                 {/* Verified Hero Trust Indicators */}
@@ -1896,6 +1888,21 @@ export default function App() {
               </div>
             )}
             <p className="mt-6 text-sm text-[#A3A3A3]" aria-live="polite">{filteredProjects.length} projects</p>
+            <section id="showreel" aria-labelledby="showreel-title" className="mt-10 scroll-mt-24 rounded-2xl border border-[#333333] bg-[#1A1A1A] p-5 sm:p-8">
+              <h3 id="showreel-title" className="text-2xl font-bold text-white">Learnify Showreel</h3>
+              <p className="mt-2 text-sm text-[#A3A3A3]">Discover our video editing and production style.</p>
+              <div className="mx-auto mt-5 aspect-video max-w-4xl overflow-hidden rounded-xl border border-[#333333] bg-[#121212]">
+                {SITE_CONFIG.showreelVideoUrl.startsWith('https://www.facebook.com/plugins/video.php?') ? (
+                  <iframe src={SITE_CONFIG.showreelVideoUrl} title="Learnify professional video editing showreel" className="h-full w-full border-0" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share; fullscreen" allowFullScreen />
+                ) : (
+                  <div className="flex h-full flex-col items-center justify-center gap-3 p-5 text-center">
+                    <Film className="h-10 w-10 text-[#FF8500]" />
+                    <p className="font-semibold text-white">Showreel coming soon</p>
+                    <a href={SITE_CONFIG.drivePortfolioUrl} target="_blank" rel="noopener noreferrer" className="text-sm text-[#FF8500] underline">Explore our existing video samples</a>
+                  </div>
+                )}
+              </div>
+            </section>
             {/* Responsive Portfolio Grid */}
             <div className="mt-10 grid gap-6 sm:grid-cols-2">
               {filteredProjects.map((project) => (
