@@ -383,6 +383,7 @@ const TEAM_MEMBERS = [
     role: 'Founder & Company Owner',
     experience: '5 years of professional video editing experience',
     initials: 'SA',
+    photo: import.meta.env.BASE_URL + 'team/founder.jpeg',
     isFounder: true
   },
   {
@@ -390,6 +391,7 @@ const TEAM_MEMBERS = [
     role: 'Senior Editor',
     experience: null,
     initials: 'MY',
+    photo: import.meta.env.BASE_URL + 'team/younos.jpg',
     isFounder: false
   },
   {
@@ -397,6 +399,7 @@ const TEAM_MEMBERS = [
     role: 'Pro Editor',
     experience: null,
     initials: 'MM',
+    photo: import.meta.env.BASE_URL + 'team/maruf.jpg',
     isFounder: false
   },
   {
@@ -404,6 +407,7 @@ const TEAM_MEMBERS = [
     role: 'Video Editor',
     experience: null,
     initials: 'AH',
+    photo: import.meta.env.BASE_URL + 'team/abir.jpg',
     isFounder: false
   },
   {
@@ -411,6 +415,7 @@ const TEAM_MEMBERS = [
     role: 'Video Editor',
     experience: null,
     initials: 'ME',
+    photo: import.meta.env.BASE_URL + 'team/emran.jpg',
     isFounder: false
   }
 ];
@@ -2404,10 +2409,9 @@ export default function App() {
               >
                 <div className="flex flex-col items-center gap-6 text-center sm:flex-row sm:text-left">
                   <div
-                    aria-hidden="true"
-                    className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl border border-[#FF8500]/40 bg-[#242424] font-heading text-2xl font-extrabold text-[#FF8500] sm:h-24 sm:w-24"
+                    className="relative flex h-40 w-40 shrink-0 items-center justify-center rounded-2xl border border-[#FF8500]/40 bg-[#242424] font-heading text-2xl font-extrabold text-[#FF8500] sm:h-48 sm:w-48"
                   >
-                    {founder.initials}
+                    <span>{founder.initials}</span><img src={founder.photo} alt={founder.name} loading="lazy" className="absolute inset-0 h-full w-full rounded-2xl object-cover object-[43%_35%]" onError={e => { e.currentTarget.style.display = 'none'; }} />
                   </div>
                   <div>
                     <span className="inline-block rounded-full bg-[#FF8500] px-3 py-1 text-xs font-bold text-[#121212]">
@@ -2432,10 +2436,9 @@ export default function App() {
                   className="flex flex-col items-center rounded-2xl border border-[#E5E5E5] bg-[#F7F7F7] p-6 text-center transition hover:border-[#FF8500]/60 hover:bg-white hover:shadow-sm"
                 >
                   <div
-                    aria-hidden="true"
-                    className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[#D4D4D4] bg-white font-heading text-lg font-bold text-[#121212]"
+                    className="relative flex aspect-[4/5] w-full max-w-[220px] items-center justify-center rounded-2xl border border-[#D4D4D4] bg-white font-heading text-lg font-bold text-[#121212]"
                   >
-                    {member.initials}
+                    <span>{member.initials}</span><img src={member.photo} alt={member.name} loading="lazy" className="absolute inset-0 h-full w-full rounded-2xl object-cover object-center" onError={e => { e.currentTarget.style.display = 'none'; }} />
                   </div>
                   <h3 className="mt-4 text-lg font-bold text-[#121212]">{member.name}</h3>
                   <p className="mt-1 text-sm font-semibold text-[#D96B00]">{member.role}</p>
