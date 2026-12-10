@@ -46,7 +46,7 @@ import {
  * approved sample video URLs can be updated cleanly in one place.
  */
 // Optional analytics: no tracking until visitor opts in.
-const GA4_ID = ''; // Set verified Google Analytics measurement ID here.
+const GA4_ID = 'G-MY9WDN4FBS'; // Set verified Google Analytics measurement ID here.
 const trackEvent = (name, params = {}) => { if (typeof window.gtag === 'function' && window.localStorage.getItem('learnify_analytics') === 'yes') window.gtag('event', name, params); };
 const AnalyticsPreferences = () => {
   const [choice, setChoice] = useState(() => localStorage.getItem('learnify_analytics') || '');
