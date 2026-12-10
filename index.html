@@ -933,12 +933,12 @@ export default function App() {
   // Real-Time Interactive Price Calculator Computation & Validation
   const calculatorSummary = useMemo(() => {
     const rate = calcPackage === 'Complete Video Production' ? 2 : 1;
-    const parsedDuration = parseFloat(calcDuration);
+    const parsedDuration = Number(calcDuration);
     const parsedVideos = Number(calcVideos);
 
     const isDurationValid = Number.isFinite(parsedDuration) && parsedDuration > 0;
     const isVideosValid =
-      Number.isFinite(parsedVideos) && Number.isInteger(parsedVideos) && parsedVideos >= 1;
+      Number.isSafeInteger(parsedVideos) && parsedVideos >= 1;
 
     const safeDuration = isDurationValid ? parsedDuration : 0;
     const safeVideos = isVideosValid ? parsedVideos : 0;
@@ -1024,12 +1024,12 @@ export default function App() {
     if (!formData.channelName.trim()) {
       errors.channelName = 'Please enter your company or YouTube channel name.';
     }
-    const dur = parseFloat(formData.duration);
-    if (Number.isNaN(dur) || dur <= 0) {
+    const dur = Number(formData.duration);
+    if (!Number.isFinite(dur) || dur <= 0) {
       errors.duration = 'Please enter a valid positive video duration in minutes.';
     }
-    const qty = parseInt(formData.numberOfVideos, 10);
-    if (Number.isNaN(qty) || qty < 1) {
+    const qty = Number(formData.numberOfVideos);
+    if (!Number.isSafeInteger(qty) || qty < 1) {
       errors.numberOfVideos = 'Please enter at least 1 video.';
     }
     if (!formData.projectDescription.trim()) {
@@ -2232,12 +2232,15 @@ export default function App() {
 
                     {/* Request This Quote CTA -> Pre-encoded WhatsApp Message */}
                     <a
-                      href={calculatorWhatsAppUrl}
+                      href={isCalculatorValid ? calculatorWhatsAppUrl : undefined}
+                      aria-disabled={!isCalculatorValid}
+                      tabIndex={isCalculatorValid ? 0 : -1}
+                      onClick={(e) => { if (!isCalculatorValid) e.preventDefault(); }}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex min-h-[50px] w-full items-center justify-center gap-2 rounded-xl bg-[#FF8500] px-6 py-3.5 text-sm font-bold text-[#121212] shadow-lg transition hover:bg-[#ff9624] focus:outline-none focus:ring-2 focus:ring-white sm:text-base"
                     >
-                      Request This Quote
+                      {isCalculatorValid ? 'Request This Quote' : 'Enter valid duration and quantity'}
                       <ArrowUpRight className="h-4 w-4" />
                     </a>
                   </div>
@@ -2828,7 +2831,7 @@ export default function App() {
                   <p className="mt-4 text-xs leading-relaxed text-[#525252]">
                     Privacy Notice: Your project details are formatted directly on your device to
                     launch your inquiry via WhatsApp or your default email client. We respect your
-                    channel confidentiality and never share your information with third parties.
+                    channel confidentiality. WhatsApp and email providers process messages under their own privacy policies.
                   </p>
 
                   {/* Submit & Mailto Alternative Buttons */}
