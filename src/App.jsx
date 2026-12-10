@@ -203,7 +203,7 @@ const PORTFOLIO_PROJECTS = [
   title: project.title + ' — Sample ' + (index + 1),
   number: project.number + '.' + (index + 1),
   url: project.platform === 'YouTube' ? 'https://www.youtube.com/watch?v=' + id : 'https://www.facebook.com/share/v/' + id + '/',
-  sampleVideoUrl: project.platform === 'YouTube' ? 'https://www.youtube-nocookie.com/embed/' + id : 'https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent('https://www.facebook.com/share/v/' + id + '/') + '&show_text=false&width=500',
+  sampleVideoUrl: project.platform === 'YouTube' ? 'https://www.youtube-nocookie.com/embed/' + id : '',
   thumbnail: project.platform === 'YouTube' ? 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg' : import.meta.env.BASE_URL + 'portfolio/' + id + '.webp'
 })));
 
@@ -753,7 +753,7 @@ const PortfolioModal = ({ project, onClose, onSelectQuote }) => {
                 Watch this sample on {project.platform}
               </p>
               <p className="mt-1.5 max-w-md text-xs leading-relaxed text-[#A3A3A3]">
-                {project.disclosure}
+                {project.platform === 'Facebook' ? 'This sample is available on Facebook. Open the original video to watch it.' : project.disclosure}
               </p>
               <a
                 href={project.url}
