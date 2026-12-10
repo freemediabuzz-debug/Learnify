@@ -1153,30 +1153,29 @@ export default function App() {
     ].join('\n');
   };
 
-  // Primary Form Action: Validate & Launch Pre-Formatted WhatsApp Inquiry (No Fake Backend Simulation)
-  const handleQuoteSubmit = (e) => {
+  // Direct quote submission via Formspree
+  const handleQuoteSubmit = async (e) => {
     e.preventDefault();
     if (isOpeningChannel) return;
     if (!validateQuoteForm()) {
-      setFormFeedback({
-        type: 'error',
-        text: 'Please review the highlighted fields above before sending your inquiry.'
-      });
+      setFormFeedback({type:'error',text:'Please review the highlighted fields before submitting.'});
       return;
     }
-
     setIsOpeningChannel(true);
-    const whatsappUrl = buildWhatsAppLink(buildFormattedInquiryMessage());
-    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
-
-    setFormFeedback({
-      type: 'info',
-      text: 'Your formatted project inquiry has been prepared for WhatsApp. If WhatsApp did not open automatically, use the direct WhatsApp or Email buttons below.'
-    });
-
-    setTimeout(() => {
-      setIsOpeningChannel(false);
-    }, 1200);
+    setFormFeedback(null);
+    try {
+      const response = await fetch('https://formspree.io/f/xoeweaoj', {
+        method:'POST',
+        headers:{Accept:'application/json','Content-Type':'application/json'},
+        body:JSON.stringify({...formData, email:formData.email.trim(), subject:'Learnify — New Quote Request', message:buildFormattedInquiryMessage()})
+      });
+      const result = await response.json();
+      if (!response.ok || result.ok === false || result.errors?.length) throw new Error('Submission failed');
+      setFormFeedback({type:'info',text:'Your quote request has been submitted successfully. Thank you! Our team will contact you by email.'});
+      if (typeof window.gtag === 'function') window.gtag('event','generate_lead',{method:'website_quote'});
+    } catch {
+      setFormFeedback({type:'error',text:'We could not confirm your submission. Please try again or contact us via WhatsApp or email.'});
+    } finally { setIsOpeningChannel(false); }
   };
 
   // Secondary Form Action: Open Pre-Formatted Email Client (Mailto)
@@ -2945,8 +2944,8 @@ export default function App() {
                   {/* Privacy Notice */}
                   <p className="mt-4 text-xs leading-relaxed text-[#525252]">
                     Privacy Notice: Your project details are formatted directly on your device to
-                    launch your inquiry via WhatsApp or your default email client. We respect your
-                    channel confidentiality. WhatsApp and email providers process messages under their own privacy policies.
+                    send your inquiry securely through Formspree. We respect your
+                    channel confidentiality. Formspree, WhatsApp and email providers process messages under their own privacy policies.
                   </p>
 
                   {/* Submit & Mailto Alternative Buttons */}
@@ -2957,7 +2956,7 @@ export default function App() {
                       className="inline-flex min-h-[50px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#FF8500] px-6 py-3.5 text-sm font-bold text-[#121212] shadow-sm transition hover:bg-[#ff9624] focus:outline-none focus:ring-2 focus:ring-[#121212] disabled:opacity-60"
                     >
                       <Send className="h-4 w-4" />
-                      Continue to WhatsApp
+                      {isOpeningChannel ? 'Submitting…' : 'Submit Quote Request'}
                     </button>
 
                     <button
