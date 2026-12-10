@@ -202,8 +202,8 @@ const PORTFOLIO_PROJECTS = [
   id: project.id + '-' + (index + 1),
   title: project.title + ' — Sample ' + (index + 1),
   number: project.number + '.' + (index + 1),
-  url: project.platform === 'YouTube' ? 'https://www.youtube.com/watch?v=' + id : 'https://www.facebook.com/share/v/' + id + '/',
-  sampleVideoUrl: project.platform === 'YouTube' ? 'https://www.youtube-nocookie.com/embed/' + id : '',
+  url: project.platform === 'YouTube' ? 'https://www.youtube.com/watch?v=' + id : 'https://www.facebook.com/reel/' + ({'1Ea9ggpsPJ':'2460008961198790','1CbboFEn7x':'2302885823613619','1GEhx2P9Cm':'1162836062950201'})[id] + '/',
+  sampleVideoUrl: project.platform === 'YouTube' ? 'https://www.youtube-nocookie.com/embed/' + id : 'https://www.facebook.com/plugins/video.php?height=314&href=' + encodeURIComponent('https://www.facebook.com/reel/' + ({'1Ea9ggpsPJ':'2460008961198790','1CbboFEn7x':'2302885823613619','1GEhx2P9Cm':'1162836062950201'})[id] + '/') + '&show_text=false&width=560&t=0',
   thumbnail: project.platform === 'YouTube' ? 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg' : import.meta.env.BASE_URL + 'portfolio/' + id + '.webp'
 })));
 
@@ -734,12 +734,12 @@ const PortfolioModal = ({ project, onClose, onSelectQuote }) => {
         {/* Aspect-ratio preserved media container: loads iframe only if an approved sampleVideoUrl is configured */}
         <div className="mt-6 overflow-hidden rounded-xl border border-[#333333] bg-[#1A1A1A]">
           {project.sampleVideoUrl ? (
-            <div className={project.platform === "Facebook" ? "mx-auto aspect-[4/5] max-h-[55vh] w-full max-w-[400px]" : "aspect-video w-full"}>
+            <div className="aspect-video w-full">
               <iframe
                 src={project.sampleVideoUrl}
                 title={`${project.title} video sample`}
                 className="h-full w-full"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen; web-share"
                 allowFullScreen
                 loading="lazy"
               />
