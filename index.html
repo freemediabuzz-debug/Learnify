@@ -495,12 +495,27 @@ const LegalModal = ({ activeLegal, onClose }) => {
 
   useEffect(() => {
     if (!activeLegal) return;
+    const previousFocus = document.activeElement;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     closeBtnRef.current?.focus();
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') onClose();
+      if (e.key === 'Tab') {
+        const dialog = closeBtnRef.current?.closest('[role="dialog"]');
+        const items = Array.from(dialog?.querySelectorAll('a[href], button:not([disabled]), iframe, [tabindex="0"]') || []);
+        if (!items.length) return;
+        const first = items[0], last = items[items.length - 1];
+        if (e.shiftKey && (document.activeElement === first || !dialog.contains(document.activeElement))) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && (document.activeElement === last || !dialog.contains(document.activeElement))) { e.preventDefault(); first.focus(); }
+      }
     };
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = previousOverflow;
+      previousFocus?.focus?.();
+    };
   }, [activeLegal, onClose]);
 
   if (!activeLegal) return null;
@@ -646,12 +661,27 @@ const PortfolioModal = ({ project, onClose, onSelectQuote }) => {
 
   useEffect(() => {
     if (!project) return;
+    const previousFocus = document.activeElement;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     closeButtonRef.current?.focus();
     const onKeyDown = (e) => {
       if (e.key === 'Escape') onClose();
+      if (e.key === 'Tab') {
+        const dialog = closeButtonRef.current?.closest('[role="dialog"]');
+        const items = Array.from(dialog?.querySelectorAll('a[href], button:not([disabled]), iframe, [tabindex="0"]') || []);
+        if (!items.length) return;
+        const first = items[0], last = items[items.length - 1];
+        if (e.shiftKey && (document.activeElement === first || !dialog.contains(document.activeElement))) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && (document.activeElement === last || !dialog.contains(document.activeElement))) { e.preventDefault(); first.focus(); }
+      }
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = previousOverflow;
+      previousFocus?.focus?.();
+    };
   }, [project, onClose]);
 
   if (!project) return null;
