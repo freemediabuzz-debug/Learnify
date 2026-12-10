@@ -1,0 +1,168 @@
+name: Build and Deploy Learnify
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Prepare React project
+        run: |
+          mkdir -p src
+          cp index.html src/App.jsx
+
+          cat > package.json <<'EOF'
+          {
+            "name": "learnify",
+            "version": "1.0.0",
+            "private": true,
+            "type": "module",
+            "scripts": {
+              "build": "vite build"
+            },
+            "dependencies": {
+              "react": "18.3.1",
+              "react-dom": "18.3.1",
+              "lucide-react": "0.468.0"
+            },
+            "devDependencies": {
+              "vite": "5.4.21",
+              "@vitejs/plugin-react": "4.3.4",
+              "tailwindcss": "3.4.17",
+              "postcss": "8.4.49",
+              "autoprefixer": "10.4.20"
+            }
+          }
+          EOF
+
+          cat > index.html <<'EOF'
+          <!DOCTYPE html>
+          <html lang="en">
+          <head>
+            <meta charset="UTF-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <meta name="theme-color" content="#121212" />
+            <meta name="description" content="Learnify - Professional YouTube Video Editing and Production Agency." />
+            <title>Learnify | Video Production Agency</title>
+          </head>
+          <body>
+            <div id="root"></div>
+            <script type="module" src="/src/main.jsx"></script>
+          </body>
+          </html>
+          EOF
+
+          cat > src/main.jsx <<'EOF'
+          import React from 'react';
+          import { createRoot } from 'react-dom/client';
+          import App from './App.jsx';
+          import './index.css';
+
+          createRoot(document.getElementById('root')).render(
+            <App />
+          );
+          EOF
+
+          cat > src/index.css <<'EOF'
+          @tailwind base;
+          @tailwind components;
+          @tailwind utilities;
+
+          html {
+            scroll-behavior: smooth;
+          }
+
+          body {
+            margin: 0;
+            min-width: 320px;
+          }
+
+          * {
+            box-sizing: border-box;
+          }
+          EOF
+
+          cat > vite.config.js <<'EOF'
+          import { defineConfig } from 'vite';
+          import react from '@vitejs/plugin-react';
+
+          export default defineConfig({
+            plugins: [react()],
+            base: '/Learnify/'
+          });
+          EOF
+
+          cat > tailwind.config.js <<'EOF'
+          export default {
+            content: [
+              './index.html',
+              './src/**/*.{js,jsx,ts,tsx}'
+            ],
+            theme: {
+              extend: {
+                fontFamily: {
+                  sans: ['Inter', 'sans-serif'],
+                  heading: ['Poppins', 'sans-serif']
+                }
+              }
+            },
+            plugins: []
+          };
+          EOF
+
+          cat > postcss.config.cjs <<'EOF'
+          module.exports = {
+            plugins: {
+              tailwindcss: {},
+              autoprefixer: {}
+            }
+          };
+          EOF
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build website
+        run: npm run build
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload built website
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
