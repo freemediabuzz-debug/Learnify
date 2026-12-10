@@ -856,8 +856,9 @@ export default function App() {
   const [portfolioFilter, setPortfolioFilter] = useState('All Projects');
   const [selectedProject, setSelectedProject] = useState(null);
   const [teamId, setTeamId] = useState(null);
+  const [idSide, setIdSide] = useState(1);
   const TEAM_ID_FILES = {"SA":"Shiam.pdf","MY":"younos.pdf","MM":"Maruf.pdf","AH":"Abir.pdf","ME":"emran.pdf"};
-  const openTeamId = person => { setTeamId(person); document.getElementById('team-id-dialog').showModal(); };
+  const openTeamId = person => { setTeamId(person); setIdSide(1); document.getElementById('team-id-dialog').showModal(); };
 
   // Interactive Price Calculator State
   const [calcPackage, setCalcPackage] = useState('Complete Video Production');
@@ -2451,7 +2452,11 @@ export default function App() {
               ))}
             </div>
           </div>
-        <dialog id="team-id-dialog" aria-labelledby="team-id-title" className="fixed inset-0 m-auto w-[94vw] max-w-3xl rounded-2xl bg-[#121212] p-4 text-white backdrop:bg-black/75" onClick={e => { if(e.target === e.currentTarget) e.currentTarget.close(); }}><div className="flex items-center justify-between gap-3"><h2 id="team-id-title" className="text-lg font-bold">{teamId?.name} — Company ID Card</h2><button type="button" autoFocus onClick={() => document.getElementById('team-id-dialog').close()} className="rounded-lg border border-white/40 px-4 py-2">Close</button></div>{teamId && <><p className="my-3 text-sm text-gray-300">Front and back are included in the two-page PDF. Scroll to see both sides.</p><iframe title={teamId.name + ' company ID card'} src={import.meta.env.BASE_URL + 'team/ids/' + TEAM_ID_FILES[teamId.initials]} className="h-[65vh] w-full rounded-lg bg-white" /><a className="mt-3 inline-block text-sm text-[#FF8500] underline" target="_blank" rel="noopener noreferrer" href={import.meta.env.BASE_URL + 'team/ids/' + TEAM_ID_FILES[teamId.initials]}>Open ID card in a new tab</a></>}</dialog></section>
+        <dialog id="team-id-dialog" aria-labelledby="team-id-title" className="fixed inset-0 m-auto max-h-[92dvh] w-[94vw] max-w-xl overflow-y-auto rounded-2xl border border-[#333] bg-[#121212] p-4 text-white shadow-2xl backdrop:bg-black/80 sm:p-6" onClose={() => setTeamId(null)} onClick={e => { if(e.target === e.currentTarget) e.currentTarget.close(); }}>
+<div className="flex items-center justify-between gap-3"><div><p className="text-xs font-bold uppercase tracking-widest text-[#FF8500]">Learnify · Company ID</p><h2 id="team-id-title" className="mt-1 text-lg font-bold sm:text-xl">{teamId?.name}</h2><p className="text-sm text-gray-300">{teamId?.role}</p></div><button type="button" autoFocus aria-label="Close ID card" onClick={() => document.getElementById('team-id-dialog').close()} className="rounded-full border border-white/30 p-3 hover:bg-white/10"><X className="h-5 w-5" /></button></div>
+{teamId && <><div className="my-4 grid grid-cols-2 gap-1 rounded-xl bg-[#252525] p-1" role="group" aria-label="ID card side">{[1,2].map(side => <button key={side} type="button" aria-pressed={idSide === side} onClick={() => setIdSide(side)} className={'rounded-lg px-3 py-2.5 text-sm font-bold transition ' + (idSide === side ? 'bg-[#FF8500] text-black' : 'text-gray-300 hover:bg-white/10')}>{side === 1 ? 'Front Side' : 'Back Side'}</button>)}</div>
+<div className="flex justify-center rounded-xl bg-[#202020] p-3 sm:p-5"><img key={teamId.initials + idSide} src={import.meta.env.BASE_URL + 'team/ids/' + TEAM_ID_FILES[teamId.initials].replace(/\.pdf$/i, '') + '-' + idSide + '.png'} alt={teamId.name + (idSide === 1 ? ' ID card front' : ' ID card back')} className="block max-h-[58dvh] max-w-full rounded-lg object-contain shadow-xl" /></div><p className="mt-3 text-center text-xs text-gray-400">Side {idSide} of 2 · Company identification</p></>}
+</dialog></section>
 
         {/* ===================================================================
             17. OUR WORKING PROCESS (HORIZONTAL DESKTOP / VERTICAL MOBILE)
