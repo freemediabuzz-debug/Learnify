@@ -45,6 +45,28 @@ import {
  * Centralized configuration so agency details, domain settings, and optional
  * approved sample video URLs can be updated cleanly in one place.
  */
+// Optional analytics: no tracking until visitor opts in.
+const GA4_ID = ''; // Set verified Google Analytics measurement ID here.
+const trackEvent = (name, params = {}) => { if (typeof window.gtag === 'function' && window.localStorage.getItem('learnify_analytics') === 'yes') window.gtag('event', name, params); };
+const AnalyticsPreferences = () => {
+  const [choice, setChoice] = useState(() => localStorage.getItem('learnify_analytics') || '');
+  useEffect(() => {
+    if (!/^G-[A-Z0-9]+$/.test(GA4_ID)) return;
+    window['ga-disable-' + GA4_ID] = choice !== 'yes';
+    if (choice !== 'yes' || window.gtag) return;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){ window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', GA4_ID, {allow_google_signals:false, allow_ad_personalization_signals:false});
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA4_ID);
+    document.head.appendChild(script);
+  }, [choice]);
+  const choose = value => { localStorage.setItem('learnify_analytics',value); setChoice(value); };
+  if (!GA4_ID) return null;
+  return <aside className="fixed bottom-20 left-4 z-40 max-w-xs rounded-xl border bg-white p-4 text-sm shadow-lg" aria-label="Analytics preferences">{choice ? <button type="button" onClick={()=>choose('')} className="underline">Analytics preferences</button> : <><p>Allow optional analytics to help improve our website?</p><div className="mt-3 flex gap-3"><button type="button" onClick={()=>choose('yes')} className="rounded bg-[#FF8500] px-3 py-2 font-bold">Allow</button><button type="button" onClick={()=>choose('no')} className="rounded border px-3 py-2">Decline</button></div></>}</aside>;
+};
 const localToday = () => {
   const d = new Date();
   return [d.getFullYear(), String(d.getMonth()+1).padStart(2,'0'), String(d.getDate()).padStart(2,'0')].join('-');
@@ -885,6 +907,15 @@ export default function App() {
   const [formFeedback, setFormFeedback] = useState(null);
   const [isOpeningChannel, setIsOpeningChannel] = useState(false);
 
+  useEffect(() => {
+    const click = e => {
+      const href = e.target.closest?.('a[href]')?.getAttribute('href') || '';
+      if (href.startsWith('https://wa.me/')) trackEvent('contact_click',{method:'whatsapp'});
+      else if (href.startsWith('mailto:')) trackEvent('contact_click',{method:'email'});
+    };
+    document.addEventListener('click',click);
+    return () => document.removeEventListener('click',click);
+  }, []);
   // Legal Pages Modal State
   const [activeLegal, setActiveLegal] = useState(null);
 
@@ -1184,7 +1215,7 @@ export default function App() {
   });
       setFormErrors({});
       setFormFeedback({type:'success',text:'Your quote request has been submitted successfully. Thank you! Our team will contact you by email.'});
-      if (typeof window.gtag === 'function') window.gtag('event','generate_lead',{method:'website_quote'});
+      trackEvent('generate_lead',{method:'website_quote'});
     } catch {
       setFormFeedback({type:'error',text:'We could not confirm your submission. Please try again or contact us via WhatsApp or email.'});
     } finally { setIsOpeningChannel(false); }
@@ -1203,6 +1234,7 @@ export default function App() {
     const mailtoUrl = `mailto:${SITE_CONFIG.email}?subject=${encodeURIComponent(
       subject
     )}&body=${encodeURIComponent(buildFormattedInquiryMessage())}`;
+    trackEvent('contact_click',{method:'email',source:'quote_form'});
     window.location.href = mailtoUrl;
   };
 
@@ -1222,6 +1254,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-white text-[#121212] antialiased selection:bg-[#FF8500] selection:text-[#121212]">
+      <AnalyticsPreferences />
       {/* Google Fonts Import for Poppins (Headings) & Inter (Body) */}
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap');
@@ -1946,7 +1979,7 @@ export default function App() {
                 <p className="mt-1 text-sm text-[#A3A3A3]">Explore selected examples across our media projects.</p>
                 <div className="mt-4 grid gap-4 sm:grid-cols-3">
                   {[PORTFOLIO_PROJECTS[0], PORTFOLIO_PROJECTS[6], PORTFOLIO_PROJECTS[9]].map(project => (
-                    <button key={project.id} type="button" onClick={() => setSelectedProject(project)} className="group overflow-hidden rounded-xl border border-[#333333] text-left hover:border-[#FF8500] focus-visible:ring-2 focus-visible:ring-[#FF8500]">
+                    <button key={project.id} type="button" onClick={() => { trackEvent('portfolio_preview'); setSelectedProject(project); }} className="group overflow-hidden rounded-xl border border-[#333333] text-left hover:border-[#FF8500] focus-visible:ring-2 focus-visible:ring-[#FF8500]">
                       <div className="relative aspect-video bg-[#242424]">
                         <img src={project.thumbnail} alt="" loading="lazy" decoding="async" onError={e => { e.currentTarget.hidden = true; }} className="absolute inset-0 h-full w-full object-cover" />
                         <span className="absolute inset-0 flex items-center justify-center"><span className="rounded-full bg-[#FF8500] p-3 text-[#121212]"><Play className="h-5 w-5 fill-current" /></span></span>
@@ -1981,7 +2014,7 @@ export default function App() {
                   className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-[#333333] bg-[#1A1A1A] transition hover:border-[#FF8500]/70"
                 >
                   <div>
-                    <button type="button" onClick={() => setSelectedProject(project)} aria-label={`Preview ${project.title}`} className="relative block aspect-video w-full overflow-hidden border-b border-[#333333] bg-[#242424] text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#FF8500] focus-visible:outline-offset-[-3px]">
+                    <button type="button" onClick={() => { trackEvent('portfolio_preview'); setSelectedProject(project); }} aria-label={`Preview ${project.title}`} className="relative block aspect-video w-full overflow-hidden border-b border-[#333333] bg-[#242424] text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#FF8500] focus-visible:outline-offset-[-3px]">
                       <span className="absolute inset-0 flex items-center justify-center text-sm text-[#D4D4D4]">Video preview</span>
                       {project.thumbnail && <img src={project.thumbnail} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={e => { e.currentTarget.hidden = true; }} className="absolute inset-0 h-full w-full object-cover opacity-0 transition duration-300 motion-safe:group-hover:scale-105" onLoad={e => { e.currentTarget.classList.remove('opacity-0'); }} />}
                       <span className="absolute left-3 top-3 rounded-full bg-[#121212]/90 px-3 py-1 text-xs font-semibold text-white">{project.category}</span>
@@ -2000,7 +2033,7 @@ export default function App() {
                   <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#2A2A2A] px-6 py-4">
                     <button
                       type="button"
-                      onClick={() => setSelectedProject(project)}
+                      onClick={() => { trackEvent('portfolio_preview'); setSelectedProject(project); }}
                       className="inline-flex min-h-[42px] items-center gap-1.5 text-sm font-semibold text-white transition hover:text-[#FF8500]"
                     >
                       <Play className="h-4 w-4 text-[#FF8500]" />
