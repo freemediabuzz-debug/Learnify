@@ -47,32 +47,28 @@ import {
  */
 // Optional analytics: no tracking until visitor opts in.
 const GA4_ID = 'G-MY9WDN4FBS'; // Set verified Google Analytics measurement ID here.
-const trackEvent = (name, params = {}) => { if (typeof window.gtag === 'function' && window.localStorage.getItem('learnify_analytics') === 'yes') window.gtag('event', name, params); };
+const trackEvent = (name, params = {}) => { if (typeof window.gtag === 'function' && localStorage.getItem('learnify_analytics') !== 'no') window.gtag('event', name, params); };
 const AnalyticsPreferences = () => {
-  const [expanded, setExpanded] = useState(false);
-  const [choice, setChoice] = useState(() => localStorage.getItem('learnify_analytics') || '');
-  useEffect(() => {
+  const [expanded,setExpanded] = useState(false);
+  const [choice,setChoice] = useState(()=>localStorage.getItem('learnify_analytics') || '');
+  useEffect(()=>{
     if (!/^G-[A-Z0-9]+$/.test(GA4_ID)) return;
-    window['ga-disable-' + GA4_ID] = choice !== 'yes';
-    if (choice !== 'yes' || window.gtag) return;
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function(){ window.dataLayer.push(arguments); };
-    window.gtag('js', new Date());
-    window.gtag('config', GA4_ID, {allow_google_signals:false, allow_ad_personalization_signals:false});
-    const script = document.createElement('script');
-    script.async = true;
-    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA4_ID);
-    document.head.appendChild(script);
-  }, [choice]);
-  const choose = value => { localStorage.setItem('learnify_analytics',value); setChoice(value); };
-  if (!GA4_ID) return null;
-  return <div className="text-xs text-[#A3A3A3]">
-    <button type="button" aria-expanded={expanded} aria-controls="analytics-preferences-panel" onClick={()=>setExpanded(v=>!v)} className="min-h-[36px] transition hover:text-[#FF8500] focus:underline">Privacy &amp; Analytics Preferences</button>
-    {expanded && <div id="analytics-preferences-panel" className="mt-2 max-w-sm rounded-lg border border-[#444] p-3">
-      <p>Optional analytics help us improve the website. Current setting: {choice === 'yes' ? 'Allowed' : 'Not allowed'}.</p>
-      <div className="mt-3 flex gap-3"><button type="button" onClick={()=>{choose('yes');setExpanded(false);}} className="rounded bg-[#FF8500] px-3 py-2 font-bold text-[#121212]">Allow</button><button type="button" onClick={()=>{choose('no');setExpanded(false);}} className="rounded border border-[#777] px-3 py-2 text-white">Decline</button></div>
-    </div>}
-  </div>;
+    window['ga-disable-' + GA4_ID] = choice === 'no';
+    if (choice === 'no') return;
+    if (!window.gtag) {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function(){window.dataLayer.push(arguments);};
+      window.gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+      window.gtag('js',new Date());
+      window.gtag('config',GA4_ID,{allow_google_signals:false,allow_ad_personalization_signals:false});
+      const script=document.createElement('script');script.async=true;
+      script.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(GA4_ID);
+      document.head.appendChild(script);
+    }
+    if(choice==='yes') window.gtag('consent','update',{analytics_storage:'granted'});
+  },[choice]);
+  const choose=value=>{localStorage.setItem('learnify_analytics',value);if(value==='no' && window.gtag) window.gtag('consent','update',{analytics_storage:'denied'});setChoice(value);setExpanded(false);};
+  return <div><button type="button" aria-expanded={expanded} onClick={()=>setExpanded(v=>!v)} className="min-h-[36px] hover:text-[#FF8500]">Privacy &amp; Analytics Preferences</button>{expanded && <div className="mt-2 max-w-xs rounded-lg border border-[#444] p-3"><p>Basic cookieless measurement is automatic. You may allow analytics cookies or disable analytics entirely.</p><div className="mt-2 flex gap-3"><button type="button" onClick={()=>choose('yes')}>Allow cookies</button><button type="button" onClick={()=>choose('no')}>Disable analytics</button></div></div>}</div>;
 };
 const localToday = () => {
   const d = new Date();
