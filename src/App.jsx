@@ -63,7 +63,7 @@ const SITE_CONFIG = {
   turnaroundStandard: 'One-Day Delivery for 10–20 Minute Videos',
   locationShort: 'Narayanganj, Bangladesh',
   locationFull: 'Kusiyara, Sutarpara, Nobiganj, Narayanganj, Bangladesh',
-  email: 'learnifyvideoedit@gmail.com',
+  email: 'learnify966@gmail.com',
   whatsappDisplay: '+8801305007169',
   whatsappNumber: '8801305007169',
   whatsappBaseUrl: 'https://wa.me/8801305007169',
