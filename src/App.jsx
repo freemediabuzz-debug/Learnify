@@ -200,7 +200,8 @@ const PORTFOLIO_PROJECTS = [
 ].flatMap(project => project.samples.map((id, index) => ({
   ...project,
   id: project.id + '-' + (index + 1),
-  title: project.title + ' — Sample ' + (index + 1),
+  title: ({'1Ea9ggpsPJ':'Prince William’s Coronation Plans — Royal Future','1CbboFEn7x':'King Charles and Princess Catherine — The Truth Behind the Viral Crowning Rumors','1GEhx2P9Cm':'Princess Diana’s Legacy Returns to the Spotlight'})[id] || project.title + ' — Sample ' + (index + 1),
+  summary: ({'1Ea9ggpsPJ':'Royal history and coronation-themed Facebook video sample.','1CbboFEn7x':'Royal commentary video sample exploring Catherine’s future and crowning rumors.','1GEhx2P9Cm':'Princess Diana legacy video sample for Facebook audiences.'})[id] || project.summary,
   number: project.number + '.' + (index + 1),
   url: project.platform === 'YouTube' ? 'https://www.youtube.com/watch?v=' + id : 'https://www.facebook.com/reel/' + ({'1Ea9ggpsPJ':'2460008961198790','1CbboFEn7x':'2302885823613619','1GEhx2P9Cm':'1162836062950201'})[id] + '/',
   sampleVideoUrl: project.platform === 'YouTube' ? 'https://www.youtube-nocookie.com/embed/' + id : 'https://www.facebook.com/plugins/video.php?height=314&href=' + encodeURIComponent('https://www.facebook.com/reel/' + ({'1Ea9ggpsPJ':'2460008961198790','1CbboFEn7x':'2302885823613619','1GEhx2P9Cm':'1162836062950201'})[id] + '/') + '&show_text=false&width=560&t=0',
@@ -504,8 +505,6 @@ const LegalModal = ({ activeLegal, onClose }) => {
   useEffect(() => {
     if (!activeLegal) return;
     const previousFocus = document.activeElement;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
     closeBtnRef.current?.focus();
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') onClose();
@@ -521,7 +520,6 @@ const LegalModal = ({ activeLegal, onClose }) => {
     window.addEventListener('keydown', handleKeyDown);
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = previousOverflow;
       previousFocus?.focus?.();
     };
   }, [activeLegal, onClose]);
@@ -670,8 +668,6 @@ const PortfolioModal = ({ project, onClose, onSelectQuote }) => {
   useEffect(() => {
     if (!project) return;
     const previousFocus = document.activeElement;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
     closeButtonRef.current?.focus();
     const onKeyDown = (e) => {
       if (e.key === 'Escape') onClose();
@@ -687,7 +683,6 @@ const PortfolioModal = ({ project, onClose, onSelectQuote }) => {
     window.addEventListener('keydown', onKeyDown);
     return () => {
       window.removeEventListener('keydown', onKeyDown);
-      document.body.style.overflow = previousOverflow;
       previousFocus?.focus?.();
     };
   }, [project, onClose]);
@@ -877,7 +872,7 @@ export default function App() {
     upsertMeta('property', 'og:title', 'Learnify | Professional YouTube Video Editing & Production Agency');
     upsertMeta('property', 'og:description', description);
     upsertMeta('property', 'og:type', 'website');
-    upsertMeta('name', 'twitter:card', 'summary');
+    upsertMeta('name', 'twitter:card', 'summary_large_image');
 
     // Inject valid, factual Organization & Service JSON-LD structured data (no fake ratings)
     const scriptId = 'learnify-structured-data';
@@ -918,8 +913,7 @@ export default function App() {
               '@type': 'Service',
               name: 'Professional Video Editing'
             },
-            price: '1.00',
-            priceCurrency: 'USD'
+            priceSpecification: { '@type': 'UnitPriceSpecification', price: '1.00', priceCurrency: 'USD', referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MIN' } }
           },
           {
             '@type': 'Offer',
@@ -927,8 +921,7 @@ export default function App() {
               '@type': 'Service',
               name: 'Complete Video Production'
             },
-            price: '2.00',
-            priceCurrency: 'USD'
+            priceSpecification: { '@type': 'UnitPriceSpecification', price: '2.00', priceCurrency: 'USD', referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MIN' } }
           }
         ]
       }
@@ -1858,7 +1851,7 @@ export default function App() {
 
               {/* Accessible Category Filter Pills */}
               <div
-                role="tablist"
+                role="group"
                 aria-label="Filter portfolio projects"
                 className="flex flex-wrap gap-2"
               >
@@ -1869,8 +1862,7 @@ export default function App() {
                       <button
                         key={filterName}
                         type="button"
-                        role="tab"
-                        aria-selected={active}
+                        aria-pressed={active}
                         onClick={() => setPortfolioFilter(filterName)}
                         className={`min-h-[42px] rounded-xl px-4 py-2 text-xs font-semibold transition focus:outline-none focus:ring-2 focus:ring-[#FF8500] sm:text-sm ${
                           active
@@ -1886,6 +1878,24 @@ export default function App() {
               </div>
             </div>
 
+            {portfolioFilter === 'All Projects' && (
+              <div className="mt-10 rounded-2xl border border-[#333333] bg-[#1A1A1A] p-5 sm:p-6">
+                <h3 className="text-xl font-bold text-white">Featured Projects</h3>
+                <p className="mt-1 text-sm text-[#A3A3A3]">Explore selected examples across our media projects.</p>
+                <div className="mt-4 grid gap-4 sm:grid-cols-3">
+                  {[PORTFOLIO_PROJECTS[0], PORTFOLIO_PROJECTS[6], PORTFOLIO_PROJECTS[9]].map(project => (
+                    <button key={project.id} type="button" onClick={() => setSelectedProject(project)} className="group overflow-hidden rounded-xl border border-[#333333] text-left hover:border-[#FF8500] focus-visible:ring-2 focus-visible:ring-[#FF8500]">
+                      <div className="relative aspect-video bg-[#242424]">
+                        <img src={project.thumbnail} alt="" loading="lazy" decoding="async" onError={e => { e.currentTarget.hidden = true; }} className="absolute inset-0 h-full w-full object-cover" />
+                        <span className="absolute inset-0 flex items-center justify-center"><span className="rounded-full bg-[#FF8500] p-3 text-[#121212]"><Play className="h-5 w-5 fill-current" /></span></span>
+                      </div>
+                      <span className="block p-3 text-sm font-semibold text-white">{project.title}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+            <p className="mt-6 text-sm text-[#A3A3A3]" aria-live="polite">{filteredProjects.length} projects</p>
             {/* Responsive Portfolio Grid */}
             <div className="mt-10 grid gap-6 sm:grid-cols-2">
               {filteredProjects.map((project) => (
@@ -1894,36 +1904,13 @@ export default function App() {
                   className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-[#333333] bg-[#1A1A1A] transition hover:border-[#FF8500]/70"
                 >
                   <div>
-                    {/* 16:9 Cinema Frame Card Header */}
-                    <div className="relative aspect-video w-full overflow-hidden border-b border-[#2E2E2E] bg-gradient-to-br from-[#242424] via-[#181818] to-[#121212] p-6">
-                      {project.thumbnail && <img src={project.thumbnail} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={e => { e.currentTarget.hidden = true; }} className="absolute inset-0 h-full w-full object-cover opacity-50" />}
-                      <div className="relative flex flex-wrap gap-2 items-center justify-between">
-                        <span className="rounded-full bg-[#FF8500]/15 px-3 py-1 text-xs font-semibold text-[#FF8500]">
-                          {project.category}
-                        </span>
-                        <span className="rounded-full border border-[#333333] bg-[#121212]/90 px-3 py-1 text-xs font-medium text-[#D4D4D4]">
-                          {project.platform}
-                        </span>
-                      </div>
-
-                      {/* Center Interactive Play Preview Trigger */}
-                      <div className="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none pt-8">
-                        <button
-                          type="button"
-                          onClick={() => setSelectedProject(project)}
-                          aria-label={`Preview ${project.title} details`}
-                          className="pointer-events-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#FF8500] text-[#121212] shadow-lg transition group-hover:scale-105 hover:bg-[#ff9624] focus:outline-none focus:ring-2 focus:ring-white"
-                        >
-                          <Play className="ml-0.5 h-6 w-6 fill-current" />
-                        </button>
-                        <p className="mt-3 font-heading text-lg font-bold text-white sm:text-xl">
-                          {project.title}
-                        </p>
-                        <p className="mt-0.5 text-xs text-[#A3A3A3]">
-                          Project {project.number} • {project.platform}
-                        </p>
-                      </div>
-                    </div>
+                    <button type="button" onClick={() => setSelectedProject(project)} aria-label={`Preview ${project.title}`} className="relative block aspect-video w-full overflow-hidden border-b border-[#333333] bg-[#242424] text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#FF8500] focus-visible:outline-offset-[-3px]">
+                      <span className="absolute inset-0 flex items-center justify-center text-sm text-[#D4D4D4]">Video preview</span>
+                      {project.thumbnail && <img src={project.thumbnail} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={e => { e.currentTarget.hidden = true; }} className="absolute inset-0 h-full w-full object-cover opacity-0 transition duration-300 motion-safe:group-hover:scale-105" onLoad={e => { e.currentTarget.classList.remove('opacity-0'); }} />}
+                      <span className="absolute left-3 top-3 rounded-full bg-[#121212]/90 px-3 py-1 text-xs font-semibold text-white">{project.category}</span>
+                      <span className="absolute right-3 top-3 rounded-full bg-[#121212]/90 px-3 py-1 text-xs font-medium text-white">{project.platform}</span>
+                      <span className="absolute inset-0 flex items-center justify-center"><span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#FF8500] text-[#121212] shadow-lg transition group-hover:bg-[#ff9624]"><Play className="ml-0.5 h-6 w-6 fill-current" /></span></span>
+                    </button>
 
                     <div className="p-6">
                       <h3 className="text-xl font-bold text-white">{project.title}</h3>
