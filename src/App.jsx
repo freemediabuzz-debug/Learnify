@@ -203,7 +203,7 @@ const PORTFOLIO_PROJECTS = [
   title: project.title + ' — Sample ' + (index + 1),
   number: project.number + '.' + (index + 1),
   url: project.platform === 'YouTube' ? 'https://www.youtube.com/watch?v=' + id : 'https://www.facebook.com/share/v/' + id + '/',
-  sampleVideoUrl: project.platform === 'YouTube' ? 'https://www.youtube-nocookie.com/embed/' + id : '',
+  sampleVideoUrl: project.platform === 'YouTube' ? 'https://www.youtube-nocookie.com/embed/' + id : 'https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent('https://www.facebook.com/share/v/' + id + '/') + '&show_text=false&width=500',
   thumbnail: project.platform === 'YouTube' ? 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg' : ''
 })));
 
@@ -734,7 +734,7 @@ const PortfolioModal = ({ project, onClose, onSelectQuote }) => {
         {/* Aspect-ratio preserved media container: loads iframe only if an approved sampleVideoUrl is configured */}
         <div className="mt-6 overflow-hidden rounded-xl border border-[#333333] bg-[#1A1A1A]">
           {project.sampleVideoUrl ? (
-            <div className="aspect-video w-full">
+            <div className={project.platform === "Facebook" ? "mx-auto aspect-[4/5] max-h-[55vh] w-full max-w-[400px]" : "aspect-video w-full"}>
               <iframe
                 src={project.sampleVideoUrl}
                 title={`${project.title} video sample`}
