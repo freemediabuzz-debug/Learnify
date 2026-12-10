@@ -149,7 +149,7 @@ const PORTFOLIO_PROJECTS = [
     filterTag: 'Client Projects',
     platform: 'YouTube',
     url: 'https://www.youtube.com/@beyonddiscoveryofficial',
-    sampleVideoUrl: '', // Configurable when approved sample video URL is supplied
+    samples: ["sTq0ylHy6jQ","kF6NcK8Oa2U","BVAOn6M0-Ek"],
     summary:
       'Previous client channel experience featuring documentary-style storytelling, structured pacing, stock visual curation, and sound design.',
     disclosure:
@@ -163,7 +163,7 @@ const PORTFOLIO_PROJECTS = [
     filterTag: 'YouTube Projects',
     platform: 'YouTube',
     url: 'https://youtube.com/@vintageexpose1',
-    sampleVideoUrl: '',
+    samples: ["d1QRTQk5pAk","JtXW-hzv1u0","kDdjCjRgL4k"],
     summary:
       'YouTube media production focusing on historical and archival storytelling, clean motion text overlays, and immersive audio mixing.',
     disclosure:
@@ -177,7 +177,7 @@ const PORTFOLIO_PROJECTS = [
     filterTag: 'YouTube Projects',
     platform: 'YouTube',
     url: 'https://youtube.com/@vintagediscovery',
-    sampleVideoUrl: '',
+    samples: ["xKUCyTu4za8","2YEclnhuzkA","9S9om0Fm2zE"],
     summary:
       'YouTube media project combining narrative structure, atmospheric music beds, color grading, and seamless scene transitions.',
     disclosure:
@@ -191,13 +191,21 @@ const PORTFOLIO_PROJECTS = [
     filterTag: 'Facebook Projects',
     platform: 'Facebook',
     url: 'https://www.facebook.com/hiddenhistoryusa69/',
-    sampleVideoUrl: '',
+    samples: ["1Ea9ggpsPJ","1CbboFEn7x","1GEhx2P9Cm"],
     summary:
       'Facebook media production tailored for social audience retention with crisp captions, historical visuals, and dynamic pacing.',
     disclosure:
       'View published video productions directly on the Hidden History USA Facebook page.'
   }
-];
+].flatMap(project => project.samples.map((id, index) => ({
+  ...project,
+  id: project.id + '-' + (index + 1),
+  title: project.title + ' — Sample ' + (index + 1),
+  number: project.number + '.' + (index + 1),
+  url: project.platform === 'YouTube' ? 'https://www.youtube.com/watch?v=' + id : 'https://www.facebook.com/share/v/' + id + '/',
+  sampleVideoUrl: project.platform === 'YouTube' ? 'https://www.youtube-nocookie.com/embed/' + id : '',
+  thumbnail: project.platform === 'YouTube' ? 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg' : ''
+})));
 
 /**
  * ============================================================================
@@ -742,7 +750,7 @@ const PortfolioModal = ({ project, onClose, onSelectQuote }) => {
                 <Video className="h-7 w-7" />
               </div>
               <p className="mt-4 text-base font-semibold text-white">
-                Official {project.platform} Channel Showcase
+                Watch this sample on {project.platform}
               </p>
               <p className="mt-1.5 max-w-md text-xs leading-relaxed text-[#A3A3A3]">
                 {project.disclosure}
@@ -769,7 +777,7 @@ const PortfolioModal = ({ project, onClose, onSelectQuote }) => {
             rel="noopener noreferrer"
             className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#333333] bg-[#242424] px-5 py-2.5 text-sm font-semibold text-white transition hover:border-[#FF8500] hover:text-[#FF8500]"
           >
-            Visit Channel Link
+            Watch on Original Platform
             <ExternalLink className="h-4 w-4" />
           </a>
           <button
@@ -1888,7 +1896,8 @@ export default function App() {
                   <div>
                     {/* 16:9 Cinema Frame Card Header */}
                     <div className="relative aspect-video w-full overflow-hidden border-b border-[#2E2E2E] bg-gradient-to-br from-[#242424] via-[#181818] to-[#121212] p-6">
-                      <div className="flex items-center justify-between">
+                      {project.thumbnail && <img src={project.thumbnail} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={e => { e.currentTarget.hidden = true; }} className="absolute inset-0 h-full w-full object-cover opacity-50" />}
+                      <div className="relative flex flex-wrap gap-2 items-center justify-between">
                         <span className="rounded-full bg-[#FF8500]/15 px-3 py-1 text-xs font-semibold text-[#FF8500]">
                           {project.category}
                         </span>
@@ -1898,12 +1907,12 @@ export default function App() {
                       </div>
 
                       {/* Center Interactive Play Preview Trigger */}
-                      <div className="mt-6 flex flex-col items-center justify-center text-center sm:mt-8">
+                      <div className="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none pt-8">
                         <button
                           type="button"
                           onClick={() => setSelectedProject(project)}
                           aria-label={`Preview ${project.title} details`}
-                          className="flex h-14 w-14 items-center justify-center rounded-full bg-[#FF8500] text-[#121212] shadow-lg transition group-hover:scale-105 hover:bg-[#ff9624] focus:outline-none focus:ring-2 focus:ring-white"
+                          className="pointer-events-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#FF8500] text-[#121212] shadow-lg transition group-hover:scale-105 hover:bg-[#ff9624] focus:outline-none focus:ring-2 focus:ring-white"
                         >
                           <Play className="ml-0.5 h-6 w-6 fill-current" />
                         </button>
@@ -1940,7 +1949,7 @@ export default function App() {
                       rel="noopener noreferrer"
                       className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-[#333333] bg-[#242424] px-4 py-2 text-xs font-semibold text-white transition hover:border-[#FF8500] hover:text-[#FF8500] sm:text-sm"
                     >
-                      Visit {project.platform}
+                      Watch on {project.platform}
                       <ExternalLink className="h-3.5 w-3.5" />
                     </a>
                   </div>
