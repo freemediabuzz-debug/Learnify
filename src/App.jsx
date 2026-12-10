@@ -1171,7 +1171,19 @@ export default function App() {
       });
       const result = await response.json();
       if (!response.ok || result.ok === false || result.errors?.length) throw new Error('Submission failed');
-      setFormFeedback({type:'info',text:'Your quote request has been submitted successfully. Thank you! Our team will contact you by email.'});
+      setFormData({
+    fullName: '',
+    email: '',
+    channelName: '',
+    channelUrl: '',
+    servicePackage: 'Complete Video Production',
+    duration: '20',
+    numberOfVideos: '1',
+    projectDescription: '',
+    preferredDeliveryDate: ''
+  });
+      setFormErrors({});
+      setFormFeedback({type:'success',text:'Your quote request has been submitted successfully. Thank you! Our team will contact you by email.'});
       if (typeof window.gtag === 'function') window.gtag('event','generate_lead',{method:'website_quote'});
     } catch {
       setFormFeedback({type:'error',text:'We could not confirm your submission. Please try again or contact us via WhatsApp or email.'});
@@ -2701,8 +2713,7 @@ export default function App() {
                 >
                   <h3 className="text-xl font-bold text-[#121212]">Quote Request Form</h3>
                   <p className="mt-1 text-xs text-[#525252] sm:text-sm">
-                    Complete the project details below to prepare a structured inquiry directly for
-                    WhatsApp or Email.
+                    Complete the project details below and submit your quote request directly to Learnify. Our team will respond by email.
                   </p>
 
                   {formFeedback && (
@@ -2711,10 +2722,12 @@ export default function App() {
                       className={`mt-5 flex items-start gap-2.5 rounded-xl border p-4 text-xs sm:text-sm ${
                         formFeedback.type === 'error'
                           ? 'border-red-300 bg-red-50 text-red-900'
-                          : 'border-amber-300 bg-amber-50 text-amber-950'
+                          : formFeedback.type === 'success'
+                            ? 'border-green-300 bg-green-50 text-green-900'
+                            : 'border-amber-300 bg-amber-50 text-amber-950'
                       }`}
                     >
-                      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                      {formFeedback.type === 'success' ? <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" /> : <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />}
                       <span>{formFeedback.text}</span>
                     </div>
                   )}
