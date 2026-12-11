@@ -1213,6 +1213,73 @@ const PortfolioPage = () => {
   );
 };
 
+
+const ShowreelPage = () => {
+  useEffect(() => {
+    document.title = 'Learnify Showreel | Professional Video Editing & Production';
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, []);
+
+  return (
+    <div className="min-h-screen overflow-x-hidden bg-[#121212] text-white antialiased">
+      <header className="sticky top-0 z-40 border-b border-[#FF8500]/30 bg-[#121212]/95 text-white shadow-lg backdrop-blur-xl">
+        <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:min-h-20 sm:px-6 lg:px-8">
+          <a href="/#home" aria-label="Learnify Home" className="inline-flex items-center gap-3 rounded-lg">
+            <span className="rounded-xl border border-white/10 bg-white px-3 py-2"><LearnifyLogo variant="light" className="h-7 w-auto sm:h-8" /></span>
+            <span className="hidden border-l border-white/15 pl-3 text-[10px] font-semibold uppercase leading-tight tracking-widest text-[#D4D4D4] sm:block">Creative<br/>Production</span>
+          </a>
+          <nav aria-label="Showreel page navigation" className="hidden items-center gap-1 rounded-2xl border border-white/10 bg-white/5 p-1.5 lg:flex">
+            {[['Home','/#home'],['About','/#about'],['Services','/#services'],['Portfolio','#/portfolio'],['Pricing','#/pricing'],['Team','/#team'],['Contact','/#contact']].map(([label,href]) => <a key={label} href={href} className="rounded-xl px-3 py-2.5 text-sm font-medium text-[#E5E5E5] transition hover:bg-white/10 hover:text-[#FFAA45]">{label}</a>)}
+          </nav>
+          <a href="/#contact" className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-[#FF8500] px-4 py-2.5 text-sm font-bold text-[#121212] transition hover:bg-[#ff9624]">Get a Quote <ArrowRight className="h-4 w-4" /></a>
+        </div>
+        <nav aria-label="Mobile page navigation" className="flex gap-2 overflow-x-auto border-t border-white/10 px-4 py-2 lg:hidden">
+          {[['Home','/#home'],['About','/#about'],['Services','/#services'],['Portfolio','#/portfolio'],['Pricing','#/pricing'],['Team','/#team'],['Contact','/#contact']].map(([label,href]) => <a key={label} href={href} className="whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold text-[#D4D4D4]">{label}</a>)}
+        </nav>
+      </header>
+
+      <main id="main-content">
+        <section className="relative overflow-hidden bg-[radial-gradient(ellipse_at_top_right,_#35210f_0%,_#121212_48%)] py-16 text-white sm:py-24">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[0.035]" style={{backgroundImage:'linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)',backgroundSize:'48px 48px'}} />
+          <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-3xl text-center">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#FF8500]/30 bg-[#FF8500]/10 px-4 py-2 text-xs font-bold uppercase tracking-widest text-[#FF8500]"><span className="h-2 w-2 rounded-full bg-[#FF8500]" /> Learnify Creative Production</span>
+              <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-white sm:text-6xl">Learnify <span className="text-[#FF8500]">Showreel</span></h1>
+              <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#A3A3A3] sm:text-base">Discover our video editing and production style through selected work and creative samples.</p>
+            </div>
+            <div className="mx-auto mt-10 max-w-5xl overflow-hidden rounded-3xl border border-[#FF8500]/30 bg-gradient-to-br from-[#242424] to-[#151515] p-4 shadow-[0_24px_70px_rgba(0,0,0,0.35)] sm:mt-14 sm:p-8">
+              <div className="mb-5 flex items-center justify-between gap-3 border-b border-white/10 pb-4">
+                <div className="flex items-center gap-2"><Film className="h-5 w-5 text-[#FF8500]" /><h2 className="text-lg font-bold sm:text-xl">Featured Showreel</h2></div>
+                <span className="rounded-full border border-[#FF8500]/25 bg-[#FF8500]/10 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#FFAA45]">Learnify</span>
+              </div>
+              <div className="aspect-video overflow-hidden rounded-2xl border border-[#FF8500]/25 bg-[#0D0D0D]">
+                {SITE_CONFIG.showreelVideoUrl.startsWith('https://www.facebook.com/plugins/video.php?') ? (
+                  <iframe src={SITE_CONFIG.showreelVideoUrl} title="Learnify professional video editing showreel" className="h-full w-full border-0" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share; fullscreen" allowFullScreen />
+                ) : (
+                  <div className="flex h-full flex-col items-center justify-center gap-4 p-5 text-center sm:p-10">
+                    <span className="rounded-2xl border border-[#FF8500]/30 bg-[#FF8500]/10 p-5"><Film className="h-10 w-10 text-[#FF8500]" /></span>
+                    <div><h3 className="text-xl font-bold text-white sm:text-2xl">Showreel Coming Soon</h3><p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-[#A3A3A3]">Our dedicated showreel video is being prepared. In the meantime, explore our existing edited video samples.</p></div>
+                    <a href={SITE_CONFIG.drivePortfolioUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-[#FF8500] px-5 py-3 text-sm font-bold text-[#121212] transition hover:bg-[#ff9624]">Explore Video Samples <ExternalLink className="h-4 w-4" /></a>
+                  </div>
+                )}
+              </div>
+              <div className="mt-5 grid gap-3 sm:grid-cols-3">
+                <div className="rounded-xl border border-white/10 bg-white/[0.04] p-4"><Film className="h-5 w-5 text-[#FF8500]" /><strong className="mt-2 block text-sm">Professional Editing</strong><span className="mt-1 block text-xs text-[#A3A3A3]">Polished visual storytelling.</span></div>
+                <div className="rounded-xl border border-white/10 bg-white/[0.04] p-4"><Layers className="h-5 w-5 text-[#FF8500]" /><strong className="mt-2 block text-sm">Creative Production</strong><span className="mt-1 block text-xs text-[#A3A3A3]">From concept to final video.</span></div>
+                <div className="rounded-xl border border-white/10 bg-white/[0.04] p-4"><Play className="h-5 w-5 text-[#FF8500]" /><strong className="mt-2 block text-sm">Selected Samples</strong><span className="mt-1 block text-xs text-[#A3A3A3]">Explore published project examples.</span></div>
+              </div>
+            </div>
+            <div className="mt-10 flex justify-center">
+              <a href="/#home" className="group inline-flex min-h-[56px] items-center gap-3 rounded-2xl border border-[#39332D] bg-gradient-to-r from-[#24201C] to-[#121212] px-7 py-3.5 text-sm font-bold text-white shadow-lg transition hover:-translate-y-1 hover:border-[#FF8500] hover:shadow-[0_14px_34px_rgba(255,133,0,0.22)] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"><span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FF8500] text-[#121212]"><ArrowRight className="h-4 w-4 rotate-180" /></span>Back to Learnify Home</a>
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer className="border-t border-[#FF8500]/25 bg-[#121212] py-8 text-center text-xs text-[#A3A3A3]"><p>© {new Date().getFullYear()} Learnify. All Rights Reserved.</p><p className="mt-2">Professional Video Production &amp; Editing Agency</p></footer>
+    </div>
+  );
+};
+
 /**
  * ============================================================================
  * MAIN APPLICATION COMPONENT
@@ -1224,10 +1291,12 @@ export default function App() {
   const [activeNav, setActiveNav] = useState('home');
   const [isPricingPage, setIsPricingPage] = useState(() => window.location.hash === '#/pricing');
   const [isPortfolioPage, setIsPortfolioPage] = useState(() => window.location.hash === '#/portfolio');
+  const [isShowreelPage, setIsShowreelPage] = useState(() => window.location.hash === '#/showreel');
   useEffect(() => {
     const syncRoute = () => {
       setIsPricingPage(window.location.hash === '#/pricing');
       setIsPortfolioPage(window.location.hash === '#/portfolio');
+      setIsShowreelPage(window.location.hash === '#/showreel');
     };
     window.addEventListener('hashchange', syncRoute);
     return () => window.removeEventListener('hashchange', syncRoute);
@@ -1237,8 +1306,10 @@ export default function App() {
       ? 'Transparent Per-Minute Rates | Learnify'
       : isPortfolioPage
         ? 'Portfolio & Channel Showcase | Learnify'
-        : 'Learnify | Professional YouTube Video Editing & Production Agency';
-  }, [isPricingPage, isPortfolioPage]);
+        : isShowreelPage
+          ? 'Learnify Showreel | Professional Video Editing & Production'
+          : 'Learnify | Professional YouTube Video Editing & Production Agency';
+  }, [isPricingPage, isPortfolioPage, isShowreelPage]);
 
   // Portfolio Filter & Modal State
   const [portfolioFilter, setPortfolioFilter] = useState('All Projects');
@@ -1649,6 +1720,7 @@ export default function App() {
 
   if (isPricingPage) return <PricingPage />;
   if (isPortfolioPage) return <PortfolioPage />;
+  if (isShowreelPage) return <ShowreelPage />;
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-white text-[#121212] antialiased selection:bg-[#FF8500] selection:text-[#121212]">
@@ -1868,7 +1940,7 @@ export default function App() {
                     Explore Our Work
                   </button>
 
-                  <a href="#showreel" className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold text-[#D4D4D4] transition hover:text-[#FF8500]">
+                  <a href="#/showreel" className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold text-[#D4D4D4] transition hover:text-[#FF8500]">
                     <Play className="h-4 w-4 fill-current" /> {SITE_CONFIG.showreelVideoUrl ? 'Watch Our Showreel' : 'Explore Showreel'}
                   </a>
                 </div>
