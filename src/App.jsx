@@ -1017,6 +1017,11 @@ export default function App() {
     window.addEventListener('hashchange', syncRoute);
     return () => window.removeEventListener('hashchange', syncRoute);
   }, []);
+  useEffect(() => {
+    document.title = isPricingPage
+      ? 'Transparent Per-Minute Rates | Learnify'
+      : 'Learnify | Professional YouTube Video Editing & Production Agency';
+  }, [isPricingPage]);
 
   // Portfolio Filter & Modal State
   const [portfolioFilter, setPortfolioFilter] = useState('All Projects');
