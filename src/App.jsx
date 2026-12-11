@@ -2149,7 +2149,7 @@ const AboutPage = () => {
               </div>
             </div>
           </div>
-        </
+        </section>
         <div className="bg-[#F7F7F7] px-4 pb-16 text-center"><a href="/#home" className="group inline-flex min-h-[56px] items-center gap-3 rounded-2xl border border-[#39332D] bg-gradient-to-r from-[#24201C] to-[#121212] px-7 py-3.5 text-sm font-bold text-white shadow-lg transition hover:-translate-y-1 hover:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"><span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FF8500] text-[#121212]"><ArrowRight className="h-4 w-4 rotate-180" /></span>Back to Learnify Home</a></div>
       </main>
       <footer className="border-t border-[#FF8500]/25 bg-[#121212] py-8 text-center text-xs text-[#A3A3A3]"><p>© {new Date().getFullYear()} Learnify. All Rights Reserved.</p><p className="mt-2">Professional Video Production &amp; Editing Agency</p></footer>
