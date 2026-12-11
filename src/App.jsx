@@ -1817,13 +1817,13 @@ export default function App() {
         {/* ===================================================================
             11. SERVICES SECTION (TWO CLEAR, TRANSPARENT PACKAGES)
            =================================================================== */}
-        <section id="services" className="bg-[#F7F7F7] py-16 sm:py-24">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <section id="services" className="relative overflow-hidden bg-[#F7F7F7] py-20 sm:py-28">
+          <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-2xl text-center">
-              <span className="text-xs font-bold uppercase tracking-widest text-[#D96B00]">
+              <span className="inline-flex rounded-full border border-orange-200 bg-orange-50 px-4 py-2 text-xs font-bold uppercase tracking-widest text-[#A64B00]">
                 What We Offer
               </span>
-              <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#121212] sm:text-4xl">
+              <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-[#121212] sm:text-5xl">
                 Professional Video Production Services
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-[#525252] sm:text-base">
@@ -1832,17 +1832,19 @@ export default function App() {
               </p>
             </div>
 
-            <div className="mt-12 grid gap-8 lg:grid-cols-2">
+            <div className="mt-14 grid items-stretch gap-6 lg:grid-cols-2">
               {SERVICE_PACKAGES.map((pkg) => (
                 <article
                   key={pkg.id}
-                  className={`flex flex-col justify-between rounded-2xl bg-white p-6 shadow-sm transition sm:p-8 ${
+                  className={`group relative flex min-w-0 flex-col justify-between overflow-hidden rounded-3xl bg-white p-6 shadow-lg transition-shadow hover:shadow-xl sm:p-9 ${
                     pkg.highlighted
-                      ? 'border-2 border-[#FF8500] shadow-md'
-                      : 'border border-[#E5E5E5]'
+                      ? 'border-2 border-[#FF8500] shadow-orange-100'
+                      : 'border border-[#D4D4D4]'
                   }`}
                 >
                   <div>
+                    <div aria-hidden="true" className={`absolute inset-x-0 top-0 h-1.5 ${pkg.highlighted ? 'bg-[#FF8500]' : 'bg-[#121212]'}`} />
+                    <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#121212] text-[#FF8500] shadow-md"><Film className="h-7 w-7" aria-hidden="true" /></div>
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="text-xs font-bold uppercase tracking-widest text-[#525252]">
                         {pkg.code}
@@ -1854,14 +1856,16 @@ export default function App() {
                       )}
                     </div>
 
-                    <h3 className="mt-3 text-2xl font-bold text-[#121212]">{pkg.name}</h3>
-                    <p className="mt-2 font-heading text-xl font-extrabold text-[#D96B00] sm:text-2xl">
-                      {pkg.priceLabel}
-                    </p>
+                    <h3 className="mt-3 text-2xl font-extrabold tracking-tight text-[#121212] sm:text-3xl">{pkg.name}</h3>
+                    <div className={`mt-5 rounded-2xl p-5 ${pkg.highlighted ? 'bg-[#121212] text-white' : 'bg-[#F5F5F5] text-[#121212]'}`}>
+                      <p className="text-xs font-semibold uppercase tracking-widest opacity-80">Starting at</p>
+                      <p className="mt-1 flex flex-wrap items-baseline gap-2"><span className={`font-heading text-5xl font-extrabold ${pkg.highlighted ? 'text-[#FF8500]' : 'text-[#A64B00]'}`}>${pkg.rate}</span><span className="text-sm font-semibold">/ minute</span></p>
+                      <p className="mt-2 text-xs opacity-80">Based on final video duration</p>
+                    </div>
                     <p className="mt-3 text-sm leading-relaxed text-[#404040]">{pkg.idealFor}</p>
 
                     {/* Client Provides Box */}
-                    <div className="mt-6 rounded-xl border border-[#E5E5E5] bg-[#F7F7F7] p-4">
+                    <div className="mt-6 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-5">
                       <p className="text-xs font-bold uppercase tracking-wider text-[#121212]">
                         Client Provides:
                       </p>
@@ -1883,10 +1887,10 @@ export default function App() {
                       <p className="text-xs font-bold uppercase tracking-wider text-[#121212]">
                         Learnify Delivers:
                       </p>
-                      <ul className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                      <ul className="mt-4 grid grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2">
                         {pkg.deliverables.map((item) => (
-                          <li key={item} className="flex items-start gap-2.5 text-sm text-[#303030]">
-                            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#FF8500]" />
+                          <li key={item} className="flex items-start gap-2.5 rounded-lg bg-[#FAFAFA] p-2.5 text-sm leading-relaxed text-[#303030]">
+                            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#A64B00]" />
                             <span>{item}</span>
                           </li>
                         ))}
@@ -1895,11 +1899,11 @@ export default function App() {
                   </div>
 
                   {/* Package CTA Actions */}
-                  <div className="mt-8 flex flex-col gap-2.5 border-t border-[#E5E5E5] pt-6 sm:flex-row">
+                  <div className="mt-8 flex flex-col gap-2.5 border-t border-[#E5E5E5] pt-6 xl:flex-row">
                     <button
                       type="button"
                       onClick={() => handleSelectPackageForQuote(pkg.name)}
-                      className={`inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold transition focus:outline-none focus:ring-2 focus:ring-[#121212] ${
+                      className={`inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold transition focus:outline-none focus:ring-2 focus:ring-[#FF8500] ${
                         pkg.highlighted
                           ? 'bg-[#FF8500] text-[#121212] hover:bg-[#ff9624]'
                           : 'bg-[#121212] text-white hover:bg-[#242424]'
