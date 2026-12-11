@@ -51,10 +51,14 @@ const trackEvent = (name, params = {}) => { if (typeof window.gtag === 'function
 const AnalyticsPreferences = () => {
   const [expanded,setExpanded] = useState(false);
   const [choice,setChoice] = useState(()=>localStorage.getItem('learnify_analytics') || '');
+  const pageViewSent = useRef(false);
   useEffect(()=>{
     if (!/^G-[A-Z0-9]+$/.test(GA4_ID)) return;
     window['ga-disable-' + GA4_ID] = choice === 'no';
-    if (choice === 'no') return;
+    if (choice === 'no') {
+      if (window.gtag) window.gtag('consent','update',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+      return;
+    }
     if (!window.gtag) {
       window.dataLayer = window.dataLayer || [];
       window.gtag = function(){window.dataLayer.push(arguments);};
@@ -65,9 +69,24 @@ const AnalyticsPreferences = () => {
       script.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(GA4_ID);
       document.head.appendChild(script);
     }
-    if(choice==='yes') { window.gtag('consent','update',{analytics_storage:'granted'}); window.gtag('event','page_view'); }
+    if(choice==='yes') window.gtag('consent','update',{analytics_storage:'granted'});
+    // Send one initial page_view. With consent denied, Google Consent Mode limits storage.
+    if(!pageViewSent.current) {
+      window.gtag('event','page_view',{page_location:window.location.href,page_title:document.title});
+      pageViewSent.current = true;
+    }
   },[choice]);
-  const choose=value=>{localStorage.setItem('learnify_analytics',value);if(value==='no' && window.gtag) window.gtag('consent','update',{analytics_storage:'denied'});setChoice(value);setExpanded(false);};
+  const choose=value=>{
+    localStorage.setItem('learnify_analytics',value);
+    if(window.gtag) window.gtag('consent','update',{
+      analytics_storage:value==='yes'?'granted':'denied',
+      ad_storage:'denied',
+      ad_user_data:'denied',
+      ad_personalization:'denied'
+    });
+    setChoice(value);
+    setExpanded(false);
+  };
   return <div><button type="button" aria-expanded={expanded} onClick={()=>setExpanded(v=>!v)} className="min-h-[36px] hover:text-[#FF8500]">Privacy &amp; Analytics Preferences</button>{expanded && <div className="mt-2 max-w-xs rounded-lg border border-[#444] p-3"><p>Basic cookieless measurement is automatic. You may allow analytics cookies or disable analytics entirely.</p><div className="mt-2 flex gap-3"><button type="button" onClick={()=>choose('yes')}>Allow cookies</button><button type="button" onClick={()=>choose('no')}>Disable analytics</button></div></div>}</div>;
 };
 const localToday = () => {
@@ -911,13 +930,24 @@ export default function App() {
   const [isOpeningChannel, setIsOpeningChannel] = useState(false);
 
   useEffect(() => {
+    let quoteFormStarted = false;
     const click = e => {
       const href = e.target.closest?.('a[href]')?.getAttribute('href') || '';
       if (href.startsWith('https://wa.me/')) trackEvent('contact_click',{method:'whatsapp'});
       else if (href.startsWith('mailto:')) trackEvent('contact_click',{method:'email'});
     };
+    const focus = e => {
+      if (!quoteFormStarted && e.target.closest?.('form')) {
+        quoteFormStarted = true;
+        trackEvent('quote_form_start',{form_name:'quote_request'});
+      }
+    };
     document.addEventListener('click',click);
-    return () => document.removeEventListener('click',click);
+    document.addEventListener('focusin',focus);
+    return () => {
+      document.removeEventListener('click',click);
+      document.removeEventListener('focusin',focus);
+    };
   }, []);
   // Legal Pages Modal State
   const [activeLegal, setActiveLegal] = useState(null);
@@ -1077,6 +1107,7 @@ export default function App() {
 
   // Pre-fill Quote Form from Service Cards & Navigate to Contact
   const handleSelectPackageForQuote = (packageName) => {
+    trackEvent('select_service_package',{service_package:packageName});
     setFormData((prev) => ({
       ...prev,
       servicePackage: packageName
@@ -1086,6 +1117,12 @@ export default function App() {
 
   // Sync Calculator Values directly into the Quote Request Form
   const handleTransferCalculatorToForm = () => {
+    trackEvent('calculator_quote_request',{
+      service_package:calcPackage,
+      value:calculatorSummary.estimatedTotal,
+      currency:'USD',
+      number_of_videos:calculatorSummary.safeVideos
+    });
     setFormData((prev) => ({
       ...prev,
       servicePackage: calcPackage,
@@ -1161,6 +1198,9 @@ export default function App() {
       errors.projectDescription = 'Please briefly describe your video project requirements.';
     }
     setFormErrors(errors);
+    if (Object.keys(errors).length > 0) {
+      trackEvent('quote_form_validation_error',{error_count:Object.keys(errors).length});
+    }
     return Object.keys(errors).length === 0;
   };
 
@@ -1218,7 +1258,15 @@ export default function App() {
   });
       setFormErrors({});
       setFormFeedback({type:'success',text:'Your quote request has been submitted successfully. Thank you! Our team will contact you by email.'});
-      trackEvent('generate_lead',{method:'website_quote'});
+      const rate = formData.servicePackage === 'Complete Video Production' ? 2 : 1;
+      const estimatedValue = rate * Number(formData.duration) * Number(formData.numberOfVideos);
+      trackEvent('generate_lead',{
+        method:'website_quote',
+        service_package:formData.servicePackage,
+        currency:'USD',
+        value:Number.isFinite(estimatedValue)?estimatedValue:0,
+        number_of_videos:Number(formData.numberOfVideos)
+      });
     } catch {
       setFormFeedback({type:'error',text:'We could not confirm your submission. Please try again or contact us via WhatsApp or email.'});
     } finally { setIsOpeningChannel(false); }
