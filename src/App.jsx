@@ -2450,36 +2450,33 @@ export default function App() {
         {/* ===================================================================
             17. OUR WORKING PROCESS (HORIZONTAL DESKTOP / VERTICAL MOBILE)
            =================================================================== */}
-        <section className="bg-[#121212] py-16 text-white sm:py-24">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="mx-auto max-w-2xl text-center">
-              <span className="text-xs font-bold uppercase tracking-widest text-[#FF8500]">
-                Step-by-Step Production Workflow
-              </span>
-              <h2 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-4xl">
-                From Your Idea to the Final Video
-              </h2>
+        <section id="workflow" className="relative overflow-hidden bg-[#121212] py-16 text-white sm:py-24">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_#FF850018,_transparent_60%)]" />
+          <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-3xl text-center">
+              <span className="inline-flex rounded-full border border-[#FF8500]/40 bg-[#FF8500]/10 px-4 py-2 text-xs font-bold uppercase tracking-widest text-[#FF8500]">Step-by-Step Production Workflow</span>
+              <h2 className="mt-5 text-3xl font-extrabold tracking-tight sm:text-5xl">From Your Idea to <span className="text-[#FF8500]">the Final Video</span></h2>
+              <p className="mt-4 text-sm leading-relaxed text-[#BDBDBD] sm:text-base">A clear, collaborative six-step process from your creative brief to final delivery.</p>
             </div>
-
-            <ol className="relative mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {WORKING_PROCESS_STEPS.map((item) => (
-                <li
-                  key={item.step}
-                  className="relative rounded-2xl border border-[#333333] bg-[#1A1A1A] p-6 transition hover:border-[#FF8500]/60"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#FF8500] font-heading text-sm font-extrabold text-[#121212]">
-                      {item.step}
-                    </span>
-                    <span className="text-xs font-semibold uppercase tracking-wider text-[#A3A3A3]">
-                      Step {item.step}
-                    </span>
+            <ol className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {WORKING_PROCESS_STEPS.map((item, idx) => (
+                <li key={item.step} className="group relative min-w-0 overflow-hidden rounded-3xl border border-[#383838] bg-gradient-to-br from-[#242424] to-[#191919] p-6 transition-colors hover:border-[#FF8500] sm:p-8">
+                  <span aria-hidden="true" className="pointer-events-none absolute right-5 top-2 text-7xl font-extrabold text-white/[0.05]">{item.step}</span>
+                  <div className="relative flex items-center gap-4">
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#FF8500] text-lg font-extrabold text-[#121212]">{item.step}</span>
+                    <div className="h-px flex-1 bg-gradient-to-r from-[#FF8500] to-[#383838]" />
+                    <span className="text-xs font-bold uppercase tracking-widest text-[#FF8500]">{['Brief','Select','Prepare','Create','Refine','Deliver'][idx]}</span>
                   </div>
-                  <h3 className="mt-5 text-lg font-bold text-white">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#A3A3A3]">{item.description}</p>
+                  <h3 className="relative mt-7 text-xl font-bold text-white">{item.title}</h3>
+                  <p className="relative mt-3 text-sm leading-relaxed text-[#BDBDBD]">{item.description}</p>
+                  <div aria-hidden="true" className="mt-6 flex gap-1.5">{WORKING_PROCESS_STEPS.map((step, n) => <span key={step.step} className={`h-1 flex-1 rounded-full ${n <= idx ? 'bg-[#FF8500]' : 'bg-[#424242]'}`} />)}</div>
                 </li>
               ))}
             </ol>
+            <div className="mt-8 flex flex-col items-start justify-between gap-5 rounded-2xl border border-[#FF8500]/30 bg-[#FF8500]/5 p-6 sm:flex-row sm:items-center">
+              <div><h3 className="text-lg font-bold">Ready to start your next video?</h3><p className="mt-1 text-sm text-[#BDBDBD]">Share your requirements with our creative team.</p></div>
+              <a href="#contact" className="inline-flex min-h-[48px] shrink-0 items-center justify-center rounded-xl bg-[#FF8500] px-6 py-3 text-sm font-bold text-[#121212] transition hover:bg-[#FFAA44] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Start Your Project <span aria-hidden="true" className="ml-2">↗</span></a>
+            </div>
           </div>
         </section>
 
