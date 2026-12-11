@@ -3637,7 +3637,33 @@ export default function App() {
                 <span className="inline-flex items-center gap-2 rounded-full border border-[#FF8500]/40 bg-[#FF8500]/10 px-4 py-2 text-xs font-bold uppercase tracking-widest text-[#FF8500]"><ShieldCheck className="h-4 w-4" aria-hidden="true" /> Built on trust</span>
                 <h2 id="trust-heading" className="mt-5 text-3xl font-extrabold tracking-tight sm:text-4xl">Work with Learnify <span className="text-[#FF8500]">with confidence</span></h2>
                 <p className="mt-4 max-w-md text-sm leading-relaxed text-[#D4D4D4] sm:text-base">Know who you are working with, communicate directly with our team, and agree on your project requirements before production begins.</p>
-                <button type="button" onClick={() => { window.location.hash = '/contact'; }} className="mt-6 inline-flex min-h-[48px] items-center gap-3 rounded-xl bg-[#FF8500] px-6 py-3 text-sm font-bold text-[#121212] transition-colors hover:bg-[#FFAA44] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Discuss Your Project <span aria-hidden="true">↗</span></button>
+                <style>{`
+                  @keyframes learnifyDiscussShine {
+                    0%, 55% { transform: translateX(-160%) skewX(-18deg); opacity: 0; }
+                    68% { opacity: .9; }
+                    100% { transform: translateX(420%) skewX(-18deg); opacity: 0; }
+                  }
+                  @media (prefers-reduced-motion: no-preference) {
+                    .learnify-discuss-shine { animation: learnifyDiscussShine 3.2s ease-in-out infinite; }
+                  }
+                  @media (prefers-reduced-motion: reduce) {
+                    .learnify-discuss-shine { animation: none !important; }
+                  }
+                `}</style>
+                <button
+                  type="button"
+                  onClick={() => { window.location.hash = '/contact'; }}
+                  className="group relative isolate mt-6 inline-flex min-h-[58px] items-center justify-center gap-3 overflow-hidden rounded-2xl border border-[#FFD09A] bg-gradient-to-r from-[#FF7900] via-[#FFA126] to-[#FF8500] px-5 py-3 text-sm font-extrabold text-[#17100A] shadow-[0_8px_26px_rgba(255,133,0,0.28)] transition duration-300 hover:-translate-y-1 hover:scale-[1.025] hover:brightness-110 hover:shadow-[0_14px_34px_rgba(255,133,0,0.42)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:px-6"
+                >
+                  <span aria-hidden="true" className="learnify-discuss-shine pointer-events-none absolute inset-y-[-35%] left-0 w-1/3 -translate-x-[160%] bg-gradient-to-r from-transparent via-white/75 to-transparent blur-sm" />
+                  <span className="relative flex h-9 w-9 items-center justify-center rounded-xl border border-black/10 bg-[#171717] text-[#FF9A1F] shadow-inner transition duration-300 group-hover:rotate-[-8deg] group-hover:scale-110">
+                    <MessageSquare className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  <span className="relative">Discuss Your Project</span>
+                  <span aria-hidden="true" className="relative flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-[#FF9A1F] shadow-md transition duration-300 group-hover:translate-x-1">
+                    <ArrowUpRight className="h-4 w-4" />
+                  </span>
+                </button>
               </div>
               <div className="grid gap-4 sm:grid-cols-3">
                 {[[ShieldCheck, '2023', 'Established in 2023', 'A dedicated video editing agency based in Bangladesh.'], [Users, '05', 'Five-person editing team', 'Collaborate with our founder and editing specialists.'], [MessageSquare, 'Direct', 'Direct communication', 'Discuss your scope, pricing and delivery expectations before starting.']].map(([Icon, metric, title, copy]) => (
