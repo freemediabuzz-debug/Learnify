@@ -2486,42 +2486,29 @@ export default function App() {
         {/* ===================================================================
             18. BUSINESS CREDENTIALS SECTION (PRIVACY-SAFE VERIFICATION)
            =================================================================== */}
-        <section className="border-b border-[#E5E5E5] bg-[#F7F7F7] py-14 sm:py-20">
+        <section id="credentials" className="border-b border-[#E5E5E5] bg-[#F7F7F7] py-16 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-sm sm:p-10">
-              <div className="grid items-center gap-8 lg:grid-cols-12">
-                <div className="lg:col-span-6">
-                  <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#D96B00]">
-                    <ShieldCheck className="h-4 w-4" />
-                    Registered Agency Operations
+            <div className="overflow-hidden rounded-[2rem] border border-[#333] bg-[#121212] text-white shadow-xl">
+              <div className="grid gap-8 p-6 sm:p-10 lg:grid-cols-2 lg:p-12">
+                <div>
+                  <span className="inline-flex items-center gap-2 rounded-full border border-[#FF8500]/40 bg-[#FF8500]/10 px-4 py-2 text-xs font-bold uppercase tracking-widest text-[#FF8500]"><ShieldCheck className="h-4 w-4" /> Registered Agency Operations</span>
+                  <h2 className="mt-5 text-3xl font-extrabold tracking-tight sm:text-5xl">A Professional Business <span className="text-[#FF8500]">You Can Trust</span></h2>
+                  <p className="mt-5 text-sm leading-relaxed text-[#D4D4D4] sm:text-base">Learnify operates as a trade-licensed video editing business in Bangladesh, registered under <strong className="text-white">Learnify Computer Center</strong>.</p>
+                  <div className="mt-7 grid gap-3 sm:grid-cols-2">
+                    {['Trade-Licensed Business','Established in 2023','Narayanganj, Bangladesh','Professional Creative Team','Direct Business Communication'].map(credential => <div key={credential} className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-4"><CheckCircle2 className="h-5 w-5 shrink-0 text-[#FF8500]" /><span className="text-sm font-semibold">{credential}</span></div>)}
                   </div>
-                  <h2 className="mt-2 text-2xl font-bold text-[#121212] sm:text-3xl">
-                    A Professional Business You Can Trust
-                  </h2>
-                  <p className="mt-3 text-sm leading-relaxed text-[#404040] sm:text-base">
-                    Learnify operates as a trade-licensed video editing business in Bangladesh
-                    (registered under <strong className="text-[#121212]">Learnify Computer Center</strong>).
-                    Relevant business credentials can be provided upon request for client
-                    verification.
-                  </p>
                 </div>
-
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:col-span-6">
-                  {[
-                    'Trade-Licensed Business',
-                    'Established in 2023',
-                    'Based in Narayanganj, Bangladesh',
-                    'Professional Creative Team',
-                    'Direct Business Communication'
-                  ].map((credential) => (
-                    <div
-                      key={credential}
-                      className="flex items-center gap-3 rounded-xl border border-[#E5E5E5] bg-[#F7F7F7] px-4 py-3.5"
-                    >
-                      <CheckCircle2 className="h-5 w-5 shrink-0 text-[#FF8500]" />
-                      <span className="text-sm font-semibold text-[#121212]">{credential}</span>
-                    </div>
-                  ))}
+                <div className="flex flex-col justify-center rounded-2xl border border-[#FF8500]/40 bg-[#202020] p-6 sm:p-8">
+                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#FF8500] text-black"><ShieldCheck className="h-8 w-8" /></div>
+                  <p className="mt-5 text-xs font-bold uppercase tracking-widest text-[#FF8500]">Business Documentation</p>
+                  <h3 className="mt-2 text-2xl font-bold">Official Trade License</h3>
+                  <dl className="mt-5 divide-y divide-white/10 text-sm">
+                    <div className="py-3"><dt className="text-gray-400">Registered business</dt><dd className="mt-1 font-semibold">Learnify Computer Center</dd></div>
+                    <div className="py-3"><dt className="text-gray-400">Issuing authority</dt><dd className="mt-1 font-semibold">Bandar Union Parishad</dd></div>
+                    <div className="py-3"><dt className="text-gray-400">Fiscal year</dt><dd className="mt-1 font-semibold">2026–2027</dd></div>
+                  </dl>
+                  <p className="mt-4 text-sm leading-relaxed text-gray-300">Business credentials are available upon request for client verification.</p>
+                  <a href="#contact" className="mt-5 inline-flex items-center justify-center rounded-xl bg-[#FF8500] px-5 py-3 font-bold text-black hover:bg-orange-400 focus-visible:ring-2 focus-visible:ring-white">Request Trade License</a>
                 </div>
               </div>
             </div>
