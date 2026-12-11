@@ -2379,14 +2379,14 @@ export default function App() {
             <button type="button" onClick={() => scrollToSection('contact')} className="mt-6 rounded-xl bg-[#FF8500] px-5 py-3 font-bold text-[#121212]">Discuss Your Project</button>
           </div>
         </section>
-        <section id="team" className="bg-white py-16 sm:py-24">
+        <section id="team" className="bg-[#F7F7F7] py-16 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-2xl text-center">
-              <span className="text-xs font-bold uppercase tracking-widest text-[#D96B00]">
+              <span className="inline-flex rounded-full border border-orange-200 bg-orange-50 px-4 py-2 text-xs font-bold uppercase tracking-widest text-[#A64B00]">
                 Our Creative Team
               </span>
-              <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#121212] sm:text-4xl">
-                Meet the People Behind Learnify
+              <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#121212] sm:text-5xl">
+                Meet the People Behind <span className="text-[#A64B00]">Learnify</span>
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-[#525252] sm:text-base">
                 A dedicated five-member creative team working together to bring your ideas to
@@ -2399,11 +2399,11 @@ export default function App() {
               <div
                 key={founder.name}
                 role="button" tabIndex={0} aria-label={'View company ID card for ' + founder.name} onClick={() => openTeamId(founder)} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openTeamId(founder); } }}
-                className="cursor-pointer focus-visible:ring-2 focus-visible:ring-orange-500 mx-auto mt-10 max-w-3xl rounded-2xl border-2 border-[#FF8500]/40 bg-[#121212] p-6 text-white shadow-lg sm:p-8"
+                className="group relative cursor-pointer overflow-hidden focus-visible:ring-2 focus-visible:ring-orange-500 mx-auto mt-12 rounded-[2rem] border border-[#FF8500]/50 bg-gradient-to-br from-[#121212] via-[#202020] to-[#121212] p-6 text-white shadow-xl transition hover:border-[#FF8500] sm:p-10"
               >
-                <div className="flex flex-col items-center gap-6 text-center sm:flex-row sm:text-left">
+                <div className="flex flex-col items-center gap-8 text-center sm:flex-row sm:text-left">
                   <div
-                    className="relative flex h-40 w-40 shrink-0 items-center justify-center rounded-2xl border border-[#FF8500]/40 bg-[#242424] font-heading text-2xl font-extrabold text-[#FF8500] sm:h-48 sm:w-48"
+                    className="relative flex h-40 w-40 shrink-0 items-center justify-center rounded-2xl border border-[#FF8500]/40 bg-[#242424] font-heading text-2xl font-extrabold text-[#FF8500] sm:h-64 sm:w-64"
                   >
                     <span>{founder.initials}</span><img src={founder.photo} alt={founder.name} loading="lazy" className="absolute inset-0 h-full w-full rounded-2xl object-cover object-[43%_35%]" onError={e => { e.currentTarget.style.display = 'none'; }} />
                   </div>
@@ -2411,32 +2411,32 @@ export default function App() {
                     <span className="inline-block rounded-full bg-[#FF8500] px-3 py-1 text-xs font-bold text-[#121212]">
                       {founder.role}
                     </span>
-                    <h3 className="mt-2.5 text-2xl font-bold text-white">{founder.name}</h3>
+                    <h3 className="mt-4 text-3xl font-extrabold text-white sm:text-4xl">{founder.name}</h3>
                     <p className="mt-1 text-sm font-medium text-[#D4D4D4]">{founder.experience}</p>
-                    <p className="mt-2 text-xs text-[#A3A3A3]">
+                    <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#D4D4D4]">
                       Leading creative direction, quality control, and international client
                       production workflows at Learnify.
-                    </p><span className="mt-3 inline-block text-sm font-semibold underline text-[#FF8500]">View Company ID Card</span>
+                    </p><span className="mt-5 inline-flex rounded-xl border border-[#FF8500]/60 px-4 py-3 text-sm font-bold text-[#FF8500] transition group-hover:bg-[#FF8500] group-hover:text-black">View Company ID Card</span>
                   </div>
                 </div>
               </div>
             ))}
 
             {/* Remaining 4 Team Members Grid */}
-            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {TEAM_MEMBERS.filter((m) => !m.isFounder).map((member) => (
                 <div
                   key={member.name}
                 role="button" tabIndex={0} aria-label={'View company ID card for ' + member.name} onClick={() => openTeamId(member)} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openTeamId(member); } }}
-                  className="cursor-pointer focus-visible:ring-2 focus-visible:ring-orange-500 flex flex-col items-center rounded-2xl border border-[#E5E5E5] bg-[#F7F7F7] p-6 text-center transition hover:border-[#FF8500]/60 hover:bg-white hover:shadow-sm"
+                  className="group cursor-pointer focus-visible:ring-2 focus-visible:ring-orange-500 flex min-w-0 flex-col items-center overflow-hidden rounded-3xl border border-[#E5E5E5] bg-white p-3 text-center shadow-sm transition duration-300 motion-safe:hover:-translate-y-1 hover:border-[#FF8500] hover:shadow-xl"
                 >
                   <div
-                    className="relative flex aspect-[4/5] w-full max-w-[220px] items-center justify-center rounded-2xl border border-[#D4D4D4] bg-white font-heading text-lg font-bold text-[#121212]"
+                    className="relative flex aspect-[4/5] w-full items-center justify-center overflow-hidden rounded-2xl bg-[#E5E5E5] font-heading text-lg font-bold text-[#121212]"
                   >
-                    <span>{member.initials}</span><img src={member.photo} alt={member.name} loading="lazy" className="absolute inset-0 h-full w-full rounded-2xl object-cover object-center" onError={e => { e.currentTarget.style.display = 'none'; }} />
+                    <span>{member.initials}</span><img src={member.photo} alt={member.name} loading="lazy" className="absolute inset-0 h-full w-full rounded-2xl object-cover object-center transition duration-500 motion-safe:group-hover:scale-105" onError={e => { e.currentTarget.style.display = 'none'; }} />
                   </div>
-                  <h3 className="mt-4 text-lg font-bold text-[#121212]">{member.name}</h3>
-                  <p className="mt-1 text-sm font-semibold text-[#D96B00]">{member.role}</p><span className="mt-3 text-xs font-semibold underline text-[#D96B00]">View Company ID Card</span>
+                  <h3 className="mt-5 px-2 text-lg font-extrabold text-[#121212]">{member.name}</h3>
+                  <p className="mt-2 rounded-full bg-orange-50 px-3 py-1 text-xs font-bold text-[#A64B00]">{member.role}</p><span className="mb-2 mt-5 w-full rounded-xl border border-[#E5E5E5] px-2 py-3 text-xs font-bold text-[#121212] transition group-hover:border-[#FF8500] group-hover:bg-[#121212] group-hover:text-white">View Company ID Card</span>
                 </div>
               ))}
             </div>
