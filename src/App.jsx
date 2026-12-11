@@ -1433,6 +1433,127 @@ const ServicesPage = () => {
   );
 };
 
+
+const TeamPage = () => {
+  const [teamId, setTeamId] = useState(null);
+  const [idSide, setIdSide] = useState(1);
+  const TEAM_ID_FILES = {"SA":"Shiam.pdf","MY":"younos.pdf","MM":"Maruf.pdf","AH":"Abir.pdf","ME":"emran.pdf"};
+  const openTeamId = person => {
+    setTeamId(person);
+    setIdSide(1);
+    document.getElementById('team-id-dialog')?.showModal();
+  };
+
+  useEffect(() => {
+    document.title = 'Our Creative Team | Learnify';
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, []);
+
+  return (
+    <div className="min-h-screen overflow-x-hidden bg-white text-[#121212] antialiased">
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap');
+        :root { --font-heading: 'Poppins', sans-serif; --font-body: 'Inter', sans-serif; }
+        html { font-family: var(--font-body); }
+        h1,h2,h3,h4 { font-family: var(--font-heading); }
+      `}</style>
+      <header className="sticky top-0 z-40 border-b border-[#FF8500]/30 bg-[#121212]/95 text-white shadow-lg backdrop-blur-xl">
+        <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:min-h-20 sm:px-6 lg:px-8">
+          <a href="/#home" aria-label="Learnify Home" className="inline-flex items-center gap-3 rounded-lg">
+            <span className="rounded-xl border border-white/10 bg-white px-3 py-2"><LearnifyLogo variant="light" className="h-7 w-auto sm:h-8" /></span>
+            <span className="hidden border-l border-white/15 pl-3 text-[10px] font-semibold uppercase leading-tight tracking-widest text-[#D4D4D4] sm:block">Creative<br/>Production</span>
+          </a>
+          <nav aria-label="Team page navigation" className="hidden items-center gap-1 rounded-2xl border border-white/10 bg-white/5 p-1.5 lg:flex">
+            {[['Home','/#home'],['About','/#about'],['Services','#/services'],['Portfolio','#/portfolio'],['Pricing','#/pricing'],['Team','#/team'],['Contact','/#contact']].map(([label,href]) => <a key={label} href={href} aria-current={label === 'Team' ? 'page' : undefined} className={`rounded-xl px-3 py-2.5 text-sm font-medium transition hover:bg-white/10 hover:text-[#FFAA45] ${label === 'Team' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#E5E5E5]'}`}>{label}</a>)}
+          </nav>
+          <a href="/#contact" className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-[#FF8500] px-4 py-2.5 text-sm font-bold text-[#121212] transition hover:bg-[#ff9624]">Get a Quote <ArrowRight className="h-4 w-4" /></a>
+        </div>
+        <nav aria-label="Mobile page navigation" className="flex gap-2 overflow-x-auto border-t border-white/10 px-4 py-2 lg:hidden">
+          {[['Home','/#home'],['About','/#about'],['Services','#/services'],['Portfolio','#/portfolio'],['Pricing','#/pricing'],['Team','#/team'],['Contact','/#contact']].map(([label,href]) => <a key={label} href={href} className={`whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold ${label === 'Team' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#D4D4D4]'}`}>{label}</a>)}
+        </nav>
+      </header>
+      <main id="main-content">
+        <div className="bg-[#121212] px-4 py-12 text-center text-white sm:py-16">
+          <span className="inline-flex rounded-full border border-[#FF8500]/30 bg-[#FF8500]/10 px-4 py-2 text-xs font-bold uppercase tracking-widest text-[#FF8500]">Meet the People Behind Learnify</span>
+          <h1 className="mt-5 text-4xl font-extrabold tracking-tight sm:text-6xl">Our Creative <span className="text-[#FF8500]">Team</span></h1>
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#D4D4D4] sm:text-base">Get to know the five-member team behind Learnify's video editing and production services.</p>
+        </div>
+        <section id="team" className="bg-[#F7F7F7] py-16 sm:py-24">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-2xl text-center">
+              <span className="inline-flex rounded-full border border-orange-200 bg-orange-50 px-4 py-2 text-xs font-bold uppercase tracking-widest text-[#A64B00]">
+                Our Creative Team
+              </span>
+              <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#121212] sm:text-5xl">
+                Meet the People Behind <span className="text-[#A64B00]">Learnify</span>
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-[#525252] sm:text-base">
+                A dedicated five-member creative team working together to bring your ideas to
+                life.
+              </p>
+            </div>
+
+            {/* Founder Featured Card */}
+            {TEAM_MEMBERS.filter((m) => m.isFounder).map((founder) => (
+              <div
+                key={founder.name}
+                role="button" tabIndex={0} aria-label={'View company ID card for ' + founder.name} onClick={() => openTeamId(founder)} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openTeamId(founder); } }}
+                className="group relative cursor-pointer overflow-hidden focus-visible:ring-2 focus-visible:ring-orange-500 mx-auto mt-12 rounded-[2rem] border border-[#FF8500]/50 bg-gradient-to-br from-[#121212] via-[#202020] to-[#121212] p-6 text-white shadow-xl transition hover:border-[#FF8500] sm:p-10"
+              >
+                <div className="flex flex-col items-center gap-8 text-center sm:flex-row sm:text-left">
+                  <div
+                    className="relative flex h-40 w-40 shrink-0 items-center justify-center rounded-2xl border border-[#FF8500]/40 bg-[#242424] font-heading text-2xl font-extrabold text-[#FF8500] sm:h-64 sm:w-64"
+                  >
+                    <span>{founder.initials}</span><img src={founder.photo} alt={founder.name} loading="lazy" className="absolute inset-0 h-full w-full rounded-2xl object-cover object-[43%_35%]" onError={e => { e.currentTarget.style.display = 'none'; }} />
+                  </div>
+                  <div>
+                    <span className="inline-block rounded-full bg-[#FF8500] px-3 py-1 text-xs font-bold text-[#121212]">
+                      {founder.role}
+                    </span>
+                    <h3 className="mt-4 text-3xl font-extrabold text-white sm:text-4xl">{founder.name}</h3>
+                    <p className="mt-1 text-sm font-medium text-[#D4D4D4]">{founder.experience}</p>
+                    <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#D4D4D4]">
+                      Leading creative direction, quality control, and international client
+                      production workflows at Learnify.
+                    </p><span className="mt-5 inline-flex rounded-xl border border-[#FF8500]/60 px-4 py-3 text-sm font-bold text-[#FF8500] transition group-hover:bg-[#FF8500] group-hover:text-black">View Company ID Card</span>
+                  </div>
+                </div>
+              </div>
+            ))}
+
+            {/* Remaining 4 Team Members Grid */}
+            <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {TEAM_MEMBERS.filter((m) => !m.isFounder).map((member) => (
+                <div
+                  key={member.name}
+                role="button" tabIndex={0} aria-label={'View company ID card for ' + member.name} onClick={() => openTeamId(member)} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openTeamId(member); } }}
+                  className="group cursor-pointer focus-visible:ring-2 focus-visible:ring-orange-500 flex min-w-0 flex-col items-center overflow-hidden rounded-3xl border border-[#E5E5E5] bg-white p-3 text-center shadow-sm transition duration-300 motion-safe:hover:-translate-y-1 hover:border-[#FF8500] hover:shadow-xl"
+                >
+                  <div
+                    className="relative flex aspect-[4/5] w-full items-center justify-center overflow-hidden rounded-2xl bg-[#E5E5E5] font-heading text-lg font-bold text-[#121212]"
+                  >
+                    <span>{member.initials}</span><img src={member.photo} alt={member.name} loading="lazy" className="absolute inset-0 h-full w-full rounded-2xl object-cover object-center transition duration-500 motion-safe:group-hover:scale-105" onError={e => { e.currentTarget.style.display = 'none'; }} />
+                  </div>
+                  <h3 className="mt-5 px-2 text-lg font-extrabold text-[#121212]">{member.name}</h3>
+                  <p className="mt-2 rounded-full bg-orange-50 px-3 py-1 text-xs font-bold text-[#A64B00]">{member.role}</p><span className="mb-2 mt-5 w-full rounded-xl border border-[#E5E5E5] px-2 py-3 text-xs font-bold text-[#121212] transition group-hover:border-[#FF8500] group-hover:bg-[#121212] group-hover:text-white">View Company ID Card</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        <dialog id="team-id-dialog" aria-labelledby="team-id-title" className="fixed inset-0 m-auto max-h-[92dvh] w-[94vw] max-w-xl overflow-y-auto rounded-2xl border border-[#333] bg-[#121212] p-4 text-white shadow-2xl backdrop:bg-black/80 sm:p-6" onClose={() => setTeamId(null)} onClick={e => { if(e.target === e.currentTarget) e.currentTarget.close(); }}>
+<div className="flex items-center justify-between gap-3"><div><p className="text-xs font-bold uppercase tracking-widest text-[#FF8500]">Learnify · Company ID</p><h2 id="team-id-title" className="mt-1 text-lg font-bold sm:text-xl">{teamId?.name}</h2><p className="text-sm text-gray-300">{teamId?.role}</p></div><button type="button" autoFocus aria-label="Close ID card" onClick={() => document.getElementById('team-id-dialog').close()} className="rounded-full border border-white/30 p-3 hover:bg-white/10"><X className="h-5 w-5" /></button></div>
+{teamId && <><div className="my-4 grid grid-cols-2 gap-1 rounded-xl bg-[#252525] p-1" role="group" aria-label="ID card side">{[1,2].map(side => <button key={side} type="button" aria-pressed={idSide === side} onClick={() => setIdSide(side)} className={'rounded-lg px-3 py-2.5 text-sm font-bold transition ' + (idSide === side ? 'bg-[#FF8500] text-black' : 'text-gray-300 hover:bg-white/10')}>{side === 1 ? 'Front Side' : 'Back Side'}</button>)}</div>
+<div className="flex justify-center rounded-xl bg-[#202020] p-3 sm:p-5"><img key={teamId.initials + idSide} src={import.meta.env.BASE_URL + 'team/ids/' + TEAM_ID_FILES[teamId.initials].replace(/\.pdf$/i, '') + '-' + idSide + '.png'} alt={teamId.name + (idSide === 1 ? ' ID card front' : ' ID card back')} className="block max-h-[58dvh] max-w-full rounded-lg object-contain shadow-xl" /></div><p className="mt-3 text-center text-xs text-gray-400">Side {idSide} of 2 · Company identification</p></>}
+</dialog></section>
+        <div className="bg-[#F7F7F7] px-4 pb-16 text-center">
+          <a href="/#home" className="group inline-flex min-h-[56px] items-center gap-3 rounded-2xl border border-[#39332D] bg-gradient-to-r from-[#24201C] to-[#121212] px-7 py-3.5 text-sm font-bold text-white shadow-lg transition hover:-translate-y-1 hover:border-[#FF8500] hover:shadow-[0_14px_34px_rgba(255,133,0,0.22)] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"><span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FF8500] text-[#121212]"><ArrowRight className="h-4 w-4 rotate-180" /></span>Back to Learnify Home</a>
+        </div>
+      </main>
+      <footer className="border-t border-[#FF8500]/25 bg-[#121212] py-8 text-center text-xs text-[#A3A3A3]"><p>© {new Date().getFullYear()} Learnify. All Rights Reserved.</p><p className="mt-2">Professional Video Production &amp; Editing Agency</p></footer>
+    </div>
+  );
+};
+
 /**
  * ============================================================================
  * MAIN APPLICATION COMPONENT
@@ -1446,12 +1567,14 @@ export default function App() {
   const [isPortfolioPage, setIsPortfolioPage] = useState(() => window.location.hash === '#/portfolio');
   const [isShowreelPage, setIsShowreelPage] = useState(() => window.location.hash === '#/showreel');
   const [isServicesPage, setIsServicesPage] = useState(() => window.location.hash === '#/services');
+  const [isTeamPage, setIsTeamPage] = useState(() => window.location.hash === '#/team');
   useEffect(() => {
     const syncRoute = () => {
       setIsPricingPage(window.location.hash === '#/pricing');
       setIsPortfolioPage(window.location.hash === '#/portfolio');
       setIsShowreelPage(window.location.hash === '#/showreel');
       setIsServicesPage(window.location.hash === '#/services');
+      setIsTeamPage(window.location.hash === '#/team');
     };
     window.addEventListener('hashchange', syncRoute);
     return () => window.removeEventListener('hashchange', syncRoute);
@@ -1879,6 +2002,7 @@ export default function App() {
   if (isPortfolioPage) return <PortfolioPage />;
   if (isShowreelPage) return <ShowreelPage />;
   if (isServicesPage) return <ServicesPage />;
+  if (isTeamPage) return <TeamPage />;
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-white text-[#121212] antialiased selection:bg-[#FF8500] selection:text-[#121212]">
@@ -2311,10 +2435,12 @@ export default function App() {
                   </button>
                   <button
                     type="button"
-                    onClick={() => scrollToSection('team')}
-                    className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl border border-[#D4D4D4] bg-white px-6 py-3 text-sm font-semibold text-[#121212] transition hover:border-[#FF8500] hover:text-[#D96B00]"
+                    onClick={() => { window.location.hash = '/team'; }}
+                    className="group inline-flex min-h-[50px] items-center justify-center gap-3 rounded-xl border border-[#39332D] bg-gradient-to-r from-[#24201C] to-[#121212] px-5 py-3 text-sm font-bold text-white shadow-md transition duration-300 hover:-translate-y-0.5 hover:border-[#FF8500] hover:shadow-[0_10px_26px_rgba(255,133,0,0.18)] focus:outline-none focus:ring-2 focus:ring-[#FF8500] sm:px-6"
                   >
-                    Meet Our 5-Member Team
+                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#FF8500] text-[#121212] transition-transform duration-300 group-hover:scale-110"><Users className="h-4 w-4" /></span>
+                    <span>Meet Our 5-Member Team</span>
+                    <ArrowRight className="h-4 w-4 text-[#FF8500] transition-transform duration-300 group-hover:translate-x-1" />
                   </button>
                 </div>
               </div>
