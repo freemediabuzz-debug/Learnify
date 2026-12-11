@@ -1055,9 +1055,9 @@ export default function App() {
     const parsedDuration = Number(calcDuration);
     const parsedVideos = Number(calcVideos);
 
-    const isDurationValid = Number.isFinite(parsedDuration) && parsedDuration > 0;
+    const isDurationValid = Number.isFinite(parsedDuration) && parsedDuration >= 0.5 && parsedDuration <= 600;
     const isVideosValid =
-      Number.isSafeInteger(parsedVideos) && parsedVideos >= 1;
+      Number.isSafeInteger(parsedVideos) && parsedVideos >= 1 && parsedVideos <= 100;
 
     const safeDuration = isDurationValid ? parsedDuration : 0;
     const safeVideos = isVideosValid ? parsedVideos : 0;
@@ -2264,6 +2264,8 @@ export default function App() {
                         </label>
                         <input
                           id="calc-duration"
+                          aria-invalid={!calculatorSummary.isDurationValid}
+                          max="600"
                           type="number"
                           inputMode="decimal"
                           min="0.5"
@@ -2275,7 +2277,7 @@ export default function App() {
                         />
                         {!calculatorSummary.isDurationValid && (
                           <p className="mt-1.5 text-xs text-amber-400" role="alert">
-                            Enter a positive duration (e.g., 10, 15.5, 20).
+                            Enter a duration between 0.5 and 600 minutes.
                           </p>
                         )}
                       </div>
@@ -2289,6 +2291,8 @@ export default function App() {
                         </label>
                         <input
                           id="calc-videos"
+                          aria-invalid={!calculatorSummary.isVideosValid}
+                          max="100"
                           type="number"
                           inputMode="numeric"
                           min="1"
@@ -2300,7 +2304,7 @@ export default function App() {
                         />
                         {!calculatorSummary.isVideosValid && (
                           <p className="mt-1.5 text-xs text-amber-400" role="alert">
-                            Enter a positive whole number (1 or more).
+                            Enter a whole number between 1 and 100.
                           </p>
                         )}
                       </div>
