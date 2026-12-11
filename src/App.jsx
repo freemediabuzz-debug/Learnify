@@ -2522,24 +2522,24 @@ export default function App() {
         {/* ===================================================================
             19. FAQ SECTION (ACCESSIBLE ACCORDION WITH ALL 13 VERIFIED Q&As)
            =================================================================== */}
-        <section id="faq" className="bg-white py-16 sm:py-24">
-          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-            <div className="text-center">
-              <span className="text-xs font-bold uppercase tracking-widest text-[#D96B00]">
+        <section id="faq" className="bg-gradient-to-br from-white via-[#F7F7F7] to-[#FFF3E5] py-16 sm:py-24">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="grid items-start gap-8 lg:grid-cols-12"><div className="rounded-3xl bg-[#121212] p-7 text-white shadow-xl sm:p-10 lg:col-span-4 lg:sticky lg:top-24">
+              <span className="inline-flex rounded-full border border-[#FF8500]/40 bg-[#FF8500]/10 px-3 py-2 text-xs font-bold uppercase tracking-widest text-[#FF8500]">
                 Answers to Common Questions
               </span>
-              <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#121212] sm:text-4xl">
-                Frequently Asked Questions
-              </h2>
+              <h2 className="mt-6 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+                Frequently Asked <span className="text-[#FF8500]">Questions</span>
+              </h2><p className="mt-4 text-sm leading-relaxed text-[#D4D4D4]">Everything you need to know about our services, pricing and production process.</p><div className="mt-8 border-t border-white/15 pt-6"><p className="font-bold">Still have a question?</p><p className="mt-2 text-sm text-[#D4D4D4]">Let’s discuss your next video project.</p><a href="#contact" className="mt-5 inline-flex min-h-[48px] items-center justify-center rounded-xl bg-[#FF8500] px-5 py-3 text-sm font-bold text-[#121212] hover:bg-[#FFAA44]">Contact Our Team</a></div>
             </div>
 
-            <div className="mt-10 divide-y divide-[#E5E5E5] rounded-2xl border border-[#E5E5E5] bg-white shadow-sm">
+            <div className="min-w-0 space-y-3 lg:col-span-8">
               {FAQ_ITEMS.map((faq, idx) => {
                 const isOpen = openFaqIndex === idx;
                 const buttonId = `faq-trigger-${idx}`;
                 const panelId = `faq-panel-${idx}`;
                 return (
-                  <div key={faq.question}>
+                  <div key={faq.question} className={`overflow-hidden rounded-2xl border bg-white transition-colors ${isOpen ? "border-[#FF8500] shadow-md" : "border-[#E5E5E5] hover:border-[#FF8500]/60"}`}>
                     <h3>
                       <button
                         id={buttonId}
@@ -2549,7 +2549,7 @@ export default function App() {
                         onClick={() => setOpenFaqIndex(isOpen ? -1 : idx)}
                         className="flex min-h-[56px] w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-bold text-[#121212] transition hover:bg-[#F7F7F7] focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[#FF8500] sm:px-6 sm:text-base"
                       >
-                        <span>{faq.question}</span>
+                        <span className="flex min-w-0 items-center gap-3"><span aria-hidden="true" className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-xs font-bold ${isOpen ? "bg-[#FF8500] text-[#121212]" : "bg-[#FFF0DD] text-[#995000]"}`}>{String(idx + 1).padStart(2, "0")}</span><span>{faq.question}</span></span>
                         <ChevronDown
                           className={`h-5 w-5 shrink-0 text-[#D96B00] transition-transform duration-200 ${
                             isOpen ? 'rotate-180' : ''
@@ -2562,7 +2562,7 @@ export default function App() {
                         id={panelId}
                         role="region"
                         aria-labelledby={buttonId}
-                        className="px-5 pb-5 pt-1 text-sm leading-relaxed text-[#404040] sm:px-6"
+                        className="border-t border-[#F0E5D8] bg-[#FFFAF4] px-5 py-5 text-sm leading-relaxed text-[#404040] sm:px-6"
                       >
                         {faq.answer}
                       </div>
@@ -2570,6 +2570,7 @@ export default function App() {
                   </div>
                 );
               })}
+            </div>
             </div>
           </div>
         </section>
