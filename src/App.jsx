@@ -1298,7 +1298,7 @@ export default function App() {
       {/* =====================================================================
           7. HEADER AND NAVIGATION (STICKY, ACCESSIBLE, MOBILE-FRIENDLY)
          ===================================================================== */}
-      <header className="sticky top-0 z-40 border-b border-[#E5E5E5] bg-white/95 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-[#FF8500]/30 bg-[#121212]/95 text-white shadow-lg backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:h-20 sm:px-6 lg:px-8">
           {/* Original Learnify Wordmark Logo */}
           <a
@@ -1307,14 +1307,14 @@ export default function App() {
               e.preventDefault();
               scrollToSection('home');
             }}
-            className="inline-flex items-center rounded-lg focus:outline-none focus:ring-2 focus:ring-[#FF8500] focus:ring-offset-2"
+            className="group inline-flex items-center gap-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#FF8500] focus:ring-offset-2 focus:ring-offset-[#121212]"
             aria-label="Learnify Home"
           >
-            <LearnifyLogo variant="light" className="h-8 w-auto sm:h-9" />
+            <span className="rounded-xl border border-white/10 bg-white px-3 py-2"><LearnifyLogo variant="light" className="h-7 w-auto sm:h-8" /></span><span className="hidden border-l border-white/15 pl-3 text-[10px] font-semibold uppercase leading-tight tracking-widest text-[#D4D4D4] xl:block">Creative<br/>Production</span>
           </a>
 
           {/* Desktop Navigation Links */}
-          <nav aria-label="Primary Navigation" className="hidden items-center gap-1 lg:flex">
+          <nav aria-label="Primary Navigation" className="hidden items-center gap-1 rounded-2xl border border-white/10 bg-white/5 p-1.5 lg:flex">
             {navLinks.map((link) => {
               const isActive = activeNav === link.id;
               return (
@@ -1326,10 +1326,10 @@ export default function App() {
                     scrollToSection(link.id);
                   }}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`rounded-lg px-3.5 py-2 text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#FF8500] ${
+                  className={`relative rounded-xl px-3 py-2.5 text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#FF8500] ${
                     isActive
-                      ? 'bg-[#FF8500]/10 font-semibold text-[#D96B00]'
-                      : 'text-[#303030] hover:bg-[#F7F7F7] hover:text-[#121212]'
+                      ? 'bg-[#FF8500]/15 font-semibold text-[#FFAA45] after:absolute after:bottom-0.5 after:left-1/2 after:h-0.5 after:w-4 after:-translate-x-1/2 after:rounded-full after:bg-[#FF8500]'
+                      : 'text-[#E5E5E5] hover:bg-white/10 hover:text-white'
                   }`}
                 >
                   {link.label}
@@ -1343,9 +1343,9 @@ export default function App() {
             <button
               type="button"
               onClick={() => scrollToSection('contact')}
-              className="hidden min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#FF8500] px-5 py-2.5 text-sm font-semibold text-[#121212] shadow-sm transition hover:bg-[#ff9624] focus:outline-none focus:ring-2 focus:ring-[#121212] focus:ring-offset-2 sm:inline-flex"
+              className="hidden min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#FF8500] px-5 py-2.5 text-sm font-semibold text-[#121212] shadow-[0_4px_20px_rgba(255,133,0,0.22)] transition hover:bg-[#ff9624] focus:outline-none focus:ring-2 focus:ring-[#121212] focus:ring-offset-2 sm:inline-flex"
             >
-              Get a Free Quote
+              Get a Free Quote <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
 
             <button
@@ -1354,7 +1354,7 @@ export default function App() {
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-navigation-drawer"
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#E5E5E5] bg-white text-[#121212] transition hover:border-[#FF8500] hover:text-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500] lg:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-white transition hover:border-[#FF8500] hover:text-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500] lg:hidden"
             >
               {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -1365,7 +1365,7 @@ export default function App() {
         {mobileMenuOpen && (
           <div
             id="mobile-navigation-drawer"
-            className="border-t border-[#E5E5E5] bg-white px-4 pb-6 pt-3 shadow-xl lg:hidden"
+            className="border-t border-white/10 bg-[#171717] px-4 pb-6 pt-3 shadow-xl lg:hidden"
           >
             <nav aria-label="Mobile Navigation" className="flex flex-col space-y-1">
               {navLinks.map((link) => {
@@ -1380,8 +1380,8 @@ export default function App() {
                     }}
                     className={`flex min-h-[44px] items-center justify-between rounded-xl px-4 py-2.5 text-base font-medium transition ${
                       isActive
-                        ? 'bg-[#FF8500]/10 font-semibold text-[#D96B00]'
-                        : 'text-[#242424] hover:bg-[#F7F7F7]'
+                        ? 'bg-[#FF8500]/15 font-semibold text-[#FFAA45]'
+                        : 'text-[#E5E5E5] hover:bg-white/10'
                     }`}
                   >
                     <span>{link.label}</span>
