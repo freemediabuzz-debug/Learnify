@@ -2028,14 +2028,14 @@ export default function App() {
         {/* ===================================================================
             13 & 14. TRANSPARENT PRICING & INTERACTIVE REAL-TIME CALCULATOR
            =================================================================== */}
-        <section id="pricing" className="bg-white py-16 sm:py-24">
+        <section id="pricing" className="bg-[#F7F7F7] py-16 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-2xl text-center">
-              <span className="text-xs font-bold uppercase tracking-widest text-[#D96B00]">
+              <span className="inline-flex rounded-full border border-orange-200 bg-orange-50 px-4 py-2 text-xs font-bold uppercase tracking-widest text-[#A64B00]">
                 Transparent Per-Minute Rates
               </span>
-              <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#121212] sm:text-4xl">
-                Simple, Transparent &amp; Affordable Pricing
+              <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-[#121212] sm:text-5xl">
+                Simple, Transparent &amp; <span className="text-[#A64B00]">Affordable Pricing</span>
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-[#525252] sm:text-base">
                 Pay according to the final video duration. Choose professional editing or complete
@@ -2045,7 +2045,7 @@ export default function App() {
 
             {/* Two Pricing Summary Cards */}
             <div className="mt-10 grid gap-6 sm:grid-cols-2">
-              <div className="rounded-2xl border border-[#E5E5E5] bg-[#F7F7F7] p-6 sm:p-8">
+              <div className="relative overflow-hidden rounded-3xl border border-[#E5E5E5] bg-white p-6 shadow-sm transition-colors hover:border-[#FF8500] sm:p-8">
                 <span className="text-xs font-bold uppercase tracking-wider text-[#525252]">
                   Package 01
                 </span>
@@ -2053,14 +2053,14 @@ export default function App() {
                   Professional Video Editing
                 </h3>
                 <p className="mt-3 font-heading text-3xl font-extrabold text-[#121212]">
-                  Starting at <span className="text-[#D96B00]">$1</span>/minute
+                  <span className="block text-sm font-semibold text-[#525252]">Starting at</span><span className="text-5xl text-[#A64B00] sm:text-6xl">$1</span><span className="ml-2 text-lg font-semibold">/minute</span>
                 </p>
                 <p className="mt-2 text-sm text-[#525252]">
                   Formula: Final Video Duration in Minutes × $1
                 </p>
               </div>
 
-              <div className="rounded-2xl border-2 border-[#FF8500] bg-[#121212] p-6 text-white sm:p-8">
+              <div className="relative overflow-hidden rounded-3xl border border-[#FF8500] bg-gradient-to-br from-[#292017] via-[#171717] to-[#121212] p-6 text-white shadow-lg sm:p-8">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold uppercase tracking-wider text-[#FF8500]">
                     Package 02
@@ -2071,7 +2071,7 @@ export default function App() {
                 </div>
                 <h3 className="mt-1 text-xl font-bold text-white">Complete Video Production</h3>
                 <p className="mt-3 font-heading text-3xl font-extrabold text-white">
-                  Starting at <span className="text-[#FF8500]">$2</span>/minute
+                  <span className="block text-sm font-semibold text-[#D4D4D4]">Starting at</span><span className="text-5xl text-[#FF8500] sm:text-6xl">$2</span><span className="ml-2 text-lg font-semibold">/minute</span>
                 </p>
                 <p className="mt-2 text-sm text-[#A3A3A3]">
                   Formula: Final Video Duration in Minutes × $2
@@ -2080,15 +2080,15 @@ export default function App() {
             </div>
 
             {/* Pricing Reference Table + Real-Time Price Calculator */}
-            <div className="mt-12 grid gap-10 lg:grid-cols-12">
+            <div className="mt-8 grid items-start gap-6 lg:grid-cols-12">
               {/* Left: Responsive Pricing Reference Table */}
               <div className="lg:col-span-6">
-                <div className="overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white shadow-sm">
-                  <div className="border-b border-[#E5E5E5] bg-[#F7F7F7] px-5 py-4 sm:px-6">
-                    <h3 className="text-lg font-bold text-[#121212]">
+                <div className="overflow-hidden rounded-3xl border border-[#E5E5E5] bg-white shadow-sm">
+                  <div className="border-b border-[#E5E5E5] bg-[#121212] px-5 py-6 sm:px-6">
+                    <h3 className="text-xl font-bold text-white">
                       Standard Duration Pricing Guide
                     </h3>
-                    <p className="mt-0.5 text-xs text-[#525252]">
+                    <p className="mt-1 text-xs text-[#D4D4D4]">
                       All prices in USD based on final delivered video duration
                     </p>
                   </div>
@@ -2103,14 +2103,14 @@ export default function App() {
                           <th scope="col" className="px-4 py-3.5 sm:px-6">
                             Professional Editing
                           </th>
-                          <th scope="col" className="px-4 py-3.5 text-[#D96B00] sm:px-6">
+                          <th scope="col" className="px-4 py-3.5 text-[#A64B00] sm:px-6">
                             Complete Production
                           </th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-[#E5E5E5]">
                         {PRICING_TABLE_ROWS.map((row) => (
-                          <tr key={row.minutes} className="transition hover:bg-[#F7F7F7]">
+                          <tr key={row.minutes} className="even:bg-[#FAFAFA] transition-colors hover:bg-orange-50">
                             <td className="px-4 py-3.5 font-semibold text-[#121212] sm:px-6">
                               {row.minutes} Minutes
                             </td>
@@ -2136,7 +2136,7 @@ export default function App() {
 
               {/* Right: Interactive Real-Time Price Calculator */}
               <div className="lg:col-span-6">
-                <div className="rounded-2xl border border-[#333333] bg-[#121212] p-6 text-white shadow-xl sm:p-8">
+                <div className="rounded-3xl border border-[#FF8500]/40 bg-gradient-to-br from-[#25211C] via-[#171717] to-[#121212] p-5 text-white shadow-xl sm:p-8">
                   <div className="flex items-center gap-2.5">
                     <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FF8500] text-[#121212]">
                       <Calculator className="h-5 w-5" />
@@ -2154,13 +2154,13 @@ export default function App() {
                   <div className="mt-6 space-y-5">
                     {/* Input 1: Service Package */}
                     <div>
-                      <label
-                        htmlFor="calc-package"
+                      <div
+                        id="calc-package-label"
                         className="block text-xs font-semibold uppercase tracking-wider text-[#D4D4D4]"
                       >
                         1. Service Package
-                      </label>
-                      <div className="mt-2 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                      </div>
+                      <div role="group" aria-labelledby="calc-package-label" className="mt-2 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                         {[
                           {
                             label: 'Professional Video Editing',
@@ -2272,7 +2272,7 @@ export default function App() {
                     {/* Live Calculation Breakdown Panel */}
                     <div
                       aria-live="polite"
-                      className="rounded-xl border border-[#333333] bg-[#1A1A1A] p-4 sm:p-5"
+                      className="rounded-2xl border border-[#FF8500]/40 bg-[#121212] p-4 sm:p-5"
                     >
                       <div className="flex items-center justify-between text-xs text-[#A3A3A3]">
                         <span>Selected Package</span>
@@ -2297,7 +2297,7 @@ export default function App() {
                         </span>
                       </div>
 
-                      <div className="mt-4 flex items-baseline justify-between border-t border-[#2E2E2E] pt-3.5">
+                      <div className="mt-4 flex flex-wrap items-baseline justify-between gap-3 border-t border-[#FF8500]/30 pt-5">
                         <div>
                           <span className="block text-xs font-semibold uppercase tracking-wider text-[#FF8500]">
                             Estimated Base Price
@@ -2306,7 +2306,7 @@ export default function App() {
                             Based on final video duration
                           </span>
                         </div>
-                        <span className="font-heading text-2xl font-extrabold text-white sm:text-3xl">
+                        <span className="font-heading text-3xl font-extrabold text-[#FF8500] sm:text-4xl">
                           {formatCurrency(calculatorSummary.estimatedTotal)}{' '}
                           <span className="text-sm font-semibold text-[#FF8500]">USD</span>
                         </span>
