@@ -4285,7 +4285,7 @@ export default function App() {
               </button>
               <button
                 type="button"
-                onClick={() => scrollToSection('portfolio')}
+                onClick={() => { window.location.hash = '/portfolio'; }}
                 className="inline-flex min-h-[54px] items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/5 px-7 py-3.5 text-sm font-semibold text-white transition hover:border-[#FF8500] hover:text-[#FF8500] sm:text-base"
               >
                 Explore Our Portfolio
