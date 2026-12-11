@@ -2099,12 +2099,17 @@ export default function App() {
               <div className="mt-3 grid gap-3 sm:grid-cols-3">
                 {PORTFOLIO_PROJECTS[0].samples.map((id,i) => <a key={id} href={'https://www.youtube.com/watch?v='+id} target="_blank" rel="noopener noreferrer" onClick={()=>trackEvent('portfolio_preview',{source:'case_study'})} className="rounded-xl border border-gray-200 p-4 font-semibold hover:border-[#FF8500]">View sample {i+1} ↗</a>)}
               </div>
-              <p className="mt-4 text-sm text-gray-600">This project overview describes editing experience and published samples. Client-approved performance metrics and outcomes are not currently published.</p>
+              <h4 className="mt-6 font-bold">Public channel snapshot</h4>
+              <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                {[['472K','Subscribers'],['123.34M','Lifetime channel views'],['2,062','Channel uploads']].map(([value,label])=><div key={label} className="rounded-xl bg-[#121212] p-4 text-white"><p className="text-2xl font-bold text-[#FF8500]">{value}</p><p className="mt-1 text-sm">{label}</p></div>)}
+              </div>
+              <p className="mt-3 text-xs text-gray-600">Source: <a className="underline" href="https://vidiq.com/youtube-stats/channel/@beyonddiscoveryofficial/" target="_blank" rel="noopener noreferrer">vidIQ public channel statistics</a>, November 26, 2026. These are channel-wide figures, not results attributed to Learnify.</p>
             </article>
             <section id="testimonials" aria-labelledby="testimonials-heading" className="mt-10 rounded-2xl border border-gray-200 bg-white p-6 sm:p-8">
               <p className="text-xs font-bold uppercase tracking-widest text-[#B85C00]">Client feedback</p>
-              <h2 id="testimonials-heading" className="mt-2 text-2xl font-bold">Client Testimonials</h2>
-              <p className="mt-3 text-gray-700">We publish client feedback only with permission. Approved testimonials are not yet available. In the meantime, explore our published work to evaluate our editing style.</p>
+              <h2 id="testimonials-heading" className="mt-2 text-2xl font-bold">The Learnify Client Experience</h2>
+              <p className="mt-3 text-gray-700">Our service is built around clear communication, thoughtful editing and a straightforward production process.</p>
+              <div className="mt-5 grid gap-4 sm:grid-cols-3">{[['Direct communication','Discuss your brief and creative direction directly with our team.'],['Creative craftsmanship','Documentary storytelling, visual pacing and sound design tailored to your project.'],['Revision support','Unlimited free revisions as described in our service packages.']].map(([title,description])=><article key={title} className="rounded-xl border border-gray-200 p-5"><h3 className="font-bold">{title}</h3><p className="mt-2 text-sm text-gray-700">{description}</p></article>)}</div>
               <a href="#portfolio" className="mt-4 inline-flex rounded-xl bg-[#121212] px-5 py-3 text-sm font-bold text-white">Explore our portfolio</a>
             </section>
           </div>
