@@ -1015,6 +1015,204 @@ const PricingPage = () => {
   );
 };
 
+
+const PortfolioPage = () => {
+  const [portfolioFilter, setPortfolioFilter] = useState('All Projects');
+  const [selectedProject, setSelectedProject] = useState(null);
+  const filteredProjects = useMemo(() => {
+    if (portfolioFilter === 'All Projects') return PORTFOLIO_PROJECTS;
+    return PORTFOLIO_PROJECTS.filter(project => project.filterTag === portfolioFilter);
+  }, [portfolioFilter]);
+
+  useEffect(() => {
+    document.title = 'Portfolio & Channel Showcase | Learnify';
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, []);
+
+  return (
+    <div className="min-h-screen overflow-x-hidden bg-[#121212] text-white antialiased">
+      <header className="sticky top-0 z-40 border-b border-[#FF8500]/30 bg-[#121212]/95 text-white shadow-lg backdrop-blur-xl">
+        <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:min-h-20 sm:px-6 lg:px-8">
+          <a href="/#home" aria-label="Learnify Home" className="inline-flex items-center gap-3 rounded-lg">
+            <span className="rounded-xl border border-white/10 bg-white px-3 py-2"><LearnifyLogo variant="light" className="h-7 w-auto sm:h-8" /></span>
+            <span className="hidden border-l border-white/15 pl-3 text-[10px] font-semibold uppercase leading-tight tracking-widest text-[#D4D4D4] sm:block">Creative<br/>Production</span>
+          </a>
+          <nav aria-label="Portfolio page navigation" className="hidden items-center gap-1 rounded-2xl border border-white/10 bg-white/5 p-1.5 lg:flex">
+            {[['Home','/#home'],['About','/#about'],['Services','/#services'],['Portfolio','#/portfolio'],['Pricing','#/pricing'],['Team','/#team'],['Contact','/#contact']].map(([label,href]) => <a key={label} href={href} aria-current={label === 'Portfolio' ? 'page' : undefined} className={`rounded-xl px-3 py-2.5 text-sm font-medium transition hover:bg-white/10 hover:text-[#FFAA45] ${label === 'Portfolio' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#E5E5E5]'}`}>{label}</a>)}
+          </nav>
+          <a href="/#contact" className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-[#FF8500] px-4 py-2.5 text-sm font-bold text-[#121212] transition hover:bg-[#ff9624]">Get a Quote <ArrowRight className="h-4 w-4" /></a>
+        </div>
+        <nav aria-label="Mobile page navigation" className="flex gap-2 overflow-x-auto border-t border-white/10 px-4 py-2 lg:hidden">
+          {[['Home','/#home'],['About','/#about'],['Services','/#services'],['Portfolio','#/portfolio'],['Pricing','#/pricing'],['Team','/#team'],['Contact','/#contact']].map(([label,href]) => <a key={label} href={href} className={`whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold ${label === 'Portfolio' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#D4D4D4]'}`}>{label}</a>)}
+        </nav>
+      </header>
+      <main id="main-content">
+        <section id="portfolio" className="bg-[radial-gradient(ellipse_at_top_right,_#35210f_0%,_#121212_42%)] py-20 text-white sm:py-28">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+              <div>
+                <span className="inline-flex rounded-full border border-[#FF8500]/30 bg-[#FF8500]/10 px-4 py-2 text-xs font-bold uppercase tracking-widest text-[#FF8500]">
+                  Portfolio &amp; Channel Showcase
+                </span>
+                <h2 className="mt-5 max-w-3xl text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
+                  Our Work <span className="text-[#FF8500]">Speaks for Itself</span>
+                </h2>
+                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#A3A3A3] sm:text-base">
+                  Explore selected video editing and production projects across YouTube and
+                  Facebook.
+                </p>
+              </div>
+
+              {/* Accessible Category Filter Pills */}
+              <div
+                role="group"
+                aria-label="Filter portfolio projects"
+                className="flex flex-wrap gap-2 rounded-2xl border border-[#383838] bg-[#191919] p-2"
+              >
+                {['All Projects', 'Client Projects', 'YouTube Projects', 'Facebook Projects'].map(
+                  (filterName) => {
+                    const active = portfolioFilter === filterName;
+                    return (
+                      <button
+                        key={filterName}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => setPortfolioFilter(filterName)}
+                        className={`min-h-[42px] rounded-xl px-4 py-2 text-xs font-semibold transition focus:outline-none focus:ring-2 focus:ring-[#FF8500] sm:text-sm ${
+                          active
+                            ? 'bg-[#FF8500] text-[#121212]'
+                            : 'border border-[#333333] bg-[#242424] text-[#D4D4D4] hover:border-[#FF8500] hover:text-white'
+                        }`}
+                      >
+                        {filterName}
+                      </button>
+                    );
+                  }
+                )}
+              </div>
+            </div>
+
+            {portfolioFilter === 'All Projects' && (
+              <div className="mt-12 rounded-3xl border border-[#FF8500]/25 bg-[#1A1A1A] p-5 shadow-xl sm:p-8">
+                <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#FF8500]"><Sparkles className="h-4 w-4" /> Curated showcase</div><h3 className="text-2xl font-extrabold text-white sm:text-3xl">Featured Projects</h3>
+                <p className="mt-1 text-sm text-[#A3A3A3]">Explore selected examples across our media projects.</p>
+                <div className="mt-6 grid gap-5 sm:grid-cols-3">
+                  {[PORTFOLIO_PROJECTS[0], PORTFOLIO_PROJECTS[6], PORTFOLIO_PROJECTS[9]].map(project => (
+                    <button key={project.id} type="button" onClick={() => { trackEvent('portfolio_preview'); setSelectedProject(project); }} className="group overflow-hidden rounded-2xl border border-[#383838] bg-[#121212] text-left transition hover:border-[#FF8500] motion-safe:hover:-translate-y-1 focus-visible:ring-2 focus-visible:ring-[#FF8500]">
+                      <div className="relative aspect-video overflow-hidden bg-[#242424]">
+                        <img src={project.thumbnail} alt="" loading="lazy" decoding="async" onError={e => { e.currentTarget.hidden = true; }} className="absolute inset-0 h-full w-full object-cover transition duration-500 motion-safe:group-hover:scale-105" />
+                        <span className="absolute inset-0 flex items-center justify-center"><span className="rounded-full bg-[#FF8500] p-3 text-[#121212]"><Play className="h-5 w-5 fill-current" /></span></span>
+                      </div>
+                      <span className="block px-4 pt-4 text-xs font-bold uppercase tracking-wider text-[#FF8500]">{project.platform} · Featured</span><span className="block p-4 pt-2 text-base font-bold text-white">{project.title}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+            <div className="mt-8 flex flex-wrap items-center gap-3 border-b border-[#383838] pb-4"><Film className="h-5 w-5 text-[#FF8500]" /><span className="font-bold text-white">Project collection</span><p className="ml-auto rounded-full border border-[#444] px-4 py-2 text-sm text-[#D4D4D4]" aria-live="polite"><span className="font-bold text-[#FF8500]">{filteredProjects.length}</span> projects</p></div>
+            <section id="showreel" aria-labelledby="showreel-title" className="mt-8 scroll-mt-24 rounded-3xl border border-[#444] bg-gradient-to-br from-[#242424] to-[#151515] p-5 sm:p-8">
+              <h3 id="showreel-title" className="text-3xl font-extrabold text-white">Learnify <span className="text-[#FF8500]">Showreel</span></h3>
+              <p className="mt-2 text-sm text-[#A3A3A3]">Discover our video editing and production style.</p>
+              <div className="mx-auto mt-6 aspect-video max-w-4xl overflow-hidden rounded-2xl border border-[#FF8500]/25 bg-[#121212]">
+                {SITE_CONFIG.showreelVideoUrl.startsWith('https://www.facebook.com/plugins/video.php?') ? (
+                  <iframe src={SITE_CONFIG.showreelVideoUrl} title="Learnify professional video editing showreel" className="h-full w-full border-0" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share; fullscreen" allowFullScreen />
+                ) : (
+                  <div className="flex h-full flex-col items-center justify-center gap-3 p-5 text-center">
+                    <span className="rounded-2xl border border-[#FF8500]/30 bg-[#FF8500]/10 p-4"><Film className="h-8 w-8 text-[#FF8500]" /></span>
+                    <p className="font-semibold text-white">Showreel coming soon</p>
+                    <a href={SITE_CONFIG.drivePortfolioUrl} target="_blank" rel="noopener noreferrer" className="text-sm text-[#FF8500] underline">Explore our existing video samples</a>
+                  </div>
+                )}
+              </div>
+            </section>
+            {/* Responsive Portfolio Grid */}
+            <div className="mt-10 grid gap-6 sm:grid-cols-2">
+              {filteredProjects.map((project) => (
+                <article
+                  key={project.id}
+                  className="group flex min-w-0 flex-col justify-between overflow-hidden rounded-3xl border border-[#383838] bg-gradient-to-b from-[#242424] to-[#191919] transition hover:border-[#FF8500]/70 motion-safe:hover:-translate-y-1 hover:shadow-xl"
+                >
+                  <div>
+                    <button type="button" onClick={() => { trackEvent('portfolio_preview'); setSelectedProject(project); }} aria-label={`Preview ${project.title}`} className="relative block aspect-video w-full overflow-hidden border-b border-[#333333] bg-[#242424] text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#FF8500] focus-visible:outline-offset-[-3px]">
+                      <span className="absolute inset-0 flex items-center justify-center text-sm text-[#D4D4D4]">Video preview</span>
+                      {project.thumbnail && <img src={project.thumbnail} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={e => { e.currentTarget.hidden = true; }} className="absolute inset-0 h-full w-full object-cover opacity-0 transition duration-300 motion-safe:group-hover:scale-105" onLoad={e => { e.currentTarget.classList.remove('opacity-0'); }} />}
+                      <span className="absolute left-3 top-3 rounded-full bg-[#121212]/90 px-3 py-1 text-xs font-semibold text-white">{project.category}</span>
+                      <span className="absolute right-3 top-3 rounded-full bg-[#121212]/90 px-3 py-1 text-xs font-medium text-white">{project.platform}</span>
+                      <span className="absolute inset-0 flex items-center justify-center"><span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#FF8500] text-[#121212] shadow-lg transition group-hover:bg-[#ff9624]"><Play className="ml-0.5 h-6 w-6 fill-current" /></span></span>
+                    </button>
+
+                    <div className="p-6"><span className="mb-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#FF8500]"><Film className="h-4 w-4" /> Editing showcase</span>
+                      <h3 className="text-xl font-bold text-white">{project.title}</h3>
+                      <p className="mt-2 text-sm leading-relaxed text-[#A3A3A3]">
+                        {project.summary}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#2A2A2A] px-6 py-4">
+                    <button
+                      type="button"
+                      onClick={() => { trackEvent('portfolio_preview'); setSelectedProject(project); }}
+                      className="inline-flex min-h-[42px] items-center gap-1.5 text-sm font-semibold text-white transition hover:text-[#FF8500]"
+                    >
+                      <Play className="h-4 w-4 text-[#FF8500]" />
+                      Project Preview
+                    </button>
+
+                    <a
+                      href={project.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-[#333333] bg-[#242424] px-4 py-2 text-xs font-semibold text-white transition hover:border-[#FF8500] hover:text-[#FF8500] sm:text-sm"
+                    >
+                      Watch on {project.platform}
+                      <ExternalLink className="h-3.5 w-3.5" />
+                    </a>
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            {/* Complete Google Drive Project Library Banner */}
+            <div className="mt-12 flex flex-col items-start justify-between gap-6 rounded-3xl border border-[#FF8500]/30 bg-gradient-to-r from-[#292014] to-[#1A1A1A] p-6 sm:p-8 lg:flex-row lg:items-center">
+              <div>
+                <span className="text-xs font-bold uppercase tracking-widest text-[#FF8500]">
+                  Complete Project Library
+                </span>
+                <h3 className="mt-1 text-xl font-bold text-white sm:text-2xl">
+                  Explore Additional Edited Video Samples on Google Drive
+                </h3>
+                <p className="mt-1.5 max-w-2xl text-sm text-[#A3A3A3]">
+                  Browse our organized Google Drive portfolio folder to review sample edits across
+                  different video lengths and formats.
+                </p>
+              </div>
+              <a
+                href={SITE_CONFIG.drivePortfolioUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[#FF8500] px-6 py-3.5 text-sm font-bold text-[#121212] transition hover:bg-[#ff9624] focus:outline-none focus:ring-2 focus:ring-white"
+              >
+                <FolderOpen className="h-4 w-4" />
+                Explore Our Full Project Library
+                <ExternalLink className="h-4 w-4" />
+              </a>
+            </div>
+          </div>
+        </section>
+        <div className="bg-[#121212] px-4 pb-16 text-center">
+          <a href="/#home" className="group inline-flex min-h-[56px] items-center gap-3 rounded-2xl border border-[#39332D] bg-gradient-to-r from-[#24201C] to-[#121212] px-7 py-3.5 text-sm font-bold text-white shadow-lg transition hover:-translate-y-1 hover:border-[#FF8500] hover:shadow-[0_14px_34px_rgba(255,133,0,0.22)] focus:outline-none focus:ring-2 focus:ring-[#FF8500]">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FF8500] text-[#121212]"><ArrowRight className="h-4 w-4 rotate-180" /></span>
+            Back to Learnify Home
+          </a>
+        </div>
+      </main>
+      <footer className="border-t border-[#FF8500]/25 bg-[#121212] py-8 text-center text-xs text-[#A3A3A3]"><p>© {new Date().getFullYear()} Learnify. All Rights Reserved.</p><p className="mt-2">Professional Video Production &amp; Editing Agency</p></footer>
+      <PortfolioModal project={selectedProject} onClose={() => setSelectedProject(null)} onSelectQuote={() => { window.location.href = '/#contact'; }} />
+    </div>
+  );
+};
+
 /**
  * ============================================================================
  * MAIN APPLICATION COMPONENT
@@ -1025,16 +1223,22 @@ export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeNav, setActiveNav] = useState('home');
   const [isPricingPage, setIsPricingPage] = useState(() => window.location.hash === '#/pricing');
+  const [isPortfolioPage, setIsPortfolioPage] = useState(() => window.location.hash === '#/portfolio');
   useEffect(() => {
-    const syncRoute = () => setIsPricingPage(window.location.hash === '#/pricing');
+    const syncRoute = () => {
+      setIsPricingPage(window.location.hash === '#/pricing');
+      setIsPortfolioPage(window.location.hash === '#/portfolio');
+    };
     window.addEventListener('hashchange', syncRoute);
     return () => window.removeEventListener('hashchange', syncRoute);
   }, []);
   useEffect(() => {
     document.title = isPricingPage
       ? 'Transparent Per-Minute Rates | Learnify'
-      : 'Learnify | Professional YouTube Video Editing & Production Agency';
-  }, [isPricingPage]);
+      : isPortfolioPage
+        ? 'Portfolio & Channel Showcase | Learnify'
+        : 'Learnify | Professional YouTube Video Editing & Production Agency';
+  }, [isPricingPage, isPortfolioPage]);
 
   // Portfolio Filter & Modal State
   const [portfolioFilter, setPortfolioFilter] = useState('All Projects');
@@ -1444,6 +1648,7 @@ export default function App() {
   );
 
   if (isPricingPage) return <PricingPage />;
+  if (isPortfolioPage) return <PortfolioPage />;
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-white text-[#121212] antialiased selection:bg-[#FF8500] selection:text-[#121212]">
@@ -1657,7 +1862,7 @@ export default function App() {
 
                   <button
                     type="button"
-                    onClick={() => scrollToSection('portfolio')}
+                    onClick={() => { window.location.hash = '/portfolio'; }}
                     className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-[#333333] bg-[#242424] px-7 py-3.5 text-sm font-semibold text-white transition hover:border-[#FF8500] hover:text-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500] sm:text-base"
                   >
                     Explore Our Work
