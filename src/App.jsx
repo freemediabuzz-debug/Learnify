@@ -3039,12 +3039,12 @@ export default function App() {
       {/* =====================================================================
           23. MULTI-COLUMN FOOTER
          ===================================================================== */}
-      <footer className="border-t border-[#2A2A2A] bg-[#0D0D0D] pb-24 pt-14 text-white sm:pb-16">
+      <footer className="border-t border-[#FF8500]/25 bg-gradient-to-b from-[#191919] to-[#0D0D0D] pb-24 pt-14 text-white sm:pb-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_1fr_1.2fr]">
             {/* Column 1 — Brand */}
             <div>
-              <LearnifyLogo variant="dark" className="h-8 w-auto" />
+              <LearnifyLogo variant="dark" className="h-10 w-auto" />
               <p className="mt-4 text-sm font-medium text-[#D4D4D4]">
                 Professional Video Production &amp; Editing Agency
               </p>
@@ -3056,8 +3056,8 @@ export default function App() {
 
             {/* Column 2 — Quick Links */}
             <div>
-              <h3 className="text-xs font-bold uppercase tracking-widest text-white">Quick Links</h3>
-              <ul className="mt-4 space-y-2.5 text-sm text-[#A3A3A3]">
+              <h3 className="text-xs font-bold uppercase tracking-widest text-[#FFAA45]">Quick Links</h3>
+              <ul className="mt-5 space-y-3 text-sm text-[#D4D4D4]">
                 {[
                   { id: 'home', label: 'Home' },
                   { id: 'about', label: 'About Us' },
@@ -3074,9 +3074,9 @@ export default function App() {
                         e.preventDefault();
                         scrollToSection(link.id);
                       }}
-                      className="transition hover:text-[#FF8500]"
+                      className="inline-flex items-center gap-2 transition hover:text-[#FF8500] focus-visible:outline focus-visible:outline-[#FF8500]"
                     >
-                      {link.label}
+                      <span aria-hidden="true" className="text-[#FF8500]">›</span>{link.label}
                     </a>
                   </li>
                 ))}
@@ -3085,8 +3085,8 @@ export default function App() {
 
             {/* Column 3 — Services */}
             <div>
-              <h3 className="text-xs font-bold uppercase tracking-widest text-white">Services</h3>
-              <ul className="mt-4 space-y-2.5 text-sm text-[#A3A3A3]">
+              <h3 className="text-xs font-bold uppercase tracking-widest text-[#FFAA45]">Services</h3>
+              <ul className="mt-5 space-y-3 text-sm text-[#D4D4D4]">
                 {[
                   'Professional Video Editing',
                   'Complete Video Production',
@@ -3102,9 +3102,9 @@ export default function App() {
                         e.preventDefault();
                         scrollToSection('services');
                       }}
-                      className="transition hover:text-[#FF8500]"
+                      className="inline-flex items-center gap-2 transition hover:text-[#FF8500] focus-visible:outline focus-visible:outline-[#FF8500]"
                     >
-                      {service}
+                      <span aria-hidden="true" className="text-[#FF8500]">›</span>{service}
                     </a>
                   </li>
                 ))}
@@ -3113,14 +3113,14 @@ export default function App() {
 
             {/* Column 4 — Contact & Portfolio Links */}
             <div>
-              <h3 className="text-xs font-bold uppercase tracking-widest text-white">Contact</h3>
-              <ul className="mt-4 space-y-2.5 text-sm text-[#A3A3A3]">
+              <h3 className="text-xs font-bold uppercase tracking-widest text-[#FFAA45]">Contact</h3>
+              <ul className="mt-5 space-y-3 text-sm text-[#D4D4D4]">
                 <li>
                   <a
                     href={`mailto:${SITE_CONFIG.email}`}
                     className="break-all transition hover:text-[#FF8500]"
                   >
-                    {SITE_CONFIG.email}
+                    <Mail className="mr-2 inline h-4 w-4 text-[#FF8500]" />{SITE_CONFIG.email}
                   </a>
                 </li>
                 <li>
@@ -3128,28 +3128,32 @@ export default function App() {
                     href={defaultWhatsAppHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="transition hover:text-[#FF8500]"
+                    className="inline-flex items-center gap-2 transition hover:text-[#FF8500] focus-visible:outline focus-visible:outline-[#FF8500]"
                   >
-                    {SITE_CONFIG.whatsappDisplay}
+                    <MessageSquare className="h-4 w-4 text-[#FF8500]" />{SITE_CONFIG.whatsappDisplay}
                   </a>
                 </li>
                 <li>{SITE_CONFIG.locationShort}</li>
               </ul>
 
-              <h4 className="mt-6 text-xs font-bold uppercase tracking-widest text-white">
+              
+            </div>
+          </div>
+
+          <details className="mt-10 rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:p-6"><summary className="cursor-pointer text-sm font-semibold text-white focus-visible:outline focus-visible:outline-[#FF8500]">Explore selected project links <span className="ml-2 text-xs text-[#FFAA45]">Portfolio library</span></summary><div className="mt-5 border-t border-white/10 pt-5"><h4 className="text-xs font-bold uppercase tracking-widest text-[#FFAA45]">
                 Selected Project Links
               </h4>
-              <ul className="mt-3 space-y-2 text-xs text-[#A3A3A3]">
+              <ul className="mt-5 grid gap-3 text-sm text-[#D4D4D4] sm:grid-cols-2 lg:grid-cols-3">
                 {PORTFOLIO_PROJECTS.map((proj) => (
                   <li key={proj.id}>
                     <a
                       href={proj.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 transition hover:text-[#FF8500]"
+                      className="flex h-full items-center justify-between gap-2 rounded-lg border border-white/10 bg-white/5 p-3 transition hover:text-[#FF8500]"
                     >
                       {proj.title}
-                      <ExternalLink className="h-3 w-3" />
+                      <ExternalLink className="h-3 w-3 shrink-0" />
                     </a>
                   </li>
                 ))}
@@ -3164,12 +3168,10 @@ export default function App() {
                     <ExternalLink className="h-3 w-3" />
                   </a>
                 </li>
-              </ul>
-            </div>
-          </div>
-
+              </ul></div></details>
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#FF8500]/25 bg-[#FF8500]/5 p-5"><div><p className="text-xs font-semibold uppercase tracking-widest text-[#FFAA45]">Learnify Computer Center</p><p className="mt-1 text-sm text-[#D4D4D4]">Trade-licensed business · Established 2023</p></div><button type="button" onClick={() => scrollToSection('home')} className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-4 py-3 text-sm font-semibold transition hover:border-[#FF8500] hover:text-[#FF8500]">Back to top <span aria-hidden="true">↑</span></button></div>
           {/* Bottom Legal & Dynamic Copyright Bar */}
-          <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-[#242424] pt-8 text-xs text-[#A3A3A3] sm:flex-row">
+          <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-[#242424] pt-8 text-xs text-[#A3A3A3] sm:flex-row">
             <p>© {new Date().getFullYear()} Learnify. All Rights Reserved.</p>
             <div className="flex flex-wrap items-center gap-5">
               <button
