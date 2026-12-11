@@ -2790,10 +2790,24 @@ export default function App() {
                 </p>
               </div>
               <style>{`
+                @keyframes learnifyLibraryShimmerHome {
+                  0%, 48% { transform: translateX(-170%) skewX(-18deg); opacity: 0; }
+                  58% { opacity: .95; }
+                  100% { transform: translateX(470%) skewX(-18deg); opacity: 0; }
+                }
+                @keyframes learnifyLibraryGlowHome {
+                  0%, 100% { box-shadow: 0 0 0 0 rgba(255,133,0,.20), 0 8px 24px rgba(255,133,0,.24); }
+                  50% { box-shadow: 0 0 0 7px rgba(255,133,0,.08), 0 12px 36px rgba(255,133,0,.48); }
+                }
+                @keyframes learnifyLibraryIconHome {
+                  0%, 82%, 100% { transform: translateY(0) rotate(0); }
+                  88% { transform: translateY(-3px) rotate(-8deg); }
+                  94% { transform: translateY(0) rotate(5deg); }
+                }
                 @media (prefers-reduced-motion: no-preference) {
-                  .learnify-library-shimmer-home { animation: learnifyLibraryShimmer 2.7s ease-in-out infinite; }
-                  .learnify-library-cta-home { animation: learnifyLibraryGlow 2.4s ease-in-out infinite; }
-                  .learnify-library-icon-home { animation: learnifyLibraryIcon 3.2s ease-in-out infinite; }
+                  .learnify-library-shimmer-home { animation: learnifyLibraryShimmerHome 2.7s ease-in-out infinite; }
+                  .learnify-library-cta-home { animation: learnifyLibraryGlowHome 2.4s ease-in-out infinite; }
+                  .learnify-library-icon-home { animation: learnifyLibraryIconHome 3.2s ease-in-out infinite; }
                 }
                 @media (prefers-reduced-motion: reduce) {
                   .learnify-library-shimmer-home, .learnify-library-cta-home, .learnify-library-icon-home { animation: none !important; }
