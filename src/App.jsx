@@ -1410,7 +1410,7 @@ export default function App() {
            =================================================================== */}
         <section
           id="home"
-          className="relative overflow-hidden bg-[#121212] py-14 text-white sm:py-20 lg:py-24"
+          className="relative overflow-hidden bg-[#101010] py-16 text-white sm:py-24 lg:py-28"
         >
           {/* Subtle architectural studio grid background */}
           <div
@@ -1423,16 +1423,16 @@ export default function App() {
             }}
           />
 
-          <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_85%_25%,_#FF850022,_transparent_55%)]" /><div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
               {/* Left Column: Headline, Description, CTAs, Trust Indicators */}
               <div className="lg:col-span-7">
-                <div className="inline-flex items-center gap-2 rounded-full border border-[#333333] bg-[#242424]/80 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#FF8500]">
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#FF8500]/30 bg-[#FF8500]/10 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#FF8500]">
                   <span className="h-2 w-2 rounded-full bg-[#FF8500]" />
                   PROFESSIONAL VIDEO PRODUCTION &amp; EDITING AGENCY
                 </div>
 
-                <h1 className="mt-5 text-[2rem] font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-[3.5rem]">
+                <h1 className="mt-5 text-[2.5rem] font-extrabold leading-[1.04] tracking-tight text-white sm:text-6xl lg:text-[4.25rem]">
                   Your Vision.
                   <br />
                   Our Editing.
@@ -1474,31 +1474,31 @@ export default function App() {
                   </button>
 
                   <a href="#showreel" className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold text-[#D4D4D4] transition hover:text-[#FF8500]">
-                    <Play className="h-4 w-4 fill-current" /> Watch Our Showreel
+                    <Play className="h-4 w-4 fill-current" /> {SITE_CONFIG.showreelVideoUrl ? 'Watch Our Showreel' : 'Explore Showreel'}
                   </a>
                 </div>
 
                 {/* Verified Hero Trust Indicators */}
                 <div className="mt-10 grid grid-cols-2 gap-3 border-t border-[#2A2A2A] pt-7 sm:grid-cols-4 sm:gap-4">
-                  <div className="rounded-xl border border-[#2A2A2A] bg-[#1A1A1A] p-3.5">
+                  <div className="rounded-2xl border border-[#444] bg-gradient-to-b from-[#242424] to-[#171717] p-4">
                     <p className="text-xs font-medium text-[#A3A3A3]">Established</p>
                     <p className="mt-1 font-heading text-base font-bold text-white sm:text-lg">
                       In 2023
                     </p>
                   </div>
-                  <div className="rounded-xl border border-[#2A2A2A] bg-[#1A1A1A] p-3.5">
+                  <div className="rounded-2xl border border-[#444] bg-gradient-to-b from-[#242424] to-[#171717] p-4">
                     <p className="text-xs font-medium text-[#A3A3A3]">Founder Experience</p>
                     <p className="mt-1 font-heading text-base font-bold text-white sm:text-lg">
                       5 Years
                     </p>
                   </div>
-                  <div className="rounded-xl border border-[#2A2A2A] bg-[#1A1A1A] p-3.5">
+                  <div className="rounded-2xl border border-[#444] bg-gradient-to-b from-[#242424] to-[#171717] p-4">
                     <p className="text-xs font-medium text-[#A3A3A3]">Creative Team</p>
                     <p className="mt-1 font-heading text-base font-bold text-white sm:text-lg">
                       5 Members
                     </p>
                   </div>
-                  <div className="rounded-xl border border-[#2A2A2A] bg-[#1A1A1A] p-3.5">
+                  <div className="rounded-2xl border border-[#444] bg-gradient-to-b from-[#242424] to-[#171717] p-4">
                     <p className="text-xs font-medium text-[#A3A3A3]">Transparent Rate</p>
                     <p className="mt-1 font-heading text-base font-bold text-[#FF8500] sm:text-lg">
                       From $1/Min
@@ -1509,9 +1509,9 @@ export default function App() {
 
               {/* Right Column: Cinematic Post-Production Studio Preview Card */}
               <div className="lg:col-span-5">
-                <div className="rounded-2xl border border-[#333333] bg-[#1A1A1A] p-4 shadow-2xl sm:p-6">
+                <div className="rounded-3xl border border-[#FF8500]/30 bg-gradient-to-br from-[#29231d] to-[#171717] p-4 shadow-2xl shadow-black/50 sm:p-6">
                   {/* Studio Monitor Top Bar */}
-                  <div className="flex items-center justify-between border-b border-[#2E2E2E] pb-3.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#444] pb-4">
                     <div className="flex items-center gap-2">
                       <span className="h-2.5 w-2.5 rounded-full bg-[#FF8500]" />
                       <span className="text-xs font-semibold uppercase tracking-wider text-[#D4D4D4]">
@@ -1524,14 +1524,14 @@ export default function App() {
                   </div>
 
                   {/* Clean Studio Visual Preview Area (No fabricated client analytics) */}
-                  <div className="mt-4 rounded-xl border border-[#2E2E2E] bg-[#121212] p-5">
+                  <div className="mt-4 rounded-2xl border border-[#383838] bg-[#121212] p-3 sm:p-5">
                     <div className="flex items-center justify-between text-xs text-[#A3A3A3]">
                       <span>Primary Workflow Stack</span>
                       <span className="font-medium text-[#FF8500]">Adobe Creative Suite</span>
                     </div>
 
-                    {/* Software Badges */}
-                    <div className="mt-4 grid grid-cols-2 gap-3">
+                    <div className="group relative mt-4 overflow-hidden rounded-xl border border-[#444] bg-black"><button type="button" onClick={() => { trackEvent('portfolio_preview'); setSelectedProject(PORTFOLIO_PROJECTS[0]); }} aria-label="Play featured editing sample" className="relative block aspect-video w-full overflow-hidden focus-visible:ring-2 focus-visible:ring-[#FF8500]"><img src={PORTFOLIO_PROJECTS[0].thumbnail} alt="" className="absolute inset-0 h-full w-full object-cover transition duration-500 motion-safe:group-hover:scale-105" onError={e => { e.currentTarget.hidden = true; }} /><span className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-black/20" /><span className="absolute inset-0 flex items-center justify-center"><span className="rounded-full bg-[#FF8500] p-4 text-black shadow-xl"><Play className="h-6 w-6 fill-current" /></span></span><span className="absolute bottom-3 left-3 text-xs font-bold uppercase tracking-wider text-white">Featured editing sample</span></button></div>{/* Software Badges */}
+                    <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                       <div className="flex items-center gap-3 rounded-xl border border-[#2E2E2E] bg-[#1C1C1C] p-3">
                         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#2B1F47] font-heading text-sm font-bold text-[#C4A8FF]">
                           Pr
@@ -1555,7 +1555,7 @@ export default function App() {
                     {/* Visual NLE Timeline Representation */}
                     <div className="mt-5 space-y-2 rounded-xl border border-[#262626] bg-[#161616] p-3.5">
                       <div className="flex items-center justify-between text-[11px] text-[#A3A3A3]">
-                        <span>TIMELINE SEQUENCE</span>
+                        <span>ILLUSTRATIVE TIMELINE</span>
                         <span className="font-mono text-[#FF8500]">00:10:00 — 00:20:00</span>
                       </div>
                       <div className="space-y-1.5">
