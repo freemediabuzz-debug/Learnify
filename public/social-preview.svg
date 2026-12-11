@@ -1,9 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-<defs><pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#242424" stroke-width="1"/></pattern><linearGradient id="glow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff8500" stop-opacity=".18"/><stop offset="1" stop-color="#ff8500" stop-opacity="0"/></linearGradient></defs>
-<rect width="1200" height="630" fill="#101010"/><rect width="1200" height="630" fill="url(#grid)"/><ellipse cx="600" cy="300" rx="470" ry="250" fill="url(#glow)"/>
-<rect x="90" y="92" width="1020" height="446" rx="34" fill="none" stroke="#4a321b" stroke-width="2"/>
-<text x="600" y="300" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="112" font-weight="700" letter-spacing="-5"><tspan fill="#ffffff">Learn</tspan><tspan fill="#ff8500">ify</tspan></text>
-<rect x="520" y="348" width="160" height="7" rx="4" fill="#ff8500"/>
-<text x="600" y="415" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="32" fill="#eeeeee">Your Vision. Our Editing.</text>
-<text x="600" y="472" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" letter-spacing="3" fill="#ff9b32">PROFESSIONAL VIDEO EDITING &amp; PRODUCTION</text>
+<defs>
+ <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1b2"/><stop offset=".18" stop-color="#ffb52e"/><stop offset=".48" stop-color="#ff8500"/><stop offset=".78" stop-color="#e95a00"/><stop offset="1" stop-color="#8f3000"/></linearGradient>
+ <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff1b9"/><stop offset=".22" stop-color="#ff9b17"/><stop offset=".7" stop-color="#d95700"/><stop offset="1" stop-color="#612500"/></linearGradient>
+ <linearGradient id="glass" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#4a2a12"/><stop offset=".55" stop-color="#171719"/><stop offset="1" stop-color="#08090b"/></linearGradient>
+ <linearGradient id="wave" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe58b"/><stop offset=".5" stop-color="#ff9a08"/><stop offset="1" stop-color="#b94700"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#ff8500" stop-opacity=".32"/><stop offset="1" stop-color="#ff8500" stop-opacity="0"/></radialGradient>
+ <filter id="shadow" x="-40%" y="-40%" width="180%" height="190%"><feGaussianBlur in="SourceAlpha" stdDeviation="12" result="blur"/><feOffset dy="12" result="off"/><feColorMatrix in="off" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .75 0" result="shade"/><feMerge><feMergeNode in="shade"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="soft"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<rect width="1200" height="630" fill="#0b0c0f"/><ellipse cx="600" cy="310" rx="430" ry="390" fill="url(#glow)"/>
+<path d="M0 540 Q220 500 350 570 T700 560 T1200 535" fill="none" stroke="#ff8500" stroke-opacity=".16" stroke-width="2" filter="url(#soft)"/>
+<g filter="url(#shadow)">
+ <rect x="408" y="48" width="384" height="335" rx="48" fill="url(#glass)" stroke="url(#edge)" stroke-width="22"/>
+ <g fill="#0b0c0f" stroke="#ffad2b" stroke-width="5"><rect x="429" y="68" width="31" height="48" rx="8"/><rect x="429" y="137" width="31" height="48" rx="8"/><rect x="429" y="206" width="31" height="48" rx="8"/><rect x="740" y="68" width="31" height="48" rx="8"/><rect x="740" y="137" width="31" height="48" rx="8"/><rect x="740" y="206" width="31" height="48" rx="8"/></g>
+ <rect x="490" y="92" width="220" height="206" rx="42" fill="#171719" stroke="#4c2a10" stroke-width="5"/>
+ <path d="M555 132 Q555 115 575 126 L665 181 Q686 194 665 208 L575 265 Q555 277 555 255 Z" fill="url(#orange)" stroke="#ffd47a" stroke-width="7" stroke-linejoin="round"/>
+ <path d="M570 143 Q574 132 587 141 L642 176" fill="none" stroke="#fff3c6" stroke-opacity=".55" stroke-width="7" stroke-linecap="round"/>
+ <rect x="375" y="306" width="450" height="96" rx="24" fill="url(#glass)" stroke="url(#edge)" stroke-width="9"/>
+ <rect x="389" y="320" width="112" height="68" rx="15" fill="#38251b" stroke="#b75a16" stroke-width="4"/>
+ <g fill="none" stroke="#f5f2ed" stroke-width="8" stroke-linecap="round"><circle cx="420" cy="344" r="10"/><circle cx="420" cy="369" r="10"/><path d="M428 350 L467 378 M428 363 L467 336"/></g>
+ <rect x="515" y="322" width="294" height="64" rx="10" fill="#151517" stroke="#8b4817" stroke-width="4"/><path d="M527 334 H797 V374 H527 Z" fill="url(#wave)"/>
+ <path d="M527 334 V374 M535 339 V367 M545 331 V377 M557 340 V366 M569 333 V373 M581 337 V369 M594 330 V378 M607 340 V366 M620 334 V374 M633 337 V371 M646 330 V378 M659 340 V366 M672 333 V373 M685 337 V369 M698 330 V378 M711 340 V366 M724 334 V374 M737 337 V371 M750 330 V378 M763 340 V366 M776 334 V374 M789 338 V370" stroke="#7b3200" stroke-opacity=".7" stroke-width="3"/>
+ <path d="M672 300 V397" stroke="#fff5dc" stroke-width="8" stroke-linecap="round"/><path d="M660 300 L684 300 L672 315 Z M660 397 L684 397 L672 383 Z" fill="#fff5dc"/>
+</g>
+<text x="600" y="510" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="91" font-weight="800" letter-spacing="-4"><tspan fill="#ffffff">Learn</tspan><tspan fill="#ff8500">ify</tspan></text>
+<text x="600" y="562" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" letter-spacing="2" fill="#e9e9e9">YOUR VISION. OUR EDITING.</text>
+<g font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" letter-spacing="1"><text x="48" y="302" fill="#ffffff">VIDEO</text><text x="48" y="331" fill="#ff8500">EDITING</text><text x="1152" y="302" fill="#ffffff" text-anchor="end">FULL</text><text x="1152" y="331" fill="#ff8500" text-anchor="end">PRODUCTION</text></g>
+<path d="M42 348 H158 M1042 348 H1158" stroke="#ff8500" stroke-width="3" stroke-linecap="round" opacity=".75"/>
 </svg>
