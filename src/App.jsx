@@ -2195,8 +2195,14 @@ export default function App() {
           ? 'Learnify Showreel | Professional Video Editing & Production'
           : isServicesPage
             ? 'What We Offer | Professional Video Production Services | Learnify'
-            : 'Learnify | Professional YouTube Video Editing & Production Agency';
-  }, [isPricingPage, isPortfolioPage, isShowreelPage, isServicesPage]);
+            : isTeamPage
+              ? 'Our Creative Team | Learnify'
+              : isInquiryPage
+                ? 'Project Inquiry | Get a Free Quote | Learnify'
+                : isAboutPage
+                  ? 'About Learnify | Creative Production Partner'
+                  : 'Learnify | Professional YouTube Video Editing & Production Agency';
+  }, [isPricingPage, isPortfolioPage, isShowreelPage, isServicesPage, isTeamPage, isInquiryPage, isAboutPage]);
 
   // Portfolio Filter & Modal State
   const [portfolioFilter, setPortfolioFilter] = useState('All Projects');
