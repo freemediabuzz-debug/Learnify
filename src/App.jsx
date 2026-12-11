@@ -1603,104 +1603,36 @@ export default function App() {
         {/* ===================================================================
             9. TRUST AND COMPANY HIGHLIGHTS SECTION (VERIFIED DATA ONLY)
            =================================================================== */}
-        <section
-          aria-label="Company Highlights and Production Capacity"
-          className="border-b border-[#E5E5E5] bg-[#F7F7F7] py-12 sm:py-16"
-        >
+        <section aria-labelledby="capacity-heading" className="border-b border-[#E5E5E5] bg-[#F7F7F7] py-16 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col justify-between gap-2 pb-8 sm:flex-row sm:items-end">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-widest text-[#D96B00]">
-                  Verified Agency Profile &amp; Production Capacity
-                </p>
-                <h2 className="mt-1 text-xl font-bold text-[#121212] sm:text-2xl">
-                  Built for Consistent, Reliable Video Delivery
-                </h2>
-              </div>
-              <p className="text-xs text-[#525252] sm:text-sm">
-                Reported operational capacity &amp; service standards
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              <div className="flex items-start gap-4 rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-sm">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FF8500]/10 text-[#D96B00]">
-                  <Calendar className="h-5 w-5" />
-                </div>
+            <div className="rounded-[2rem] border border-[#E5E5E5] bg-white p-5 shadow-sm sm:p-9 lg:p-12">
+              <div className="grid items-end gap-4 lg:grid-cols-2">
                 <div>
-                  <p className="font-heading text-lg font-bold text-[#121212]">Established 2023</p>
-                  <p className="mt-1 text-sm text-[#525252]">
-                    Founded on July 23, 2023 in Narayanganj, Bangladesh.
-                  </p>
+                  <p className="text-xs font-bold uppercase tracking-widest text-[#A64B00]">Verified Agency Profile &amp; Production Capacity</p>
+                  <h2 id="capacity-heading" className="mt-4 text-3xl font-extrabold tracking-tight text-[#121212] sm:text-4xl">Built for Consistent, <span className="text-[#A64B00]">Reliable Video Delivery</span></h2>
                 </div>
+                <p className="text-sm leading-relaxed text-[#525252] lg:justify-self-end">Reported operational capacity &amp; service standards</p>
               </div>
-
-              <div className="flex items-start gap-4 rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-sm">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FF8500]/10 text-[#D96B00]">
-                  <Award className="h-5 w-5" />
-                </div>
-                <div>
-                  <p className="font-heading text-lg font-bold text-[#121212]">
-                    5 Years of Founder Experience
-                  </p>
-                  <p className="mt-1 text-sm text-[#525252]">
-                    Led by founder Md Shiam Ahmed with hands-on post-production expertise.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4 rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-sm">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FF8500]/10 text-[#D96B00]">
-                  <Users className="h-5 w-5" />
-                </div>
-                <div>
-                  <p className="font-heading text-lg font-bold text-[#121212]">5 Team Members</p>
-                  <p className="mt-1 text-sm text-[#525252]">
-                    A dedicated five-member creative team including the founder.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4 rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-sm">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FF8500]/10 text-[#D96B00]">
-                  <Film className="h-5 w-5" />
-                </div>
-                <div>
-                  <p className="font-heading text-lg font-bold text-[#121212]">
-                    Up to 3 Projects Per Day
-                  </p>
-                  <p className="mt-1 text-sm text-[#525252]">
-                    Reported daily production capacity depending on project requirements.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4 rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-sm">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FF8500]/10 text-[#D96B00]">
-                  <Clock className="h-5 w-5" />
-                </div>
-                <div>
-                  <p className="font-heading text-lg font-bold text-[#121212]">
-                    One-Day Delivery for 10–20 Minute Videos
-                  </p>
-                  <p className="mt-1 text-sm text-[#525252]">
-                    Fast turnaround for standard YouTube video lengths.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4 rounded-2xl border border-[#E5E5E5] bg-white p-5 shadow-sm">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FF8500]/10 text-[#D96B00]">
-                  <RefreshCw className="h-5 w-5" />
-                </div>
-                <div>
-                  <p className="font-heading text-lg font-bold text-[#121212]">
-                    Unlimited Free Revisions
-                  </p>
-                  <p className="mt-1 text-sm text-[#525252]">
-                    We refine every edit until your video matches your creative vision.
-                  </p>
-                </div>
+              <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {[
+                  [Calendar, '2023', 'Established', 'Founded on July 23, 2023 in Narayanganj, Bangladesh.'],
+                  [Award, '5 Years', 'Founder Experience', 'Led by founder Md Shiam Ahmed with hands-on post-production expertise.'],
+                  [Users, '5', 'Team Members', 'A dedicated five-member creative team including the founder.'],
+                  [Film, 'Up to 3', 'Projects Per Day', 'Reported daily production capacity depending on project requirements.'],
+                  [Clock, 'One Day', 'Delivery for 10–20 Minute Videos', 'Fast turnaround for standard YouTube video lengths.'],
+                  [RefreshCw, 'Unlimited', 'Free Revisions', 'We refine every edit until your video matches your creative vision.']
+                ].map(([Icon, value, label, description], index) => (
+                  <article key={label} className={`group flex min-w-0 flex-col rounded-2xl border p-5 transition duration-300 motion-safe:hover:-translate-y-1 hover:shadow-lg sm:p-6 ${index >= 3 ? 'border-[#333333] bg-[#121212] text-white' : 'border-[#E5E5E5] bg-[#FAFAFA] text-[#121212] hover:border-[#FF8500]'}`}>
+                    <div className="flex items-center justify-between gap-3">
+                      <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${index >= 3 ? 'bg-[#FF8500] text-[#121212]' : 'bg-orange-50 text-[#A64B00]'}`}><Icon className="h-5 w-5" aria-hidden="true" /></div>
+                      <span aria-hidden="true" className={`text-xs font-bold tracking-widest ${index >= 3 ? 'text-[#A3A3A3]' : 'text-[#737373]'}`}>{index >= 3 ? 'CAPACITY' : 'PROFILE'}</span>
+                    </div>
+                    <p className={`mt-5 break-words font-heading text-3xl font-extrabold tracking-tight ${index >= 3 ? 'text-[#FF8500]' : 'text-[#A64B00]'}`}>{value}</p>
+                    <h3 className="mt-1 text-base font-bold">{label}</h3>
+                    <p className={`mt-3 flex-1 text-sm leading-relaxed ${index >= 3 ? 'text-[#D4D4D4]' : 'text-[#525252]'}`}>{description}</p>
+                    <div aria-hidden="true" className="mt-5 h-1 w-8 rounded-full bg-[#FF8500] transition-all motion-safe:group-hover:w-16" />
+                  </article>
+                ))}
               </div>
             </div>
           </div>
@@ -1783,7 +1715,7 @@ export default function App() {
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#F7F7F7] p-6 sm:p-7">
+                <div className="relative overflow-hidden rounded-3xl border border-[#E5E5E5] bg-[#FAFAFA] p-6 shadow-sm transition-shadow hover:shadow-lg sm:p-8">
                   <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#121212] text-[#FF8500]">
                     <Video className="h-5 w-5" />
                   </div>
