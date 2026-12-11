@@ -30,6 +30,14 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # The hosted runner may include a Microsoft apt feed that returns 403.
+      # Remove only that unavailable third-party feed so Ubuntu package installs can proceed.
+      - name: Disable unavailable Microsoft apt feed
+        run: |
+          while IFS= read -r source; do
+            sudo rm -f "$source"
+          done < <(grep -rl "packages.microsoft.com" /etc/apt/sources.list /etc/apt/sources.list.d 2>/dev/null || true)
+
       - name: Render 3D social preview and app icons
         run: |
           sudo apt-get update
