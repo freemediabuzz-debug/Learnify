@@ -1187,15 +1187,28 @@ const PortfolioPage = () => {
                   different video lengths and formats.
                 </p>
               </div>
+              <style>{`
+                @keyframes learnifyLibraryShimmer {
+                  0%, 58% { transform: translateX(-160%) skewX(-18deg); opacity: 0; }
+                  68% { opacity: .7; }
+                  100% { transform: translateX(430%) skewX(-18deg); opacity: 0; }
+                }
+                @media (prefers-reduced-motion: no-preference) {
+                  .learnify-library-shimmer { animation: learnifyLibraryShimmer 3.8s ease-in-out infinite; }
+                }
+              `}</style>
               <a
                 href={SITE_CONFIG.drivePortfolioUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[#FF8500] px-6 py-3.5 text-sm font-bold text-[#121212] transition hover:bg-[#ff9624] focus:outline-none focus:ring-2 focus:ring-white"
+                className="group relative isolate inline-flex min-h-[52px] shrink-0 items-center justify-center gap-2.5 overflow-hidden rounded-xl border border-[#FFB45C]/60 bg-gradient-to-r from-[#FF8500] via-[#FF9A1F] to-[#FF8500] px-6 py-3.5 text-sm font-extrabold text-[#121212] shadow-[0_6px_22px_rgba(255,133,0,0.24)] transition duration-300 hover:-translate-y-1 hover:border-[#FFD09A] hover:shadow-[0_12px_32px_rgba(255,133,0,0.38)] focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-[#171717]"
               >
-                <FolderOpen className="h-4 w-4" />
-                Explore Our Full Project Library
-                <ExternalLink className="h-4 w-4" />
+                <span aria-hidden="true" className="learnify-library-shimmer pointer-events-none absolute inset-y-[-30%] left-0 w-1/3 -translate-x-[160%] bg-gradient-to-r from-transparent via-white/55 to-transparent blur-sm" />
+                <span className="relative flex h-8 w-8 items-center justify-center rounded-lg bg-[#121212]/10 transition duration-300 group-hover:rotate-[-8deg] group-hover:scale-110">
+                  <FolderOpen className="h-4 w-4 transition-transform duration-300 group-hover:scale-110" />
+                </span>
+                <span className="relative">Explore Our Full Project Library</span>
+                <ExternalLink className="relative h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5" />
               </a>
             </div>
           </div>
