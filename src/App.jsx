@@ -175,39 +175,39 @@ const LearnifyLogo = ({ variant = 'light', className = 'h-8 w-auto' }) => {
 const YOUTUBE_PORTFOLIO_LABELS = {
   "sTq0ylHy6jQ": [
     "Beyond Discovery — Documentary Editing Showcase",
-    "A portfolio example from our previous documentary channel work."
+    "Technology documentary style • Automotive visuals, structured storytelling and cinematic pacing."
   ],
   "kF6NcK8Oa2U": [
     "Beyond Discovery — Visual Storytelling Portfolio",
-    "Explore another published sample from the Beyond Discovery client project."
+    "Explainer documentary style • Industrial imagery, visual context and suspense-driven storytelling."
   ],
   "BVAOn6M0-Ek": [
     "Beyond Discovery — Narrative Video Showcase",
-    "A third sample representing our previous client channel experience."
+    "Automotive explainer style • Comparative visuals, clear narrative flow and engaging pacing."
   ],
   "d1QRTQk5pAk": [
     "Vintage Expose — Historical Video Showcase",
-    "Explore our historical media project through this published video sample."
+    "Royal news documentary style • Event-focused visuals, editorial storytelling and polished pacing."
   ],
   "JtXW-hzv1u0": [
     "Vintage Expose — Archival Storytelling Portfolio",
-    "A second portfolio selection from the Vintage Expose channel."
+    "Archival documentary style • Historical imagery, emotional storytelling and thoughtful scene selection."
   ],
   "kDdjCjRgL4k": [
     "Vintage Expose — Documentary Production Showcase",
-    "Another published example from our historical storytelling portfolio."
+    "Royal biography style • Character-focused visuals, narrative continuity and documentary pacing."
   ],
   "xKUCyTu4za8": [
     "Vintage Discovery — Cinematic Documentary Portfolio",
-    "Explore a published selection from our Vintage Discovery media project."
+    "Cinematic royal storytelling • Dramatic visual composition, emotional tone and narrative rhythm."
   ],
   "2YEclnhuzkA": [
     "Vintage Discovery — Narrative Editing Showcase",
-    "A second video selection from the Vintage Discovery portfolio."
+    "Royal affairs documentary style • Ceremonial imagery, focused storytelling and visual continuity."
   ],
   "9S9om0Fm2zE": [
     "Vintage Discovery — Visual Production Showcase",
-    "Discover another published sample from the Vintage Discovery channel."
+    "Historical retrospective style • Archival imagery, contextual storytelling and atmospheric pacing."
   ]
 };
 const PORTFOLIO_PROJECTS = [
@@ -271,7 +271,7 @@ const PORTFOLIO_PROJECTS = [
   ...project,
   id: project.id + '-' + (index + 1),
   title: YOUTUBE_PORTFOLIO_LABELS[id]?.[0] || ({'1Ea9ggpsPJ':'Prince William’s Coronation Plans — Royal Future','1CbboFEn7x':'King Charles and Princess Catherine — The Truth Behind the Viral Crowning Rumors','1GEhx2P9Cm':'Princess Diana’s Legacy Returns to the Spotlight'})[id] || project.title + ' — Sample ' + (index + 1),
-  summary: YOUTUBE_PORTFOLIO_LABELS[id]?.[1] || ({'1Ea9ggpsPJ':'Royal history and coronation-themed Facebook video sample.','1CbboFEn7x':'Royal commentary video sample exploring Catherine’s future and crowning rumors.','1GEhx2P9Cm':'Princess Diana legacy video sample for Facebook audiences.'})[id] || project.summary,
+  summary: YOUTUBE_PORTFOLIO_LABELS[id]?.[1] || ({'1Ea9ggpsPJ':'Social-first royal documentary • Coronation-themed visuals, compelling hooks and concise storytelling.','1CbboFEn7x':'Royal commentary style • Character-led imagery, dramatic framing and audience-focused pacing.','1GEhx2P9Cm':'Emotional legacy storytelling • Archival-inspired visuals, character focus and social-first narrative flow.'})[id] || project.summary,
   number: project.number + '.' + (index + 1),
   url: project.platform === 'YouTube' ? 'https://www.youtube.com/watch?v=' + id : 'https://www.facebook.com/reel/' + ({'1Ea9ggpsPJ':'2460008961198790','1CbboFEn7x':'2302885823613619','1GEhx2P9Cm':'1162836062950201'})[id] + '/',
   sampleVideoUrl: project.platform === 'YouTube' ? 'https://www.youtube-nocookie.com/embed/' + id : 'https://www.facebook.com/plugins/video.php?height=314&href=' + encodeURIComponent('https://www.facebook.com/reel/' + ({'1Ea9ggpsPJ':'2460008961198790','1CbboFEn7x':'2302885823613619','1GEhx2P9Cm':'1162836062950201'})[id] + '/') + '&show_text=false&width=560&t=0',
