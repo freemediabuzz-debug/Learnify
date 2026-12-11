@@ -2577,82 +2577,82 @@ export default function App() {
         {/* ===================================================================
             20. CONTACT AND LEAD GENERATION SECTION
            =================================================================== */}
-        <section id="contact" className="bg-[#F7F7F7] py-16 sm:py-24">
+        <section id="contact" className="relative overflow-hidden bg-gradient-to-br from-[#F7F7F7] via-white to-[#FFF3E5] py-16 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="grid gap-10 lg:grid-cols-12">
+            <div className="grid items-start gap-6 lg:grid-cols-12 lg:gap-8">
               {/* Left Column: Direct Business Contact Details */}
-              <div className="lg:col-span-5">
-                <span className="text-xs font-bold uppercase tracking-widest text-[#D96B00]">
+              <div className="rounded-3xl border border-[#303030] bg-[#121212] p-6 shadow-xl sm:p-9 lg:col-span-5">
+                <span className="inline-flex rounded-full border border-[#FF8500]/40 bg-[#FF8500]/10 px-4 py-2 text-xs font-bold uppercase tracking-widest text-[#FF8500]">
                   Start a Conversation
                 </span>
-                <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#121212] sm:text-4xl">
-                  Let&apos;s Create Something Great Together
+                <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+                  Let&apos;s Create Something <span className="text-[#FF8500]">Great Together</span>
                 </h2>
-                <p className="mt-3 text-sm leading-relaxed text-[#404040] sm:text-base">
+                <p className="mt-5 text-sm leading-relaxed text-[#D4D4D4] sm:text-base">
                   Have a video project in mind? Tell us what you need, and let&apos;s discuss how
                   Learnify can help bring your ideas to life.
                 </p>
 
                 <div className="mt-8 space-y-4">
-                  <div className="flex items-start gap-3.5 rounded-2xl border border-[#E5E5E5] bg-white p-4">
+                  <div className="flex items-start gap-3.5 rounded-2xl border border-[#363636] bg-[#202020] p-4 transition hover:border-[#FF8500]/60">
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FF8500]/10 text-[#D96B00]">
                       <Users className="h-5 w-5" />
                     </div>
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-wider text-[#525252]">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-[#BDBDBD]">
                         Founder
                       </p>
-                      <p className="mt-0.5 text-sm font-bold text-[#121212]">
+                      <p className="mt-0.5 text-sm font-bold text-white">
                         {SITE_CONFIG.founderName}
                       </p>
                     </div>
                   </div>
 
-                  <div className="flex items-start gap-3.5 rounded-2xl border border-[#E5E5E5] bg-white p-4">
+                  <div className="flex items-start gap-3.5 rounded-2xl border border-[#363636] bg-[#202020] p-4 transition hover:border-[#FF8500]/60">
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FF8500]/10 text-[#D96B00]">
                       <Mail className="h-5 w-5" />
                     </div>
                     <div className="min-w-0">
-                      <p className="text-xs font-semibold uppercase tracking-wider text-[#525252]">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-[#BDBDBD]">
                         Email
                       </p>
                       <a
                         href={`mailto:${SITE_CONFIG.email}`}
-                        className="mt-0.5 block break-all text-sm font-bold text-[#121212] hover:text-[#D96B00]"
+                        className="mt-0.5 block break-all text-sm font-bold text-white hover:text-[#D96B00]"
                       >
                         {SITE_CONFIG.email}
                       </a>
                     </div>
                   </div>
 
-                  <div className="flex items-start gap-3.5 rounded-2xl border border-[#E5E5E5] bg-white p-4">
+                  <div className="flex items-start gap-3.5 rounded-2xl border border-[#363636] bg-[#202020] p-4 transition hover:border-[#FF8500]/60">
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FF8500]/10 text-[#D96B00]">
                       <MessageSquare className="h-5 w-5" />
                     </div>
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-wider text-[#525252]">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-[#BDBDBD]">
                         WhatsApp
                       </p>
                       <a
                         href={defaultWhatsAppHref}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-0.5 block text-sm font-bold text-[#121212] hover:text-[#D96B00]"
+                        className="mt-0.5 block text-sm font-bold text-white hover:text-[#D96B00]"
                       >
                         {SITE_CONFIG.whatsappDisplay}
                       </a>
                     </div>
                   </div>
 
-                  <div className="flex items-start gap-3.5 rounded-2xl border border-[#E5E5E5] bg-white p-4">
+                  <div className="flex items-start gap-3.5 rounded-2xl border border-[#363636] bg-[#202020] p-4 transition hover:border-[#FF8500]/60">
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FF8500]/10 text-[#D96B00]">
                       <MapPin className="h-5 w-5" />
                     </div>
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-wider text-[#525252]">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-[#BDBDBD]">
                         Location
                       </p>
-                      <p className="mt-0.5 text-sm font-bold text-[#121212]">
+                      <p className="mt-0.5 text-sm font-bold text-white">
                         {SITE_CONFIG.locationFull}
                       </p>
                     </div>
@@ -2665,9 +2665,9 @@ export default function App() {
                     href={defaultWhatsAppHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-[#121212] bg-white px-6 py-3 text-sm font-bold text-[#121212] transition hover:bg-[#121212] hover:text-white"
+                    className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-[#FF8500] bg-[#FF8500] px-6 py-3 text-sm font-bold text-[#121212] transition hover:bg-[#FFAA44]"
                   >
-                    <MessageSquare className="h-4 w-4 text-[#FF8500]" />
+                    <MessageSquare className="h-4 w-4 text-[#121212]" />
                     Chat on WhatsApp
                   </a>
                 </div>
@@ -2678,9 +2678,9 @@ export default function App() {
                 <form
                   onSubmit={handleQuoteSubmit}
                   noValidate
-                  className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-sm sm:p-8"
+                  className="rounded-3xl border border-[#E5E5E5] border-t-4 border-t-[#FF8500] bg-white p-6 shadow-xl sm:p-9"
                 >
-                  <h3 className="text-xl font-bold text-[#121212]">Quote Request Form</h3>
+                  <div className="mb-4 flex items-center gap-3"><span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FFF0DD] text-[#B85A00]"><Mail className="h-5 w-5" /></span><div><p className="text-xs font-bold uppercase tracking-widest text-[#B85A00]">Project inquiry</p><h3 className="text-2xl font-extrabold tracking-tight text-[#121212]">Quote Request Form</h3></div></div>
                   <p className="mt-1 text-xs text-[#525252] sm:text-sm">
                     Complete the project details below and submit your quote request directly to Learnify. Our team will respond by email.
                   </p>
@@ -2719,7 +2719,7 @@ export default function App() {
                         onChange={(e) => handleFormChange('fullName', e.target.value)}
                         aria-invalid={Boolean(formErrors.fullName)}
                         placeholder="Your full name"
-                        className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#D4D4D4] bg-white px-4 py-2.5 text-sm text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
+                        className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#D4D4D4] bg-[#FAFAFA] px-4 py-2.5 text-sm text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
                       />
                       {formErrors.fullName && (
                         <p className="mt-1 text-xs font-medium text-red-600" role="alert">
@@ -2745,7 +2745,7 @@ export default function App() {
                         onChange={(e) => handleFormChange('email', e.target.value)}
                         aria-invalid={Boolean(formErrors.email)}
                         placeholder="you@example.com"
-                        className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#D4D4D4] bg-white px-4 py-2.5 text-sm text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
+                        className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#D4D4D4] bg-[#FAFAFA] px-4 py-2.5 text-sm text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
                       />
                       {formErrors.email && (
                         <p className="mt-1 text-xs font-medium text-red-600" role="alert">
@@ -2771,7 +2771,7 @@ export default function App() {
                         onChange={(e) => handleFormChange('channelName', e.target.value)}
                         aria-invalid={Boolean(formErrors.channelName)}
                         placeholder="Channel or brand name"
-                        className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#D4D4D4] bg-white px-4 py-2.5 text-sm text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
+                        className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#D4D4D4] bg-[#FAFAFA] px-4 py-2.5 text-sm text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
                       />
                       {formErrors.channelName && (
                         <p className="mt-1 text-xs font-medium text-red-600" role="alert">
@@ -2795,7 +2795,7 @@ export default function App() {
                         value={formData.channelUrl}
                         onChange={(e) => handleFormChange('channelUrl', e.target.value)}
                         placeholder="https://youtube.com/@yourchannel"
-                        className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#D4D4D4] bg-white px-4 py-2.5 text-sm text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
+                        className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#D4D4D4] bg-[#FAFAFA] px-4 py-2.5 text-sm text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
                       />
                     </div>
 
@@ -2811,7 +2811,7 @@ export default function App() {
                         id="quote-servicePackage"
                         value={formData.servicePackage}
                         onChange={(e) => handleFormChange('servicePackage', e.target.value)}
-                        className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#D4D4D4] bg-white px-4 py-2.5 text-sm font-medium text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
+                        className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#D4D4D4] bg-[#FAFAFA] px-4 py-2.5 text-sm font-medium text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
                       >
                         <option value="Professional Video Editing">
                           Professional Video Editing (Starting at $1/minute)
@@ -2840,7 +2840,7 @@ export default function App() {
                         value={formData.duration}
                         onChange={(e) => handleFormChange('duration', e.target.value)}
                         aria-invalid={Boolean(formErrors.duration)}
-                        className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#D4D4D4] bg-white px-4 py-2.5 text-sm text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
+                        className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#D4D4D4] bg-[#FAFAFA] px-4 py-2.5 text-sm text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
                       />
                       {formErrors.duration && (
                         <p className="mt-1 text-xs font-medium text-red-600" role="alert">
@@ -2867,7 +2867,7 @@ export default function App() {
                         value={formData.numberOfVideos}
                         onChange={(e) => handleFormChange('numberOfVideos', e.target.value)}
                         aria-invalid={Boolean(formErrors.numberOfVideos)}
-                        className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#D4D4D4] bg-white px-4 py-2.5 text-sm text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
+                        className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#D4D4D4] bg-[#FAFAFA] px-4 py-2.5 text-sm text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
                       />
                       {formErrors.numberOfVideos && (
                         <p className="mt-1 text-xs font-medium text-red-600" role="alert">
@@ -2891,7 +2891,7 @@ export default function App() {
                         type="date"
                         value={formData.preferredDeliveryDate}
                         onChange={(e) => handleFormChange('preferredDeliveryDate', e.target.value)}
-                        className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#D4D4D4] bg-white px-4 py-2.5 text-sm text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
+                        className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#D4D4D4] bg-[#FAFAFA] px-4 py-2.5 text-sm text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
                       />
                     </div>
 
@@ -2913,7 +2913,7 @@ export default function App() {
                         onChange={(e) => handleFormChange('projectDescription', e.target.value)}
                         aria-invalid={Boolean(formErrors.projectDescription)}
                         placeholder="Share your video topic, style preferences, script/voice-over status, or ongoing channel needs..."
-                        className="mt-1.5 w-full rounded-xl border border-[#D4D4D4] bg-white px-4 py-2.5 text-sm text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
+                        className="mt-1.5 w-full rounded-xl border border-[#D4D4D4] bg-[#FAFAFA] px-4 py-2.5 text-sm text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
                       />
                       {formErrors.projectDescription && (
                         <p className="mt-1 text-xs font-medium text-red-600" role="alert">
