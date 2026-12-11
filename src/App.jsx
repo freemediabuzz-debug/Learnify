@@ -2404,33 +2404,31 @@ export default function App() {
         {/* ===================================================================
             15. WHY CHOOSE LEARNIFY SECTION (8 BENEFIT CARDS)
            =================================================================== */}
-        <section className="bg-[#F7F7F7] py-16 sm:py-24">
+        <section aria-labelledby="why-learnify-heading" className="relative overflow-hidden bg-[#F7F7F7] py-20 sm:py-28">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="mx-auto max-w-2xl text-center">
-              <span className="text-xs font-bold uppercase tracking-widest text-[#D96B00]">
-                Why Creators Partner With Us
-              </span>
-              <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#121212] sm:text-4xl">
-                A Creative Partner You Can Rely On
-              </h2>
+            <div className="grid items-end gap-5 lg:grid-cols-2">
+              <div>
+                <span className="inline-flex rounded-full border border-orange-200 bg-orange-50 px-4 py-2 text-xs font-bold uppercase tracking-widest text-[#A64B00]">Why Creators Partner With Us</span>
+                <h2 id="why-learnify-heading" className="mt-5 text-3xl font-extrabold tracking-tight text-[#121212] sm:text-5xl">A Creative Partner <span className="text-[#A64B00]">You Can Rely On</span></h2>
+              </div>
+              <p className="max-w-lg text-sm leading-relaxed text-[#525252] sm:text-base lg:justify-self-end">From your first brief to the final edit, discover the practical advantages of working with a dedicated creative production team.</p>
             </div>
-
-            <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {WHY_CHOOSE_ITEMS.map((item) => {
+            <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {WHY_CHOOSE_ITEMS.map((item, index) => {
                 const IconComponent = item.icon;
+                const featured = index === 0 || index === 4;
                 return (
-                  <div
-                    key={item.title}
-                    className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-[#FF8500]/60 hover:shadow-md"
-                  >
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FF8500]/10 text-[#D96B00]">
-                      <IconComponent className="h-5 w-5" />
+                  <article key={item.title} className={`group relative flex min-w-0 flex-col overflow-hidden rounded-3xl border p-6 transition duration-300 motion-safe:hover:-translate-y-1 hover:shadow-lg sm:p-7 ${featured ? 'border-[#333333] bg-[#121212] text-white' : 'border-[#E5E5E5] bg-white text-[#121212] hover:border-[#FF8500]'}`}>
+                    <div className="flex items-center justify-between gap-3">
+                      <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${featured ? 'bg-[#FF8500] text-[#121212]' : 'bg-orange-50 text-[#A64B00]'}`}>
+                        <IconComponent className="h-6 w-6" aria-hidden="true" />
+                      </div>
+                      <span aria-hidden="true" className={`font-heading text-3xl font-extrabold ${featured ? 'text-[#525252]' : 'text-[#D4D4D4]'}`}>{String(index + 1).padStart(2, '0')}</span>
                     </div>
-                    <h3 className="mt-4 text-base font-bold text-[#121212]">{item.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[#525252]">
-                      {item.description}
-                    </p>
-                  </div>
+                    <h3 className="mt-6 text-lg font-extrabold leading-snug">{item.title}</h3>
+                    <p className={`mt-3 flex-1 text-sm leading-relaxed ${featured ? 'text-[#D4D4D4]' : 'text-[#525252]'}`}>{item.description}</p>
+                    <div aria-hidden="true" className="mt-6 h-1 w-10 rounded-full bg-[#FF8500] transition-all duration-300 motion-safe:group-hover:w-20" />
+                  </article>
                 );
               })}
             </div>
