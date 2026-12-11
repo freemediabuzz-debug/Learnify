@@ -1709,19 +1709,19 @@ export default function App() {
         {/* ===================================================================
             10. ABOUT LEARNIFY SECTION
            =================================================================== */}
-        <section id="about" className="bg-white py-16 sm:py-24">
+        <section id="about" className="relative overflow-hidden bg-white py-20 sm:py-28">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="grid items-start gap-12 lg:grid-cols-12">
+            <div className="grid items-start gap-10 lg:grid-cols-12">
               {/* Narrative Copy */}
-              <div className="lg:col-span-7">
-                <span className="text-xs font-bold uppercase tracking-widest text-[#D96B00]">
+              <div className="min-w-0 lg:col-span-7">
+                <span className="inline-flex rounded-full border border-orange-200 bg-orange-50 px-4 py-2 text-xs font-bold uppercase tracking-widest text-[#A64B00]">
                   About Learnify
                 </span>
-                <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#121212] sm:text-4xl">
-                  Your Reliable Creative Production Partner
+                <h2 className="mt-5 max-w-xl text-3xl font-extrabold tracking-tight text-[#121212] sm:text-5xl">
+                  Your Reliable <span className="text-[#A64B00]">Creative Production</span> Partner
                 </h2>
 
-                <div className="mt-6 space-y-4 text-sm leading-relaxed text-[#3A3A3A] sm:text-base">
+                <div className="mt-6 space-y-4 border-l-2 border-[#FF8500] pl-5 text-sm leading-relaxed text-[#3A3A3A] sm:text-base">
                   <p>
                     Established on July 23, 2023, Learnify is a professional video production and
                     editing agency based in Narayanganj, Bangladesh.
@@ -1747,6 +1747,9 @@ export default function App() {
                   </p>
                 </div>
 
+                <div className="mt-8 grid grid-cols-3 gap-2 sm:gap-4">
+                  {[["2023","Established"],["5","Team members"],["5 years","Founder experience"]].map(([value,label]) => (<div key={label} className="min-w-0 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-3 sm:p-5"><p className="font-heading text-xl font-extrabold text-[#A64B00] sm:text-3xl">{value}</p><p className="mt-1 text-xs font-medium text-[#525252]">{label}</p></div>))}
+                </div>
                 <div className="mt-8 flex flex-wrap items-center gap-3">
                   <button
                     type="button"
@@ -1767,12 +1770,13 @@ export default function App() {
               </div>
 
               {/* Right Column: Mission, Vision & Software Stack */}
-              <div className="space-y-5 lg:col-span-5">
-                <div className="rounded-2xl border border-[#E5E5E5] bg-[#F7F7F7] p-6 sm:p-7">
+              <div className="min-w-0 space-y-4 lg:col-span-5">
+                <div className="relative overflow-hidden rounded-3xl border border-[#E5E5E5] bg-[#FAFAFA] p-6 shadow-sm transition-shadow hover:shadow-lg sm:p-8">
                   <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#FF8500] text-[#121212]">
                     <Sparkles className="h-5 w-5" />
                   </div>
-                  <h3 className="mt-4 text-lg font-bold text-[#121212]">Our Mission</h3>
+                  <span aria-hidden="true" className="absolute right-6 top-5 font-heading text-5xl font-extrabold text-[#E5E5E5]">01</span>
+                  <h3 className="mt-4 text-xl font-extrabold text-[#121212]">Our Mission</h3>
                   <p className="mt-2 text-sm leading-relaxed text-[#404040]">
                     To make professional video production accessible, reliable, and affordable for
                     creators and businesses worldwide.
@@ -1783,26 +1787,27 @@ export default function App() {
                   <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#121212] text-[#FF8500]">
                     <Video className="h-5 w-5" />
                   </div>
-                  <h3 className="mt-4 text-lg font-bold text-[#121212]">Our Vision</h3>
+                  <span aria-hidden="true" className="absolute right-6 top-5 font-heading text-5xl font-extrabold text-[#E5E5E5]">02</span>
+                  <h3 className="mt-4 text-xl font-extrabold text-[#121212]">Our Vision</h3>
                   <p className="mt-2 text-sm leading-relaxed text-[#404040]">
                     To become a trusted long-term creative production partner for YouTube creators
                     and digital media businesses around the world.
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-[#333333] bg-[#121212] p-6 text-white">
+                <div className="rounded-3xl border border-[#333333] bg-[#121212] p-6 text-white shadow-lg sm:p-8">
                   <p className="text-xs font-semibold uppercase tracking-wider text-[#FF8500]">
                     Industry-Standard Editing Software
                   </p>
-                  <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
                     <div className="flex items-center gap-3 rounded-xl border border-[#333333] bg-[#1E1E1E] p-3">
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#2B1F47] font-heading text-xs font-bold text-[#C4A8FF]">
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#2B1F47] font-heading text-xs font-bold text-[#C4A8FF]">
                         Pr
                       </span>
                       <span className="text-sm font-medium text-white">Adobe Premiere Pro</span>
                     </div>
                     <div className="flex items-center gap-3 rounded-xl border border-[#333333] bg-[#1E1E1E] p-3">
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#1E1E4A] font-heading text-xs font-bold text-[#9AA8FF]">
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#1E1E4A] font-heading text-xs font-bold text-[#9AA8FF]">
                         Ae
                       </span>
                       <span className="text-sm font-medium text-white">Adobe After Effects</span>
