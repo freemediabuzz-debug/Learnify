@@ -2087,18 +2087,6 @@ export default function App() {
         {/* ===================================================================
             13 & 14. TRANSPARENT PRICING & INTERACTIVE REAL-TIME CALCULATOR
            =================================================================== */}
-        <section id="client-experience" className="bg-[#F7F7F7] py-16 sm:py-24">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <section id="testimonials" aria-labelledby="testimonials-heading" className=" rounded-2xl border border-gray-200 bg-white p-6 sm:p-8">
-              <p className="text-xs font-bold uppercase tracking-widest text-[#B85C00]">Client feedback</p>
-              <h2 id="testimonials-heading" className="mt-2 text-2xl font-bold">The Learnify Client Experience</h2>
-              <p className="mt-3 text-gray-700">Our service is built around clear communication, thoughtful editing and a straightforward production process.</p>
-              <div className="mt-5 grid gap-4 sm:grid-cols-3">{[['Direct communication','Discuss your brief and creative direction directly with our team.'],['Creative craftsmanship','Documentary storytelling, visual pacing and sound design tailored to your project.'],['Revision support','Unlimited free revisions as described in our service packages.']].map(([title,description])=><article key={title} className="rounded-xl border border-gray-200 p-5"><h3 className="font-bold">{title}</h3><p className="mt-2 text-sm text-gray-700">{description}</p></article>)}</div>
-              <a href="#portfolio" className="mt-4 inline-flex rounded-xl bg-[#121212] px-5 py-3 text-sm font-bold text-white">Explore our portfolio</a>
-            </section>
-          </div>
-        </section>
-
         <section id="pricing" className="bg-white py-16 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-2xl text-center">
