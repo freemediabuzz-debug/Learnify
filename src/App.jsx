@@ -4277,7 +4277,7 @@ export default function App() {
             <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row sm:items-center">
               <button
                 type="button"
-                onClick={() => scrollToSection('contact')}
+                onClick={() => { window.location.hash = '/pricing'; }}
                 className="inline-flex group min-h-[54px] items-center justify-center gap-2 rounded-xl bg-[#FF8500] shadow-[0_8px_28px_rgba(255,133,0,0.22)] motion-safe:hover:-translate-y-0.5 px-7 py-3.5 text-sm font-bold text-[#121212] transition hover:bg-[#ff9624] focus:outline-none focus:ring-2 focus:ring-white sm:text-base"
               >
                 Start Your Project
