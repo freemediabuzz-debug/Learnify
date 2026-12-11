@@ -1280,6 +1280,159 @@ const ShowreelPage = () => {
   );
 };
 
+
+const ServicesPage = () => {
+  useEffect(() => {
+    document.title = 'What We Offer | Professional Video Production Services | Learnify';
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, []);
+
+  return (
+    <div className="min-h-screen overflow-x-hidden bg-white text-[#121212] antialiased">
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap');
+        :root { --font-heading: 'Poppins', sans-serif; --font-body: 'Inter', sans-serif; }
+        html { font-family: var(--font-body); }
+        h1,h2,h3,h4 { font-family: var(--font-heading); }
+      `}</style>
+      <header className="sticky top-0 z-40 border-b border-[#FF8500]/30 bg-[#121212]/95 text-white shadow-lg backdrop-blur-xl">
+        <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:min-h-20 sm:px-6 lg:px-8">
+          <a href="/#home" aria-label="Learnify Home" className="inline-flex items-center gap-3 rounded-lg">
+            <span className="rounded-xl border border-white/10 bg-white px-3 py-2"><LearnifyLogo variant="light" className="h-7 w-auto sm:h-8" /></span>
+            <span className="hidden border-l border-white/15 pl-3 text-[10px] font-semibold uppercase leading-tight tracking-widest text-[#D4D4D4] sm:block">Creative<br/>Production</span>
+          </a>
+          <nav aria-label="Services page navigation" className="hidden items-center gap-1 rounded-2xl border border-white/10 bg-white/5 p-1.5 lg:flex">
+            {[['Home','/#home'],['About','/#about'],['Services','#/services'],['Portfolio','#/portfolio'],['Pricing','#/pricing'],['Team','/#team'],['Contact','/#contact']].map(([label,href]) => <a key={label} href={href} aria-current={label === 'Services' ? 'page' : undefined} className={`rounded-xl px-3 py-2.5 text-sm font-medium transition hover:bg-white/10 hover:text-[#FFAA45] ${label === 'Services' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#E5E5E5]'}`}>{label}</a>)}
+          </nav>
+          <a href="/#contact" className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-[#FF8500] px-4 py-2.5 text-sm font-bold text-[#121212] transition hover:bg-[#ff9624]">Get a Quote <ArrowRight className="h-4 w-4" /></a>
+        </div>
+        <nav aria-label="Mobile page navigation" className="flex gap-2 overflow-x-auto border-t border-white/10 px-4 py-2 lg:hidden">
+          {[['Home','/#home'],['About','/#about'],['Services','#/services'],['Portfolio','#/portfolio'],['Pricing','#/pricing'],['Team','/#team'],['Contact','/#contact']].map(([label,href]) => <a key={label} href={href} className={`whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold ${label === 'Services' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#D4D4D4]'}`}>{label}</a>)}
+        </nav>
+      </header>
+      <main id="main-content">
+        <section id="services" className="relative overflow-hidden bg-[#F7F7F7] py-20 sm:py-28">
+          <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-2xl text-center">
+              <span className="inline-flex rounded-full border border-orange-200 bg-orange-50 px-4 py-2 text-xs font-bold uppercase tracking-widest text-[#A64B00]">
+                What We Offer
+              </span>
+              <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-[#121212] sm:text-5xl">
+                Professional Video Production Services
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-[#525252] sm:text-base">
+                From individual video editing to complete content production, choose the service
+                that fits your creative needs.
+              </p>
+            </div>
+
+            <div className="mt-14 grid items-stretch gap-6 lg:grid-cols-2">
+              {SERVICE_PACKAGES.map((pkg) => (
+                <article
+                  key={pkg.id}
+                  className={`group relative flex min-w-0 flex-col justify-between overflow-hidden rounded-3xl bg-white p-6 shadow-lg transition-shadow hover:shadow-xl sm:p-9 ${
+                    pkg.highlighted
+                      ? 'border-2 border-[#FF8500] shadow-orange-100'
+                      : 'border border-[#D4D4D4]'
+                  }`}
+                >
+                  <div>
+                    <div aria-hidden="true" className={`absolute inset-x-0 top-0 h-1.5 ${pkg.highlighted ? 'bg-[#FF8500]' : 'bg-[#121212]'}`} />
+                    <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#121212] text-[#FF8500] shadow-md"><Film className="h-7 w-7" aria-hidden="true" /></div>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="text-xs font-bold uppercase tracking-widest text-[#525252]">
+                        {pkg.code}
+                      </span>
+                      {pkg.badge && (
+                        <span className="rounded-full bg-[#FF8500] px-3 py-1 text-xs font-bold text-[#121212]">
+                          {pkg.badge}
+                        </span>
+                      )}
+                    </div>
+
+                    <h3 className="mt-3 text-2xl font-extrabold tracking-tight text-[#121212] sm:text-3xl">{pkg.name}</h3>
+                    <div className={`mt-5 rounded-2xl p-5 ${pkg.highlighted ? 'bg-[#121212] text-white' : 'bg-[#F5F5F5] text-[#121212]'}`}>
+                      <p className="text-xs font-semibold uppercase tracking-widest opacity-80">Starting at</p>
+                      <p className="mt-1 flex flex-wrap items-baseline gap-2"><span className={`font-heading text-5xl font-extrabold ${pkg.highlighted ? 'text-[#FF8500]' : 'text-[#A64B00]'}`}>${pkg.rate}</span><span className="text-sm font-semibold">/ minute</span></p>
+                      <p className="mt-2 text-xs opacity-80">Based on final video duration</p>
+                    </div>
+                    <p className="mt-3 text-sm leading-relaxed text-[#404040]">{pkg.idealFor}</p>
+
+                    {/* Client Provides Box */}
+                    <div className="mt-6 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-5">
+                      <p className="text-xs font-bold uppercase tracking-wider text-[#121212]">
+                        Client Provides:
+                      </p>
+                      <ul className="mt-2.5 flex flex-wrap gap-2">
+                        {pkg.clientProvides.map((item) => (
+                          <li
+                            key={item}
+                            className="inline-flex items-center gap-1.5 rounded-lg border border-[#D4D4D4] bg-white px-3 py-1.5 text-xs font-semibold text-[#242424]"
+                          >
+                            <FileText className="h-3.5 w-3.5 text-[#D96B00]" />
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    {/* Learnify Delivers List */}
+                    <div className="mt-6">
+                      <p className="text-xs font-bold uppercase tracking-wider text-[#121212]">
+                        Learnify Delivers:
+                      </p>
+                      <ul className="mt-4 grid grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2">
+                        {pkg.deliverables.map((item) => (
+                          <li key={item} className="flex items-start gap-2.5 rounded-lg bg-[#FAFAFA] p-2.5 text-sm leading-relaxed text-[#303030]">
+                            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#A64B00]" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+
+                  {/* Package CTA Actions */}
+                  <div className="mt-8 flex flex-col gap-2.5 border-t border-[#E5E5E5] pt-6 xl:flex-row">
+                    <button
+                      type="button"
+                      onClick={() => { window.location.href = '/#contact'; }}
+                      className={`inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold transition focus:outline-none focus:ring-2 focus:ring-[#FF8500] ${
+                        pkg.highlighted
+                          ? 'bg-[#FF8500] text-[#121212] hover:bg-[#ff9624]'
+                          : 'bg-[#121212] text-white hover:bg-[#242424]'
+                      }`}
+                    >
+                      {pkg.ctaText}
+                      <ArrowRight className="h-4 w-4" />
+                    </button>
+
+                    <a
+                      href={buildWhatsAppLink(
+                        `Hello Learnify! I am interested in ${pkg.name} (${pkg.priceLabel}). Please let me know how we can get started.`
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-[#D4D4D4] bg-white px-4 py-3 text-sm font-semibold text-[#121212] transition hover:border-[#FF8500] hover:text-[#D96B00]"
+                    >
+                      WhatsApp Inquiry
+                      <ExternalLink className="h-3.5 w-3.5" />
+                    </a>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+        <div className="bg-[#F7F7F7] px-4 pb-16 text-center">
+          <a href="/#home" className="group inline-flex min-h-[56px] items-center gap-3 rounded-2xl border border-[#39332D] bg-gradient-to-r from-[#24201C] to-[#121212] px-7 py-3.5 text-sm font-bold text-white shadow-lg transition hover:-translate-y-1 hover:border-[#FF8500] hover:shadow-[0_14px_34px_rgba(255,133,0,0.22)] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"><span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FF8500] text-[#121212]"><ArrowRight className="h-4 w-4 rotate-180" /></span>Back to Learnify Home</a>
+        </div>
+      </main>
+      <footer className="border-t border-[#FF8500]/25 bg-[#121212] py-8 text-center text-xs text-[#A3A3A3]"><p>© {new Date().getFullYear()} Learnify. All Rights Reserved.</p><p className="mt-2">Professional Video Production &amp; Editing Agency</p></footer>
+    </div>
+  );
+};
+
 /**
  * ============================================================================
  * MAIN APPLICATION COMPONENT
@@ -1292,11 +1445,13 @@ export default function App() {
   const [isPricingPage, setIsPricingPage] = useState(() => window.location.hash === '#/pricing');
   const [isPortfolioPage, setIsPortfolioPage] = useState(() => window.location.hash === '#/portfolio');
   const [isShowreelPage, setIsShowreelPage] = useState(() => window.location.hash === '#/showreel');
+  const [isServicesPage, setIsServicesPage] = useState(() => window.location.hash === '#/services');
   useEffect(() => {
     const syncRoute = () => {
       setIsPricingPage(window.location.hash === '#/pricing');
       setIsPortfolioPage(window.location.hash === '#/portfolio');
       setIsShowreelPage(window.location.hash === '#/showreel');
+      setIsServicesPage(window.location.hash === '#/services');
     };
     window.addEventListener('hashchange', syncRoute);
     return () => window.removeEventListener('hashchange', syncRoute);
@@ -1308,8 +1463,10 @@ export default function App() {
         ? 'Portfolio & Channel Showcase | Learnify'
         : isShowreelPage
           ? 'Learnify Showreel | Professional Video Editing & Production'
-          : 'Learnify | Professional YouTube Video Editing & Production Agency';
-  }, [isPricingPage, isPortfolioPage, isShowreelPage]);
+          : isServicesPage
+            ? 'What We Offer | Professional Video Production Services | Learnify'
+            : 'Learnify | Professional YouTube Video Editing & Production Agency';
+  }, [isPricingPage, isPortfolioPage, isShowreelPage, isServicesPage]);
 
   // Portfolio Filter & Modal State
   const [portfolioFilter, setPortfolioFilter] = useState('All Projects');
@@ -1721,6 +1878,7 @@ export default function App() {
   if (isPricingPage) return <PricingPage />;
   if (isPortfolioPage) return <PortfolioPage />;
   if (isShowreelPage) return <ShowreelPage />;
+  if (isServicesPage) return <ServicesPage />;
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-white text-[#121212] antialiased selection:bg-[#FF8500] selection:text-[#121212]">
@@ -2145,7 +2303,7 @@ export default function App() {
                 <div className="mt-8 flex flex-wrap items-center gap-3">
                   <button
                     type="button"
-                    onClick={() => scrollToSection('services')}
+                    onClick={() => { window.location.hash = '/services'; }}
                     className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[#121212] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#242424] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
                   >
                     Explore Service Packages
