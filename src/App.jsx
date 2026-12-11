@@ -2789,15 +2789,34 @@ export default function App() {
                   different video lengths and formats.
                 </p>
               </div>
+              <style>{`
+                @media (prefers-reduced-motion: no-preference) {
+                  .learnify-library-shimmer-home { animation: learnifyLibraryShimmer 2.7s ease-in-out infinite; }
+                  .learnify-library-cta-home { animation: learnifyLibraryGlow 2.4s ease-in-out infinite; }
+                  .learnify-library-icon-home { animation: learnifyLibraryIcon 3.2s ease-in-out infinite; }
+                }
+                @media (prefers-reduced-motion: reduce) {
+                  .learnify-library-shimmer-home, .learnify-library-cta-home, .learnify-library-icon-home { animation: none !important; }
+                }
+              `}</style>
               <a
                 href={SITE_CONFIG.drivePortfolioUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[#FF8500] px-6 py-3.5 text-sm font-bold text-[#121212] transition hover:bg-[#ff9624] focus:outline-none focus:ring-2 focus:ring-white"
+                aria-label="Explore Learnify's full project library on Google Drive (opens in a new tab)"
+                className="learnify-library-cta-home group relative isolate inline-flex min-h-[66px] shrink-0 items-center justify-center gap-3 overflow-hidden rounded-2xl border border-[#FFD09A] bg-gradient-to-r from-[#FF7900] via-[#FFA126] to-[#FF8500] px-5 py-3 text-left text-[#17100A] transition duration-300 hover:-translate-y-1 hover:scale-[1.025] hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-[#171717] sm:px-6"
               >
-                <FolderOpen className="h-4 w-4" />
-                Explore Our Full Project Library
-                <ExternalLink className="h-4 w-4" />
+                <span aria-hidden="true" className="learnify-library-shimmer-home pointer-events-none absolute inset-y-[-40%] left-0 w-1/3 -translate-x-[170%] bg-gradient-to-r from-transparent via-white/80 to-transparent blur-[2px]" />
+                <span className="learnify-library-icon-home relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-black/10 bg-[#171717] text-[#FF9A1F] shadow-inner transition duration-300 group-hover:rotate-[-8deg] group-hover:scale-110">
+                  <FolderOpen className="h-5 w-5" />
+                </span>
+                <span className="relative flex flex-col gap-0.5">
+                  <span className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#3A210B]">Browse our work</span>
+                  <span className="text-sm font-extrabold leading-tight sm:text-[15px]">Explore Our Full Project Library</span>
+                </span>
+                <span className="relative ml-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#171717] text-[#FF9A1F] shadow-md transition duration-300 group-hover:translate-x-1 group-hover:rotate-[-8deg]">
+                  <ExternalLink className="h-4 w-4" />
+                </span>
               </a>
             </div>
           </div>
