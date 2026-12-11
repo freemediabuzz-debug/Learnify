@@ -2428,10 +2428,11 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => { window.location.hash = '/services'; }}
-                    className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[#121212] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#242424] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
+                    className="group inline-flex min-h-[50px] items-center justify-center gap-3 rounded-xl border border-[#39332D] bg-gradient-to-r from-[#24201C] to-[#121212] px-5 py-3 text-sm font-bold text-white shadow-md transition duration-300 hover:-translate-y-0.5 hover:border-[#FF8500] hover:shadow-[0_10px_26px_rgba(255,133,0,0.18)] focus:outline-none focus:ring-2 focus:ring-[#FF8500] sm:px-6"
                   >
-                    Explore Service Packages
-                    <ArrowRight className="h-4 w-4 text-[#FF8500]" />
+                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#FF8500] text-[#121212] transition-transform duration-300 group-hover:scale-110"><Film className="h-4 w-4" /></span>
+                    <span>Explore Service Packages</span>
+                    <ArrowRight className="h-4 w-4 text-[#FF8500] transition-transform duration-300 group-hover:translate-x-1" />
                   </button>
                   <button
                     type="button"
