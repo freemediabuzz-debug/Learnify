@@ -60,12 +60,12 @@ const AnalyticsPreferences = () => {
       window.gtag = function(){window.dataLayer.push(arguments);};
       window.gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
       window.gtag('js',new Date());
-      window.gtag('config',GA4_ID,{allow_google_signals:false,allow_ad_personalization_signals:false});
+      window.gtag('config',GA4_ID,{allow_google_signals:false,allow_ad_personalization_signals:false,send_page_view:false});
       const script=document.createElement('script');script.async=true;
       script.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(GA4_ID);
       document.head.appendChild(script);
     }
-    if(choice==='yes') window.gtag('consent','update',{analytics_storage:'granted'});
+    if(choice==='yes') { window.gtag('consent','update',{analytics_storage:'granted'}); window.gtag('event','page_view'); }
   },[choice]);
   const choose=value=>{localStorage.setItem('learnify_analytics',value);if(value==='no' && window.gtag) window.gtag('consent','update',{analytics_storage:'denied'});setChoice(value);setExpanded(false);};
   return <div><button type="button" aria-expanded={expanded} onClick={()=>setExpanded(v=>!v)} className="min-h-[36px] hover:text-[#FF8500]">Privacy &amp; Analytics Preferences</button>{expanded && <div className="mt-2 max-w-xs rounded-lg border border-[#444] p-3"><p>Basic cookieless measurement is automatic. You may allow analytics cookies or disable analytics entirely.</p><div className="mt-2 flex gap-3"><button type="button" onClick={()=>choose('yes')}>Allow cookies</button><button type="button" onClick={()=>choose('no')}>Disable analytics</button></div></div>}</div>;
@@ -2087,6 +2087,29 @@ export default function App() {
         {/* ===================================================================
             13 & 14. TRANSPARENT PRICING & INTERACTIVE REAL-TIME CALCULATOR
            =================================================================== */}
+        <section id="case-studies" className="bg-[#F7F7F7] py-16 sm:py-24">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <p className="text-xs font-bold uppercase tracking-widest text-[#B85C00]">Project experience</p>
+            <h2 className="mt-2 text-3xl font-bold">Selected Case Study</h2>
+            <article className="mt-6 rounded-2xl border border-gray-200 bg-white p-6 sm:p-8">
+              <p className="text-xs font-bold uppercase tracking-widest text-gray-600">Previous client project · YouTube</p>
+              <h3 className="mt-2 text-2xl font-bold">Beyond Discovery</h3>
+              <p className="mt-3 text-gray-700">{PORTFOLIO_PROJECTS[0].summary}</p>
+              <h4 className="mt-5 font-bold">Published work samples</h4>
+              <div className="mt-3 grid gap-3 sm:grid-cols-3">
+                {PORTFOLIO_PROJECTS[0].samples.map((id,i) => <a key={id} href={'https://www.youtube.com/watch?v='+id} target="_blank" rel="noopener noreferrer" onClick={()=>trackEvent('portfolio_preview',{source:'case_study'})} className="rounded-xl border border-gray-200 p-4 font-semibold hover:border-[#FF8500]">View sample {i+1} ↗</a>)}
+              </div>
+              <p className="mt-4 text-sm text-gray-600">This project overview describes editing experience and published samples. Client-approved performance metrics and outcomes are not currently published.</p>
+            </article>
+            <section id="testimonials" aria-labelledby="testimonials-heading" className="mt-10 rounded-2xl border border-gray-200 bg-white p-6 sm:p-8">
+              <p className="text-xs font-bold uppercase tracking-widest text-[#B85C00]">Client feedback</p>
+              <h2 id="testimonials-heading" className="mt-2 text-2xl font-bold">Client Testimonials</h2>
+              <p className="mt-3 text-gray-700">We publish client feedback only with permission. Approved testimonials are not yet available. In the meantime, explore our published work to evaluate our editing style.</p>
+              <a href="#portfolio" className="mt-4 inline-flex rounded-xl bg-[#121212] px-5 py-3 text-sm font-bold text-white">Explore our portfolio</a>
+            </section>
+          </div>
+        </section>
+
         <section id="pricing" className="bg-white py-16 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-2xl text-center">
