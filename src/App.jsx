@@ -2087,25 +2087,9 @@ export default function App() {
         {/* ===================================================================
             13 & 14. TRANSPARENT PRICING & INTERACTIVE REAL-TIME CALCULATOR
            =================================================================== */}
-        <section id="case-studies" className="bg-[#F7F7F7] py-16 sm:py-24">
+        <section id="client-experience" className="bg-[#F7F7F7] py-16 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <p className="text-xs font-bold uppercase tracking-widest text-[#B85C00]">Project experience</p>
-            <h2 className="mt-2 text-3xl font-bold">Selected Case Study</h2>
-            <article className="mt-6 rounded-2xl border border-gray-200 bg-white p-6 sm:p-8">
-              <p className="text-xs font-bold uppercase tracking-widest text-gray-600">Previous client project · YouTube</p>
-              <h3 className="mt-2 text-2xl font-bold">Beyond Discovery</h3>
-              <p className="mt-3 text-gray-700">{PORTFOLIO_PROJECTS[0].summary}</p>
-              <h4 className="mt-5 font-bold">Published work samples</h4>
-              <div className="mt-3 grid gap-3 sm:grid-cols-3">
-                {PORTFOLIO_PROJECTS[0].samples.map((id,i) => <a key={id} href={'https://www.youtube.com/watch?v='+id} target="_blank" rel="noopener noreferrer" onClick={()=>trackEvent('portfolio_preview',{source:'case_study'})} className="rounded-xl border border-gray-200 p-4 font-semibold hover:border-[#FF8500]">View sample {i+1} ↗</a>)}
-              </div>
-              <h4 className="mt-6 font-bold">Public channel snapshot</h4>
-              <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
-                {[['472K','Subscribers'],['123.34M','Lifetime channel views'],['2,062','Channel uploads']].map(([value,label])=><div key={label} className="rounded-xl bg-[#121212] p-4 text-white"><p className="text-2xl font-bold text-[#FF8500]">{value}</p><p className="mt-1 text-sm">{label}</p></div>)}
-              </div>
-              <p className="mt-3 text-xs text-gray-600">Source: <a className="underline" href="https://vidiq.com/youtube-stats/channel/@beyonddiscoveryofficial/" target="_blank" rel="noopener noreferrer">vidIQ public channel statistics</a>, November 26, 2026. These are channel-wide figures, not results attributed to Learnify.</p>
-            </article>
-            <section id="testimonials" aria-labelledby="testimonials-heading" className="mt-10 rounded-2xl border border-gray-200 bg-white p-6 sm:p-8">
+            <section id="testimonials" aria-labelledby="testimonials-heading" className=" rounded-2xl border border-gray-200 bg-white p-6 sm:p-8">
               <p className="text-xs font-bold uppercase tracking-widest text-[#B85C00]">Client feedback</p>
               <h2 id="testimonials-heading" className="mt-2 text-2xl font-bold">The Learnify Client Experience</h2>
               <p className="mt-3 text-gray-700">Our service is built around clear communication, thoughtful editing and a straightforward production process.</p>
