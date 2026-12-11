@@ -1871,15 +1871,15 @@ export default function App() {
         {/* ===================================================================
             12. PORTFOLIO SECTION (VERIFIED PROJECTS, FILTERS & MODAL)
            =================================================================== */}
-        <section id="portfolio" className="bg-[#121212] py-16 text-white sm:py-24">
+        <section id="portfolio" className="bg-[radial-gradient(ellipse_at_top_right,_#35210f_0%,_#121212_42%)] py-20 text-white sm:py-28">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
               <div>
-                <span className="text-xs font-bold uppercase tracking-widest text-[#FF8500]">
+                <span className="inline-flex rounded-full border border-[#FF8500]/30 bg-[#FF8500]/10 px-4 py-2 text-xs font-bold uppercase tracking-widest text-[#FF8500]">
                   Portfolio &amp; Channel Showcase
                 </span>
-                <h2 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-4xl">
-                  Our Work Speaks for Itself
+                <h2 className="mt-5 max-w-3xl text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
+                  Our Work <span className="text-[#FF8500]">Speaks for Itself</span>
                 </h2>
                 <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#A3A3A3] sm:text-base">
                   Explore selected video editing and production projects across YouTube and
@@ -1891,7 +1891,7 @@ export default function App() {
               <div
                 role="group"
                 aria-label="Filter portfolio projects"
-                className="flex flex-wrap gap-2"
+                className="flex flex-wrap gap-2 rounded-2xl border border-[#383838] bg-[#191919] p-2"
               >
                 {['All Projects', 'Client Projects', 'YouTube Projects', 'Facebook Projects'].map(
                   (filterName) => {
@@ -1917,32 +1917,32 @@ export default function App() {
             </div>
 
             {portfolioFilter === 'All Projects' && (
-              <div className="mt-10 rounded-2xl border border-[#333333] bg-[#1A1A1A] p-5 sm:p-6">
-                <h3 className="text-xl font-bold text-white">Featured Projects</h3>
+              <div className="mt-12 rounded-3xl border border-[#FF8500]/25 bg-[#1A1A1A] p-5 shadow-xl sm:p-8">
+                <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#FF8500]"><Sparkles className="h-4 w-4" /> Curated showcase</div><h3 className="text-2xl font-extrabold text-white sm:text-3xl">Featured Projects</h3>
                 <p className="mt-1 text-sm text-[#A3A3A3]">Explore selected examples across our media projects.</p>
-                <div className="mt-4 grid gap-4 sm:grid-cols-3">
+                <div className="mt-6 grid gap-5 sm:grid-cols-3">
                   {[PORTFOLIO_PROJECTS[0], PORTFOLIO_PROJECTS[6], PORTFOLIO_PROJECTS[9]].map(project => (
-                    <button key={project.id} type="button" onClick={() => { trackEvent('portfolio_preview'); setSelectedProject(project); }} className="group overflow-hidden rounded-xl border border-[#333333] text-left hover:border-[#FF8500] focus-visible:ring-2 focus-visible:ring-[#FF8500]">
-                      <div className="relative aspect-video bg-[#242424]">
-                        <img src={project.thumbnail} alt="" loading="lazy" decoding="async" onError={e => { e.currentTarget.hidden = true; }} className="absolute inset-0 h-full w-full object-cover" />
+                    <button key={project.id} type="button" onClick={() => { trackEvent('portfolio_preview'); setSelectedProject(project); }} className="group overflow-hidden rounded-2xl border border-[#383838] bg-[#121212] text-left transition hover:border-[#FF8500] motion-safe:hover:-translate-y-1 focus-visible:ring-2 focus-visible:ring-[#FF8500]">
+                      <div className="relative aspect-video overflow-hidden bg-[#242424]">
+                        <img src={project.thumbnail} alt="" loading="lazy" decoding="async" onError={e => { e.currentTarget.hidden = true; }} className="absolute inset-0 h-full w-full object-cover transition duration-500 motion-safe:group-hover:scale-105" />
                         <span className="absolute inset-0 flex items-center justify-center"><span className="rounded-full bg-[#FF8500] p-3 text-[#121212]"><Play className="h-5 w-5 fill-current" /></span></span>
                       </div>
-                      <span className="block p-3 text-sm font-semibold text-white">{project.title}</span>
+                      <span className="block px-4 pt-4 text-xs font-bold uppercase tracking-wider text-[#FF8500]">{project.platform} · Featured</span><span className="block p-4 pt-2 text-base font-bold text-white">{project.title}</span>
                     </button>
                   ))}
                 </div>
               </div>
             )}
-            <p className="mt-6 text-sm text-[#A3A3A3]" aria-live="polite">{filteredProjects.length} projects</p>
-            <section id="showreel" aria-labelledby="showreel-title" className="mt-10 scroll-mt-24 rounded-2xl border border-[#333333] bg-[#1A1A1A] p-5 sm:p-8">
-              <h3 id="showreel-title" className="text-2xl font-bold text-white">Learnify Showreel</h3>
+            <div className="mt-8 flex flex-wrap items-center gap-3 border-b border-[#383838] pb-4"><Film className="h-5 w-5 text-[#FF8500]" /><span className="font-bold text-white">Project collection</span><p className="ml-auto rounded-full border border-[#444] px-4 py-2 text-sm text-[#D4D4D4]" aria-live="polite"><span className="font-bold text-[#FF8500]">{filteredProjects.length}</span> projects</p></div>
+            <section id="showreel" aria-labelledby="showreel-title" className="mt-8 scroll-mt-24 rounded-3xl border border-[#444] bg-gradient-to-br from-[#242424] to-[#151515] p-5 sm:p-8">
+              <h3 id="showreel-title" className="text-3xl font-extrabold text-white">Learnify <span className="text-[#FF8500]">Showreel</span></h3>
               <p className="mt-2 text-sm text-[#A3A3A3]">Discover our video editing and production style.</p>
-              <div className="mx-auto mt-5 aspect-video max-w-4xl overflow-hidden rounded-xl border border-[#333333] bg-[#121212]">
+              <div className="mx-auto mt-6 aspect-video max-w-4xl overflow-hidden rounded-2xl border border-[#FF8500]/25 bg-[#121212]">
                 {SITE_CONFIG.showreelVideoUrl.startsWith('https://www.facebook.com/plugins/video.php?') ? (
                   <iframe src={SITE_CONFIG.showreelVideoUrl} title="Learnify professional video editing showreel" className="h-full w-full border-0" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share; fullscreen" allowFullScreen />
                 ) : (
                   <div className="flex h-full flex-col items-center justify-center gap-3 p-5 text-center">
-                    <Film className="h-10 w-10 text-[#FF8500]" />
+                    <span className="rounded-2xl border border-[#FF8500]/30 bg-[#FF8500]/10 p-4"><Film className="h-8 w-8 text-[#FF8500]" /></span>
                     <p className="font-semibold text-white">Showreel coming soon</p>
                     <a href={SITE_CONFIG.drivePortfolioUrl} target="_blank" rel="noopener noreferrer" className="text-sm text-[#FF8500] underline">Explore our existing video samples</a>
                   </div>
@@ -1954,7 +1954,7 @@ export default function App() {
               {filteredProjects.map((project) => (
                 <article
                   key={project.id}
-                  className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-[#333333] bg-[#1A1A1A] transition hover:border-[#FF8500]/70"
+                  className="group flex min-w-0 flex-col justify-between overflow-hidden rounded-3xl border border-[#383838] bg-gradient-to-b from-[#242424] to-[#191919] transition hover:border-[#FF8500]/70 motion-safe:hover:-translate-y-1 hover:shadow-xl"
                 >
                   <div>
                     <button type="button" onClick={() => { trackEvent('portfolio_preview'); setSelectedProject(project); }} aria-label={`Preview ${project.title}`} className="relative block aspect-video w-full overflow-hidden border-b border-[#333333] bg-[#242424] text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#FF8500] focus-visible:outline-offset-[-3px]">
@@ -1965,7 +1965,7 @@ export default function App() {
                       <span className="absolute inset-0 flex items-center justify-center"><span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#FF8500] text-[#121212] shadow-lg transition group-hover:bg-[#ff9624]"><Play className="ml-0.5 h-6 w-6 fill-current" /></span></span>
                     </button>
 
-                    <div className="p-6">
+                    <div className="p-6"><span className="mb-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#FF8500]"><Film className="h-4 w-4" /> Editing showcase</span>
                       <h3 className="text-xl font-bold text-white">{project.title}</h3>
                       <p className="mt-2 text-sm leading-relaxed text-[#A3A3A3]">
                         {project.summary}
@@ -1998,7 +1998,7 @@ export default function App() {
             </div>
 
             {/* Complete Google Drive Project Library Banner */}
-            <div className="mt-10 flex flex-col items-start justify-between gap-6 rounded-2xl border border-[#333333] bg-[#1E1E1E] p-6 sm:p-8 lg:flex-row lg:items-center">
+            <div className="mt-12 flex flex-col items-start justify-between gap-6 rounded-3xl border border-[#FF8500]/30 bg-gradient-to-r from-[#292014] to-[#1A1A1A] p-6 sm:p-8 lg:flex-row lg:items-center">
               <div>
                 <span className="text-xs font-bold uppercase tracking-widest text-[#FF8500]">
                   Complete Project Library
