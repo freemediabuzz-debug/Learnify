@@ -1396,7 +1396,7 @@ const ServicesPage = () => {
                   <div className="mt-8 flex flex-col gap-2.5 border-t border-[#E5E5E5] pt-6 xl:flex-row">
                     <button
                       type="button"
-                      onClick={() => { window.location.href = '/#contact'; }}
+                      onClick={() => { window.location.hash = '/pricing'; }}
                       className={`inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold transition focus:outline-none focus:ring-2 focus:ring-[#FF8500] ${
                         pkg.highlighted
                           ? 'bg-[#FF8500] text-[#121212] hover:bg-[#ff9624]'
@@ -2584,7 +2584,7 @@ export default function App() {
                   <div className="mt-8 flex flex-col gap-2.5 border-t border-[#E5E5E5] pt-6 xl:flex-row">
                     <button
                       type="button"
-                      onClick={() => handleSelectPackageForQuote(pkg.name)}
+                      onClick={() => { window.location.hash = '/pricing'; }}
                       className={`inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold transition focus:outline-none focus:ring-2 focus:ring-[#FF8500] ${
                         pkg.highlighted
                           ? 'bg-[#FF8500] text-[#121212] hover:bg-[#ff9624]'
