@@ -2370,13 +2370,28 @@ export default function App() {
         {/* ===================================================================
             16. OUR TEAM SECTION (FOUNDER PROMINENT + 4 TEAM MEMBERS)
            =================================================================== */}
-        <section aria-labelledby="trust-heading" className="bg-[#121212] px-6 py-12 text-white">
-          <div className="mx-auto max-w-6xl">
-            <h2 id="trust-heading" className="text-2xl font-bold">Work with Learnify with confidence</h2>
-            <div className="mt-6 grid gap-4 sm:grid-cols-3">
-              {[[ShieldCheck, 'Established in 2023', 'A dedicated video editing agency based in Bangladesh.'], [Users, 'Five-person editing team', 'Collaborate with our founder and editing specialists.'], [MessageSquare, 'Direct communication', 'Discuss your scope, pricing and delivery expectations before starting.']].map(([Icon, title, copy]) => <article key={title} className="rounded-xl border border-[#333333] p-5"><Icon className="mb-3 h-6 w-6 text-[#FF8500]" /><h3 className="font-bold">{title}</h3><p className="mt-2 text-sm text-[#D4D4D4]">{copy}</p></article>)}
+        <section aria-labelledby="trust-heading" className="relative overflow-hidden bg-[#121212] py-14 text-white sm:py-20">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{backgroundImage:'radial-gradient(ellipse at top left, #FF850018, transparent 60%)'}} />
+          <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="grid items-center gap-8 lg:grid-cols-[1fr_1.6fr] lg:gap-12">
+              <div>
+                <span className="inline-flex items-center gap-2 rounded-full border border-[#FF8500]/40 bg-[#FF8500]/10 px-4 py-2 text-xs font-bold uppercase tracking-widest text-[#FF8500]"><ShieldCheck className="h-4 w-4" aria-hidden="true" /> Built on trust</span>
+                <h2 id="trust-heading" className="mt-5 text-3xl font-extrabold tracking-tight sm:text-4xl">Work with Learnify <span className="text-[#FF8500]">with confidence</span></h2>
+                <p className="mt-4 max-w-md text-sm leading-relaxed text-[#D4D4D4] sm:text-base">Know who you are working with, communicate directly with our team, and agree on your project requirements before production begins.</p>
+                <button type="button" onClick={() => scrollToSection('contact')} className="mt-6 inline-flex min-h-[48px] items-center gap-3 rounded-xl bg-[#FF8500] px-6 py-3 text-sm font-bold text-[#121212] transition-colors hover:bg-[#FFAA44] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Discuss Your Project <span aria-hidden="true">↗</span></button>
+              </div>
+              <div className="grid gap-4 sm:grid-cols-3">
+                {[[ShieldCheck, '2023', 'Established in 2023', 'A dedicated video editing agency based in Bangladesh.'], [Users, '05', 'Five-person editing team', 'Collaborate with our founder and editing specialists.'], [MessageSquare, 'Direct', 'Direct communication', 'Discuss your scope, pricing and delivery expectations before starting.']].map(([Icon, metric, title, copy]) => (
+                  <article key={title} className="group flex min-w-0 flex-col rounded-2xl border border-white/10 bg-gradient-to-br from-[#252525] to-[#191919] p-5 transition-colors hover:border-[#FF8500]/70">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#FF8500]/30 bg-[#FF8500]/10"><Icon className="h-5 w-5 text-[#FF8500]" aria-hidden="true" /></div>
+                    <div aria-hidden="true" className="mt-5 text-3xl font-extrabold tracking-tight text-[#FF8500]">{metric}</div>
+                    <h3 className="mt-3 text-base font-bold leading-snug">{title}</h3>
+                    <p className="mt-2 flex-1 text-sm leading-relaxed text-[#D4D4D4]">{copy}</p>
+                    <div aria-hidden="true" className="mt-5 h-1 w-8 rounded-full bg-[#FF8500] transition-all motion-safe:group-hover:w-14" />
+                  </article>
+                ))}
+              </div>
             </div>
-            <button type="button" onClick={() => scrollToSection('contact')} className="mt-6 rounded-xl bg-[#FF8500] px-5 py-3 font-bold text-[#121212]">Discuss Your Project</button>
           </div>
         </section>
         <section id="team" className="bg-[#F7F7F7] py-16 sm:py-24">
