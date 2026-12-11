@@ -1478,32 +1478,25 @@ export default function App() {
                   </a>
                 </div>
 
-                {/* Verified Hero Trust Indicators */}
-                <div className="mt-10 grid grid-cols-2 gap-3 border-t border-[#2A2A2A] pt-7 sm:grid-cols-4 sm:gap-4">
-                  <div className="rounded-2xl border border-[#444] bg-gradient-to-b from-[#242424] to-[#171717] p-4">
-                    <p className="text-xs font-medium text-[#A3A3A3]">Established</p>
-                    <p className="mt-1 font-heading text-base font-bold text-white sm:text-lg">
-                      In 2023
-                    </p>
-                  </div>
-                  <div className="rounded-2xl border border-[#444] bg-gradient-to-b from-[#242424] to-[#171717] p-4">
-                    <p className="text-xs font-medium text-[#A3A3A3]">Founder Experience</p>
-                    <p className="mt-1 font-heading text-base font-bold text-white sm:text-lg">
-                      5 Years
-                    </p>
-                  </div>
-                  <div className="rounded-2xl border border-[#444] bg-gradient-to-b from-[#242424] to-[#171717] p-4">
-                    <p className="text-xs font-medium text-[#A3A3A3]">Creative Team</p>
-                    <p className="mt-1 font-heading text-base font-bold text-white sm:text-lg">
-                      5 Members
-                    </p>
-                  </div>
-                  <div className="rounded-2xl border border-[#444] bg-gradient-to-b from-[#242424] to-[#171717] p-4">
-                    <p className="text-xs font-medium text-[#A3A3A3]">Transparent Rate</p>
-                    <p className="mt-1 font-heading text-base font-bold text-[#FF8500] sm:text-lg">
-                      From $1/Min
-                    </p>
-                  </div>
+                {/* Animated hero statistics */}
+                <style>{`
+                  @keyframes learnifyStatReveal { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
+                  @keyframes learnifyStatShine { 0%,65% { transform:translateX(-150%) skewX(-20deg); } 90%,100% { transform:translateX(350%) skewX(-20deg); } }
+                  @media (prefers-reduced-motion: no-preference) {
+                    .learnify-hero-stat { animation:learnifyStatReveal .65s ease-out both; }
+                    .learnify-hero-stat-shine { animation:learnifyStatShine 6s ease-in-out infinite; }
+                  }
+                `}</style>
+                <div className="mt-10 grid grid-cols-2 gap-3 border-t border-[#383838] pt-7 sm:grid-cols-4">
+                  {[['Established','2023','Since'],['Founder Experience','5','Years'],['Creative Team','5','Members'],['Transparent Rate','$1','/Min']].map(([label,value,unit],index) => (
+                    <div key={label} style={{animationDelay: `${index * 140}ms`}} className="learnify-hero-stat group relative overflow-hidden rounded-2xl border border-[#FF8500]/25 bg-gradient-to-br from-[#302419] to-[#171717] p-3.5 transition-colors hover:border-[#FF8500]">
+                      <span aria-hidden="true" className="learnify-hero-stat-shine pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/10 to-transparent" style={{animationDelay: `${index * 450}ms`}} />
+                      <span aria-hidden="true" className="mb-3 block h-1 w-7 rounded-full bg-[#FF8500] transition-all group-hover:w-12" />
+                      <p className="text-[11px] font-medium text-[#D4D4D4]">{label}</p>
+                      <p className="mt-1 flex flex-wrap items-baseline gap-x-1 font-heading font-extrabold text-white"><span className="text-2xl text-[#FF8500]">{value}</span><span className="text-xs">{unit === 'Since' ? '' : unit}</span></p>
+                      {index === 3 && <p className="text-[10px] text-[#A3A3A3]">Starting rate</p>}
+                    </div>
+                  ))}
                 </div>
               </div>
 
@@ -1530,7 +1523,7 @@ export default function App() {
                       <span className="font-medium text-[#FF8500]">Adobe Creative Suite</span>
                     </div>
 
-                    <div className="group relative mt-4 overflow-hidden rounded-xl border border-[#444] bg-black"><button type="button" onClick={() => { trackEvent('portfolio_preview'); setSelectedProject(PORTFOLIO_PROJECTS[0]); }} aria-label="Play featured editing sample" className="relative block aspect-video w-full overflow-hidden focus-visible:ring-2 focus-visible:ring-[#FF8500]"><img src={PORTFOLIO_PROJECTS[0].thumbnail} alt="" className="absolute inset-0 h-full w-full object-cover transition duration-500 motion-safe:group-hover:scale-105" onError={e => { e.currentTarget.hidden = true; }} /><span className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-black/20" /><span className="absolute inset-0 flex items-center justify-center"><span className="rounded-full bg-[#FF8500] p-4 text-black shadow-xl"><Play className="h-6 w-6 fill-current" /></span></span><span className="absolute bottom-3 left-3 text-xs font-bold uppercase tracking-wider text-white">Featured editing sample</span></button></div>{/* Software Badges */}
+                    {/* Software Badges */}
                     <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                       <div className="flex items-center gap-3 rounded-xl border border-[#2E2E2E] bg-[#1C1C1C] p-3">
                         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#2B1F47] font-heading text-sm font-bold text-[#C4A8FF]">
