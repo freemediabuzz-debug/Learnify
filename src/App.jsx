@@ -993,7 +993,20 @@ const PricingPage = () => {
               </div>
             </div>
             <div className="mt-8 grid gap-4 rounded-3xl border border-[#E5E5E5] bg-white p-6 sm:grid-cols-3 sm:p-8"><div><strong className="block text-sm">One-Day Delivery</strong><span className="mt-1 block text-xs text-[#525252]">For 10–20 minute videos.</span></div><div><strong className="block text-sm">Unlimited Free Revisions</strong><span className="mt-1 block text-xs text-[#525252]">Included with every video.</span></div><div><strong className="block text-sm">Five-Member Creative Team</strong><span className="mt-1 block text-xs text-[#525252]">Dedicated editing and production support.</span></div></div>
-            <div className="mt-10 text-center"><a href="/#home" className="text-sm font-semibold text-[#A64B00] hover:underline">← Back to Learnify Home</a></div>
+            <div className="mt-12 flex flex-col items-center text-center">
+              <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-[#737373]">Want to explore more?</p>
+              <a
+                href="/#home"
+                className="group inline-flex min-h-[58px] items-center justify-center gap-3 rounded-2xl border border-[#39332D] bg-gradient-to-r from-[#24201C] to-[#121212] px-6 py-3.5 text-sm font-bold text-white shadow-[0_10px_30px_rgba(18,18,18,0.16)] transition duration-300 hover:-translate-y-1 hover:border-[#FF8500] hover:shadow-[0_14px_34px_rgba(255,133,0,0.22)] focus:outline-none focus:ring-2 focus:ring-[#FF8500] focus:ring-offset-2 sm:px-8 sm:text-base"
+              >
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FF8500] text-[#121212] transition-transform duration-300 group-hover:-translate-x-1">
+                  <ArrowRight className="h-4 w-4 rotate-180" />
+                </span>
+                <span>Back to Learnify Home</span>
+                <span aria-hidden="true" className="ml-1 text-lg text-[#FF8500] transition-transform duration-300 group-hover:-translate-x-1">←</span>
+              </a>
+              <p className="mt-3 text-xs text-[#737373]">Discover our services, portfolio and creative team.</p>
+            </div>
           </div>
         </section>
       </main>
