@@ -2058,6 +2058,13 @@ export default function App() {
                 <p className="mt-2 text-sm text-[#525252]">
                   Formula: Final Video Duration in Minutes × $1
                 </p>
+                <div className="mt-5 border-t border-[#E5E5E5] pt-4">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#525252]">Client Provides:</p>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    <span className="inline-flex items-center gap-2 rounded-lg border border-orange-100 bg-orange-50 text-[#121212] px-3 py-2 text-xs font-semibold"><FileText aria-hidden="true" className="h-4 w-4 text-[#A64B00]" />Video Script</span>
+                    <span className="inline-flex items-center gap-2 rounded-lg border border-orange-100 bg-orange-50 text-[#121212] px-3 py-2 text-xs font-semibold"><Mic aria-hidden="true" className="h-4 w-4 text-[#A64B00]" />Voice-over Audio</span>
+                  </div>
+                </div>
               </div>
 
               <div className="relative overflow-hidden rounded-3xl border border-[#FF8500] bg-gradient-to-br from-[#292017] via-[#171717] to-[#121212] p-6 text-white shadow-lg sm:p-8">
@@ -2076,6 +2083,12 @@ export default function App() {
                 <p className="mt-2 text-sm text-[#A3A3A3]">
                   Formula: Final Video Duration in Minutes × $2
                 </p>
+                <div className="mt-5 border-t border-white/15 pt-4">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#D4D4D4]">Client Provides:</p>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    <span className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/5 text-white px-3 py-2 text-xs font-semibold"><Video aria-hidden="true" className="h-4 w-4 text-[#FF8500]" />Video Topic or Idea</span>
+                  </div>
+                </div>
               </div>
             </div>
 
