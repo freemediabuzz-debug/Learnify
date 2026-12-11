@@ -1587,6 +1587,438 @@ const TeamPage = () => {
   );
 };
 
+
+const InquiryPage = ({
+  formData,
+  formErrors,
+  formFeedback,
+  handleFormChange,
+  handleQuoteSubmit,
+  isOpeningChannel,
+  handleEmailFallback,
+  defaultWhatsAppHref
+}) => {
+  useEffect(() => {
+    document.title = 'Project Inquiry | Get a Free Quote | Learnify';
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, []);
+
+  return (
+    <div className="min-h-screen overflow-x-hidden bg-[#F7F7F7] text-[#121212] antialiased">
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap');
+        :root { --font-heading: 'Poppins', sans-serif; --font-body: 'Inter', sans-serif; }
+        html { font-family: var(--font-body); }
+        h1,h2,h3,h4 { font-family: var(--font-heading); }
+      `}</style>
+      <header className="sticky top-0 z-40 border-b border-[#FF8500]/30 bg-[#121212]/95 text-white shadow-lg backdrop-blur-xl">
+        <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:min-h-20 sm:px-6 lg:px-8">
+          <a href="/#home" aria-label="Learnify Home" className="inline-flex items-center gap-3 rounded-lg">
+            <span className="rounded-xl border border-white/10 bg-white px-3 py-2"><LearnifyLogo variant="light" className="h-7 w-auto sm:h-8" /></span>
+            <span className="hidden border-l border-white/15 pl-3 text-[10px] font-semibold uppercase leading-tight tracking-widest text-[#D4D4D4] sm:block">Creative<br/>Production</span>
+          </a>
+          <nav aria-label="Project inquiry navigation" className="hidden items-center gap-1 rounded-2xl border border-white/10 bg-white/5 p-1.5 lg:flex">
+            {[['Home','/#home'],['About','/#about'],['Services','#/services'],['Portfolio','#/portfolio'],['Pricing','#/pricing'],['Team','#/team'],['Contact','#/contact']].map(([label,href]) => <a key={label} href={href} aria-current={label === 'Contact' ? 'page' : undefined} className={`rounded-xl px-3 py-2.5 text-sm font-medium transition hover:bg-white/10 hover:text-[#FFAA45] ${label === 'Contact' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#E5E5E5]'}`}>{label}</a>)}
+          </nav>
+          <a href={defaultWhatsAppHref} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-[#FF8500] px-4 py-2.5 text-sm font-bold text-[#121212] transition hover:bg-[#ff9624]">WhatsApp Us <ExternalLink className="h-4 w-4" /></a>
+        </div>
+        <nav aria-label="Mobile page navigation" className="flex gap-2 overflow-x-auto border-t border-white/10 px-4 py-2 lg:hidden">
+          {[['Home','/#home'],['Services','#/services'],['Portfolio','#/portfolio'],['Pricing','#/pricing'],['Team','#/team'],['Contact','#/contact']].map(([label,href]) => <a key={label} href={href} className={`whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold ${label === 'Contact' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#D4D4D4]'}`}>{label}</a>)}
+        </nav>
+      </header>
+      <main id="main-content">
+        <div className="bg-[#121212] px-4 py-12 text-center text-white sm:py-16">
+          <span className="inline-flex rounded-full border border-[#FF8500]/30 bg-[#FF8500]/10 px-4 py-2 text-xs font-bold uppercase tracking-widest text-[#FF8500]">Start a Conversation</span>
+          <h1 className="mt-5 text-4xl font-extrabold tracking-tight sm:text-6xl">Project <span className="text-[#FF8500]">Inquiry</span></h1>
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#D4D4D4] sm:text-base">Tell us about your video project. Share your requirements and request a quote from the Learnify team.</p>
+        </div>
+        <section id="contact" className="relative overflow-hidden bg-gradient-to-br from-[#F7F7F7] via-white to-[#FFF3E5] py-16 sm:py-24">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="grid items-start gap-6 lg:grid-cols-12 lg:gap-8">
+              {/* Left Column: Direct Business Contact Details */}
+              <div className="rounded-3xl border border-[#303030] bg-[#121212] p-6 shadow-xl sm:p-9 lg:col-span-5">
+                <span className="inline-flex rounded-full border border-[#FF8500]/40 bg-[#FF8500]/10 px-4 py-2 text-xs font-bold uppercase tracking-widest text-[#FF8500]">
+                  Start a Conversation
+                </span>
+                <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+                  Let&apos;s Create Something <span className="text-[#FF8500]">Great Together</span>
+                </h2>
+                <p className="mt-5 text-sm leading-relaxed text-[#D4D4D4] sm:text-base">
+                  Have a video project in mind? Tell us what you need, and let&apos;s discuss how
+                  Learnify can help bring your ideas to life.
+                </p>
+
+                <div className="mt-8 space-y-4">
+                  <div className="flex items-start gap-3.5 rounded-2xl border border-[#363636] bg-[#202020] p-4 transition hover:border-[#FF8500]/60">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FF8500]/10 text-[#D96B00]">
+                      <Users className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-wider text-[#BDBDBD]">
+                        Founder
+                      </p>
+                      <p className="mt-0.5 text-sm font-bold text-white">
+                        {SITE_CONFIG.founderName}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3.5 rounded-2xl border border-[#363636] bg-[#202020] p-4 transition hover:border-[#FF8500]/60">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FF8500]/10 text-[#D96B00]">
+                      <Mail className="h-5 w-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-[#BDBDBD]">
+                        Email
+                      </p>
+                      <a
+                        href={`mailto:${SITE_CONFIG.email}`}
+                        className="mt-0.5 block break-all text-sm font-bold text-white hover:text-[#D96B00]"
+                      >
+                        {SITE_CONFIG.email}
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3.5 rounded-2xl border border-[#363636] bg-[#202020] p-4 transition hover:border-[#FF8500]/60">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FF8500]/10 text-[#D96B00]">
+                      <MessageSquare className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-wider text-[#BDBDBD]">
+                        WhatsApp
+                      </p>
+                      <a
+                        href={defaultWhatsAppHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-0.5 block text-sm font-bold text-white hover:text-[#D96B00]"
+                      >
+                        {SITE_CONFIG.whatsappDisplay}
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3.5 rounded-2xl border border-[#363636] bg-[#202020] p-4 transition hover:border-[#FF8500]/60">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FF8500]/10 text-[#D96B00]">
+                      <MapPin className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-wider text-[#BDBDBD]">
+                        Location
+                      </p>
+                      <p className="mt-0.5 text-sm font-bold text-white">
+                        {SITE_CONFIG.locationFull}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Direct Chat on WhatsApp Secondary CTA */}
+                <div className="mt-6">
+                  <a
+                    href={defaultWhatsAppHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-[#FF8500] bg-[#FF8500] px-6 py-3 text-sm font-bold text-[#121212] transition hover:bg-[#FFAA44]"
+                  >
+                    <MessageSquare className="h-4 w-4 text-[#121212]" />
+                    Chat on WhatsApp
+                  </a>
+                </div>
+              </div>
+
+              {/* Right Column: Validated Quote Request Form */}
+              <div className="lg:col-span-7">
+                <form
+                  onSubmit={handleQuoteSubmit}
+                  noValidate
+                  className="rounded-3xl border border-[#E5E5E5] border-t-4 border-t-[#FF8500] bg-white p-6 shadow-xl sm:p-9"
+                >
+                  <div className="mb-4 flex items-center gap-3"><span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FFF0DD] text-[#B85A00]"><Mail className="h-5 w-5" /></span><div><p className="text-xs font-bold uppercase tracking-widest text-[#B85A00]">Project inquiry</p><h3 className="text-2xl font-extrabold tracking-tight text-[#121212]">Quote Request Form</h3></div></div>
+                  <p className="mt-1 text-xs text-[#525252] sm:text-sm">
+                    Complete the project details below and submit your quote request directly to Learnify. Our team will respond by email.
+                  </p>
+
+                  {formFeedback && (
+                    <div
+                      role="status"
+                      className={`mt-5 flex items-start gap-2.5 rounded-xl border p-4 text-xs sm:text-sm ${
+                        formFeedback.type === 'error'
+                          ? 'border-red-300 bg-red-50 text-red-900'
+                          : formFeedback.type === 'success'
+                            ? 'border-green-300 bg-green-50 text-green-900'
+                            : 'border-amber-300 bg-amber-50 text-amber-950'
+                      }`}
+                    >
+                      {formFeedback.type === 'success' ? <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" /> : <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />}
+                      <span>{formFeedback.text}</span>
+                    </div>
+                  )}
+
+                  <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    {/* Full Name */}
+                    <div>
+                      <label
+                        htmlFor="quote-fullName"
+                        className="block text-xs font-bold uppercase tracking-wider text-[#242424]"
+                      >
+                        Full Name <span className="text-[#D96B00]">*</span>
+                      </label>
+                      <input
+                        id="quote-fullName"
+                        maxLength={100}
+                        type="text"
+                        required
+                        value={formData.fullName}
+                        onChange={(e) => handleFormChange('fullName', e.target.value)}
+                        aria-invalid={Boolean(formErrors.fullName)}
+                        placeholder="Your full name"
+                        className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#D4D4D4] bg-[#FAFAFA] px-4 py-2.5 text-sm text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
+                      />
+                      {formErrors.fullName && (
+                        <p className="mt-1 text-xs font-medium text-red-600" role="alert">
+                          {formErrors.fullName}
+                        </p>
+                      )}
+                    </div>
+
+                    {/* Email Address */}
+                    <div>
+                      <label
+                        htmlFor="quote-email"
+                        className="block text-xs font-bold uppercase tracking-wider text-[#242424]"
+                      >
+                        Email Address <span className="text-[#D96B00]">*</span>
+                      </label>
+                      <input
+                        id="quote-email"
+                        maxLength={254}
+                        type="email"
+                        required
+                        value={formData.email}
+                        onChange={(e) => handleFormChange('email', e.target.value)}
+                        aria-invalid={Boolean(formErrors.email)}
+                        placeholder="you@example.com"
+                        className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#D4D4D4] bg-[#FAFAFA] px-4 py-2.5 text-sm text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
+                      />
+                      {formErrors.email && (
+                        <p className="mt-1 text-xs font-medium text-red-600" role="alert">
+                          {formErrors.email}
+                        </p>
+                      )}
+                    </div>
+
+                    {/* Company or YouTube Channel Name */}
+                    <div>
+                      <label
+                        htmlFor="quote-channelName"
+                        className="block text-xs font-bold uppercase tracking-wider text-[#242424]"
+                      >
+                        Company or YouTube Channel Name <span className="text-[#D96B00]">*</span>
+                      </label>
+                      <input
+                        id="quote-channelName"
+                        maxLength={150}
+                        type="text"
+                        required
+                        value={formData.channelName}
+                        onChange={(e) => handleFormChange('channelName', e.target.value)}
+                        aria-invalid={Boolean(formErrors.channelName)}
+                        placeholder="Channel or brand name"
+                        className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#D4D4D4] bg-[#FAFAFA] px-4 py-2.5 text-sm text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
+                      />
+                      {formErrors.channelName && (
+                        <p className="mt-1 text-xs font-medium text-red-600" role="alert">
+                          {formErrors.channelName}
+                        </p>
+                      )}
+                    </div>
+
+                    {/* Channel or Website URL */}
+                    <div>
+                      <label
+                        htmlFor="quote-channelUrl"
+                        className="block text-xs font-bold uppercase tracking-wider text-[#242424]"
+                      >
+                        Channel or Website URL
+                      </label>
+                      <input
+                        id="quote-channelUrl"
+                        maxLength={500}
+                        type="url"
+                        value={formData.channelUrl}
+                        onChange={(e) => handleFormChange('channelUrl', e.target.value)}
+                        placeholder="https://youtube.com/@yourchannel"
+                        className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#D4D4D4] bg-[#FAFAFA] px-4 py-2.5 text-sm text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
+                      />
+                    </div>
+
+                    {/* Service Package */}
+                    <div className="sm:col-span-2">
+                      <label
+                        htmlFor="quote-servicePackage"
+                        className="block text-xs font-bold uppercase tracking-wider text-[#242424]"
+                      >
+                        Service Package <span className="text-[#D96B00]">*</span>
+                      </label>
+                      <select
+                        id="quote-servicePackage"
+                        value={formData.servicePackage}
+                        onChange={(e) => handleFormChange('servicePackage', e.target.value)}
+                        className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#D4D4D4] bg-[#FAFAFA] px-4 py-2.5 text-sm font-medium text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
+                      >
+                        <option value="Professional Video Editing">
+                          Professional Video Editing (Starting at $1/minute)
+                        </option>
+                        <option value="Complete Video Production">
+                          Complete Video Production (Starting at $2/minute)
+                        </option>
+                      </select>
+                    </div>
+
+                    {/* Estimated Video Duration */}
+                    <div>
+                      <label
+                        htmlFor="quote-duration"
+                        className="block text-xs font-bold uppercase tracking-wider text-[#242424]"
+                      >
+                        Estimated Video Duration (Minutes) <span className="text-[#D96B00]">*</span>
+                      </label>
+                      <input
+                        id="quote-duration"
+                        max="600"
+                        type="number"
+                        min="0.5"
+                        step="0.5"
+                        required
+                        value={formData.duration}
+                        onChange={(e) => handleFormChange('duration', e.target.value)}
+                        aria-invalid={Boolean(formErrors.duration)}
+                        className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#D4D4D4] bg-[#FAFAFA] px-4 py-2.5 text-sm text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
+                      />
+                      {formErrors.duration && (
+                        <p className="mt-1 text-xs font-medium text-red-600" role="alert">
+                          {formErrors.duration}
+                        </p>
+                      )}
+                    </div>
+
+                    {/* Number of Videos */}
+                    <div>
+                      <label
+                        htmlFor="quote-numberOfVideos"
+                        className="block text-xs font-bold uppercase tracking-wider text-[#242424]"
+                      >
+                        Number of Videos <span className="text-[#D96B00]">*</span>
+                      </label>
+                      <input
+                        id="quote-numberOfVideos"
+                        max="100"
+                        type="number"
+                        min="1"
+                        step="1"
+                        required
+                        value={formData.numberOfVideos}
+                        onChange={(e) => handleFormChange('numberOfVideos', e.target.value)}
+                        aria-invalid={Boolean(formErrors.numberOfVideos)}
+                        className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#D4D4D4] bg-[#FAFAFA] px-4 py-2.5 text-sm text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
+                      />
+                      {formErrors.numberOfVideos && (
+                        <p className="mt-1 text-xs font-medium text-red-600" role="alert">
+                          {formErrors.numberOfVideos}
+                        </p>
+                      )}
+                    </div>
+
+                    {/* Preferred Delivery Date (Optional) */}
+                    <div className="sm:col-span-2">
+                      <label
+                        htmlFor="quote-deliveryDate"
+                        className="block text-xs font-bold uppercase tracking-wider text-[#242424]"
+                      >
+                        Preferred Delivery Date (Optional)
+                      </label>
+                      <input
+                        id="quote-deliveryDate"
+                        min={localToday()}
+                        aria-invalid={Boolean(formErrors.preferredDeliveryDate)}
+                        type="date"
+                        value={formData.preferredDeliveryDate}
+                        onChange={(e) => handleFormChange('preferredDeliveryDate', e.target.value)}
+                        className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#D4D4D4] bg-[#FAFAFA] px-4 py-2.5 text-sm text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
+                      />
+                    </div>
+
+                    {formErrors.preferredDeliveryDate && <p role="alert" className="text-xs text-red-600">{formErrors.preferredDeliveryDate}</p>}
+                    {/* Project Description */}
+                    <div className="sm:col-span-2">
+                      <label
+                        htmlFor="quote-projectDescription"
+                        className="block text-xs font-bold uppercase tracking-wider text-[#242424]"
+                      >
+                        Project Description <span className="text-[#D96B00]">*</span>
+                      </label>
+                      <textarea
+                        id="quote-projectDescription"
+                        maxLength={3000}
+                        rows={4}
+                        required
+                        value={formData.projectDescription}
+                        onChange={(e) => handleFormChange('projectDescription', e.target.value)}
+                        aria-invalid={Boolean(formErrors.projectDescription)}
+                        placeholder="Share your video topic, style preferences, script/voice-over status, or ongoing channel needs..."
+                        className="mt-1.5 w-full rounded-xl border border-[#D4D4D4] bg-[#FAFAFA] px-4 py-2.5 text-sm text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
+                      />
+                      {formErrors.projectDescription && (
+                        <p className="mt-1 text-xs font-medium text-red-600" role="alert">
+                          {formErrors.projectDescription}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Privacy Notice */}
+                  <p className="mt-4 text-xs leading-relaxed text-[#525252]">
+                    Privacy Notice: Your project details are formatted directly on your device to
+                    send your inquiry securely through Formspree. We respect your
+                    channel confidentiality. Formspree, WhatsApp and email providers process messages under their own privacy policies.
+                  </p>
+
+                  {/* Submit & Mailto Alternative Buttons */}
+                  <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+                    <button
+                      type="submit"
+                      disabled={isOpeningChannel}
+                      className="inline-flex min-h-[50px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#FF8500] px-6 py-3.5 text-sm font-bold text-[#121212] shadow-sm transition hover:bg-[#ff9624] focus:outline-none focus:ring-2 focus:ring-[#121212] disabled:opacity-60"
+                    >
+                      <Send className="h-4 w-4" />
+                      {isOpeningChannel ? 'Submitting…' : 'Submit Quote Request'}
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={handleEmailFallback}
+                      className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl border border-[#D4D4D4] bg-[#F7F7F7] px-5 py-3.5 text-sm font-semibold text-[#121212] transition hover:border-[#121212] hover:bg-white"
+                    >
+                      <Mail className="h-4 w-4 text-[#D96B00]" />
+                      Open Email Draft
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </
+        <div className="bg-[#F7F7F7] px-4 pb-16 text-center">
+          <a href="/#home" className="group inline-flex min-h-[56px] items-center gap-3 rounded-2xl border border-[#39332D] bg-gradient-to-r from-[#24201C] to-[#121212] px-7 py-3.5 text-sm font-bold text-white shadow-lg transition hover:-translate-y-1 hover:border-[#FF8500] hover:shadow-[0_14px_34px_rgba(255,133,0,0.22)] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"><span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FF8500] text-[#121212]"><ArrowRight className="h-4 w-4 rotate-180" /></span>Back to Learnify Home</a>
+        </div>
+      </main>
+      <footer className="border-t border-[#FF8500]/25 bg-[#121212] py-8 text-center text-xs text-[#A3A3A3]"><p>© {new Date().getFullYear()} Learnify. All Rights Reserved.</p><p className="mt-2">Professional Video Production &amp; Editing Agency</p></footer>
+    </div>
+  );
+};
+
 /**
  * ============================================================================
  * MAIN APPLICATION COMPONENT
@@ -1601,6 +2033,7 @@ export default function App() {
   const [isShowreelPage, setIsShowreelPage] = useState(() => window.location.hash === '#/showreel');
   const [isServicesPage, setIsServicesPage] = useState(() => window.location.hash === '#/services');
   const [isTeamPage, setIsTeamPage] = useState(() => window.location.hash === '#/team');
+  const [isInquiryPage, setIsInquiryPage] = useState(() => window.location.hash === '#/contact');
   useEffect(() => {
     const syncRoute = () => {
       setIsPricingPage(window.location.hash === '#/pricing');
@@ -1608,6 +2041,7 @@ export default function App() {
       setIsShowreelPage(window.location.hash === '#/showreel');
       setIsServicesPage(window.location.hash === '#/services');
       setIsTeamPage(window.location.hash === '#/team');
+      setIsInquiryPage(window.location.hash === '#/contact');
     };
     window.addEventListener('hashchange', syncRoute);
     return () => window.removeEventListener('hashchange', syncRoute);
@@ -2036,6 +2470,7 @@ export default function App() {
   if (isShowreelPage) return <ShowreelPage />;
   if (isServicesPage) return <ServicesPage />;
   if (isTeamPage) return <TeamPage />;
+  if (isInquiryPage) return <InquiryPage formData={formData} formErrors={formErrors} formFeedback={formFeedback} handleFormChange={handleFormChange} handleQuoteSubmit={handleQuoteSubmit} isOpeningChannel={isOpeningChannel} handleEmailFallback={handleEmailFallback} defaultWhatsAppHref={defaultWhatsAppHref} />;
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-white text-[#121212] antialiased selection:bg-[#FF8500] selection:text-[#121212]">
@@ -3202,7 +3637,7 @@ export default function App() {
                 <span className="inline-flex items-center gap-2 rounded-full border border-[#FF8500]/40 bg-[#FF8500]/10 px-4 py-2 text-xs font-bold uppercase tracking-widest text-[#FF8500]"><ShieldCheck className="h-4 w-4" aria-hidden="true" /> Built on trust</span>
                 <h2 id="trust-heading" className="mt-5 text-3xl font-extrabold tracking-tight sm:text-4xl">Work with Learnify <span className="text-[#FF8500]">with confidence</span></h2>
                 <p className="mt-4 max-w-md text-sm leading-relaxed text-[#D4D4D4] sm:text-base">Know who you are working with, communicate directly with our team, and agree on your project requirements before production begins.</p>
-                <button type="button" onClick={() => scrollToSection('contact')} className="mt-6 inline-flex min-h-[48px] items-center gap-3 rounded-xl bg-[#FF8500] px-6 py-3 text-sm font-bold text-[#121212] transition-colors hover:bg-[#FFAA44] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Discuss Your Project <span aria-hidden="true">↗</span></button>
+                <button type="button" onClick={() => { window.location.hash = '/contact'; }} className="mt-6 inline-flex min-h-[48px] items-center gap-3 rounded-xl bg-[#FF8500] px-6 py-3 text-sm font-bold text-[#121212] transition-colors hover:bg-[#FFAA44] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Discuss Your Project <span aria-hidden="true">↗</span></button>
               </div>
               <div className="grid gap-4 sm:grid-cols-3">
                 {[[ShieldCheck, '2023', 'Established in 2023', 'A dedicated video editing agency based in Bangladesh.'], [Users, '05', 'Five-person editing team', 'Collaborate with our founder and editing specialists.'], [MessageSquare, 'Direct', 'Direct communication', 'Discuss your scope, pricing and delivery expectations before starting.']].map(([Icon, metric, title, copy]) => (
