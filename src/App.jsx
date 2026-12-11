@@ -2978,24 +2978,28 @@ export default function App() {
         {/* ===================================================================
             22. FINAL CALL-TO-ACTION SECTION
            =================================================================== */}
-        <section className="bg-[#121212] py-16 text-white sm:py-20">
-          <div className="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
-            <span className="inline-block rounded-full border border-[#333333] bg-[#242424] px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-[#FF8500]">
+        <section className="relative overflow-hidden bg-[#121212] py-14 text-white sm:py-20">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(255,133,0,0.16),transparent_60%)]" />
+          <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="relative overflow-hidden rounded-[2rem] border border-[#FF8500]/30 bg-gradient-to-br from-[#24201b] via-[#191919] to-[#121212] px-6 py-12 text-center shadow-2xl sm:px-12 sm:py-16">
+            <div aria-hidden="true" className="pointer-events-none absolute right-0 top-0 h-32 w-32 rounded-bl-full border-b border-l border-[#FF8500]/20 sm:h-52 sm:w-52" />
+            <div aria-hidden="true" className="mx-auto mb-5 flex items-center justify-center gap-2"><span className="h-px w-12 bg-[#FF8500]/50" /><span className="h-2 w-2 rounded-full bg-[#FF8500] shadow-[0_0_16px_#FF8500]" /><span className="h-px w-12 bg-[#FF8500]/50" /></div>
+            <span className="inline-block rounded-full border border-[#FF8500]/30 bg-[#FF8500]/10 px-4 py-2 text-xs font-semibold uppercase tracking-widest text-[#FF8500]">
               {SITE_CONFIG.tagline}
             </span>
-            <h2 className="mt-4 text-2xl font-extrabold tracking-tight text-white sm:text-4xl">
-              Ready to Bring Your Next Video to Life?
+            <h2 className="mx-auto mt-6 max-w-4xl text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
+              Ready to Bring Your<br className="hidden sm:block" /> <span className="text-[#FF8500]">Next Video to Life?</span>
             </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#A3A3A3] sm:text-base">
+            <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#D4D4D4] sm:text-lg">
               Partner with Learnify for professional video editing, complete production, affordable
               pricing, and reliable creative support.
             </p>
 
-            <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row sm:items-center">
+            <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row sm:items-center">
               <button
                 type="button"
                 onClick={() => scrollToSection('contact')}
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#FF8500] px-7 py-3.5 text-sm font-bold text-[#121212] transition hover:bg-[#ff9624] focus:outline-none focus:ring-2 focus:ring-white sm:text-base"
+                className="inline-flex group min-h-[54px] items-center justify-center gap-2 rounded-xl bg-[#FF8500] shadow-[0_8px_28px_rgba(255,133,0,0.22)] motion-safe:hover:-translate-y-0.5 px-7 py-3.5 text-sm font-bold text-[#121212] transition hover:bg-[#ff9624] focus:outline-none focus:ring-2 focus:ring-white sm:text-base"
               >
                 Start Your Project
                 <ArrowRight className="h-4 w-4" />
@@ -3003,16 +3007,16 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => scrollToSection('portfolio')}
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-[#333333] bg-[#242424] px-7 py-3.5 text-sm font-semibold text-white transition hover:border-[#FF8500] hover:text-[#FF8500] sm:text-base"
+                className="inline-flex min-h-[54px] items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/5 px-7 py-3.5 text-sm font-semibold text-white transition hover:border-[#FF8500] hover:text-[#FF8500] sm:text-base"
               >
                 Explore Our Portfolio
               </button>
             </div>
 
-            <div className="mt-7 flex flex-wrap items-center justify-center gap-4 text-xs text-[#A3A3A3] sm:gap-6 sm:text-sm">
+            <div className="mx-auto mt-9 flex max-w-2xl flex-wrap items-center justify-center gap-4 border-t border-white/10 pt-6 text-sm text-[#D4D4D4] sm:gap-6">
               <a
                 href={`mailto:${SITE_CONFIG.email}`}
-                className="inline-flex items-center gap-1.5 transition hover:text-[#FF8500]"
+                className="inline-flex items-center gap-2 rounded-lg px-2 py-2 transition hover:bg-white/5 hover:text-[#FF8500] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#FF8500]"
               >
                 <Mail className="h-4 w-4 text-[#FF8500]" />
                 {SITE_CONFIG.email}
@@ -3021,12 +3025,13 @@ export default function App() {
                 href={defaultWhatsAppHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 transition hover:text-[#FF8500]"
+                className="inline-flex items-center gap-2 rounded-lg px-2 py-2 transition hover:bg-white/5 hover:text-[#FF8500] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#FF8500]"
               >
                 <MessageSquare className="h-4 w-4 text-[#FF8500]" />
                 WhatsApp: {SITE_CONFIG.whatsappDisplay}
               </a>
             </div>
+          </div>
           </div>
         </section>
       </main>
