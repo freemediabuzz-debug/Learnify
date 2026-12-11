@@ -2507,8 +2507,12 @@ export default function App() {
                     <div className="py-3"><dt className="text-gray-400">Issuing authority</dt><dd className="mt-1 font-semibold">Bandar Union Parishad</dd></div>
                     <div className="py-3"><dt className="text-gray-400">Fiscal year</dt><dd className="mt-1 font-semibold">2026–2027</dd></div>
                   </dl>
-                  <p className="mt-4 text-sm leading-relaxed text-gray-300">Business credentials are available upon request for client verification.</p>
-                  <a href="#contact" className="mt-5 inline-flex items-center justify-center rounded-xl bg-[#FF8500] px-5 py-3 font-bold text-black hover:bg-orange-400 focus-visible:ring-2 focus-visible:ring-white">Request Trade License</a>
+                  <p className="mt-4 text-sm leading-relaxed text-gray-300">View our business registration document for client verification.</p>
+                  <button type="button" onClick={() => document.getElementById('trade-license-dialog').showModal()} className="mt-5 inline-flex items-center justify-center gap-2 rounded-xl bg-[#FF8500] px-5 py-3 font-bold text-black hover:bg-orange-400 focus-visible:ring-2 focus-visible:ring-white"><FileText className="h-5 w-5" /> Show Trade License</button>
+                  <dialog id="trade-license-dialog" aria-labelledby="trade-license-title" className="fixed inset-0 m-auto max-h-[92dvh] w-[94vw] max-w-3xl overflow-y-auto rounded-2xl border border-[#333] bg-[#121212] p-4 text-white shadow-2xl backdrop:bg-black/80 sm:p-6" onClick={e => {if(e.target === e.currentTarget) e.currentTarget.close();}}>
+                    <div className="mb-4 flex items-center justify-between gap-3"><div><p className="text-xs font-bold uppercase tracking-widest text-[#FF8500]">Learnify · Business Documentation</p><h2 id="trade-license-title" className="mt-1 text-xl font-bold">Official Trade License</h2></div><button type="button" autoFocus aria-label="Close trade license" onClick={() => document.getElementById('trade-license-dialog').close()} className="rounded-full border border-white/30 p-3 hover:bg-white/10"><X className="h-5 w-5" /></button></div>
+                    <div className="rounded-xl bg-[#202020] p-2 sm:p-4"><img loading="lazy" src={import.meta.env.BASE_URL + 'documents/trade-license.jpg'} alt="Learnify trade license issued by Bandar Union Parishad" className="mx-auto block h-auto max-w-full rounded-lg" onError={e => {e.currentTarget.hidden=true;e.currentTarget.nextElementSibling.hidden=false;}} /><p hidden className="p-6 text-center text-sm text-gray-300">Trade license preview is not available yet.</p></div>
+                  </dialog>
                 </div>
               </div>
             </div>
