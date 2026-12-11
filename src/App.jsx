@@ -913,9 +913,9 @@ const PricingPage = () => {
     'Additional requirements: ' + (requirements.trim() || 'Not specified')
   ].join('\n');
   const navItems = [
-    ['Home', '/#home'], ['About', '/#about'], ['Services', '/#services'],
+    ['Home', '/#home'], ['About', '#/about'], ['Services', '#/services'],
     ['Portfolio', '/#portfolio'], ['Pricing', '#/pricing'],
-    ['Team', '/#team'], ['Contact', '/#contact']
+    ['Team', '#/team'], ['Contact', '#/contact']
   ];
 
   useEffect(() => {
@@ -941,7 +941,7 @@ const PricingPage = () => {
           <nav aria-label="Pricing page navigation" className="hidden items-center gap-1 rounded-2xl border border-white/10 bg-white/5 p-1.5 lg:flex">
             {navItems.map(([label, href]) => <a key={label} href={href} aria-current={label === 'Pricing' ? 'page' : undefined} className={`rounded-xl px-3 py-2.5 text-sm font-medium transition hover:bg-white/10 hover:text-[#FFAA45] ${label === 'Pricing' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#E5E5E5]'}`}>{label}</a>)}
           </nav>
-          <a href="/#contact" className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-[#FF8500] px-4 py-2.5 text-sm font-bold text-[#121212] transition hover:bg-[#ff9624]">Contact Us <ArrowRight className="h-4 w-4" /></a>
+          <a href="#/contact" className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-[#FF8500] px-4 py-2.5 text-sm font-bold text-[#121212] transition hover:bg-[#ff9624]">Contact Us <ArrowRight className="h-4 w-4" /></a>
         </div>
         <nav aria-label="Mobile page navigation" className="flex gap-2 overflow-x-auto border-t border-white/10 px-4 py-2 lg:hidden">
           {navItems.map(([label, href]) => <a key={label} href={href} className={`whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold ${label === 'Pricing' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#D4D4D4]'}`}>{label}</a>)}
@@ -1038,12 +1038,12 @@ const PortfolioPage = () => {
             <span className="hidden border-l border-white/15 pl-3 text-[10px] font-semibold uppercase leading-tight tracking-widest text-[#D4D4D4] sm:block">Creative<br/>Production</span>
           </a>
           <nav aria-label="Portfolio page navigation" className="hidden items-center gap-1 rounded-2xl border border-white/10 bg-white/5 p-1.5 lg:flex">
-            {[['Home','/#home'],['About','/#about'],['Services','/#services'],['Portfolio','#/portfolio'],['Pricing','#/pricing'],['Team','/#team'],['Contact','/#contact']].map(([label,href]) => <a key={label} href={href} aria-current={label === 'Portfolio' ? 'page' : undefined} className={`rounded-xl px-3 py-2.5 text-sm font-medium transition hover:bg-white/10 hover:text-[#FFAA45] ${label === 'Portfolio' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#E5E5E5]'}`}>{label}</a>)}
+            {[['Home','/#home'],['About','#/about'],['Services','#/services'],['Portfolio','#/portfolio'],['Pricing','#/pricing'],['Team','#/team'],['Contact','#/contact']].map(([label,href]) => <a key={label} href={href} aria-current={label === 'Portfolio' ? 'page' : undefined} className={`rounded-xl px-3 py-2.5 text-sm font-medium transition hover:bg-white/10 hover:text-[#FFAA45] ${label === 'Portfolio' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#E5E5E5]'}`}>{label}</a>)}
           </nav>
-          <a href="/#contact" className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-[#FF8500] px-4 py-2.5 text-sm font-bold text-[#121212] transition hover:bg-[#ff9624]">Get a Quote <ArrowRight className="h-4 w-4" /></a>
+          <a href="#/contact" className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-[#FF8500] px-4 py-2.5 text-sm font-bold text-[#121212] transition hover:bg-[#ff9624]">Get a Quote <ArrowRight className="h-4 w-4" /></a>
         </div>
         <nav aria-label="Mobile page navigation" className="flex gap-2 overflow-x-auto border-t border-white/10 px-4 py-2 lg:hidden">
-          {[['Home','/#home'],['About','/#about'],['Services','/#services'],['Portfolio','#/portfolio'],['Pricing','#/pricing'],['Team','/#team'],['Contact','/#contact']].map(([label,href]) => <a key={label} href={href} className={`whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold ${label === 'Portfolio' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#D4D4D4]'}`}>{label}</a>)}
+          {[['Home','/#home'],['About','#/about'],['Services','#/services'],['Portfolio','#/portfolio'],['Pricing','#/pricing'],['Team','#/team'],['Contact','#/contact']].map(([label,href]) => <a key={label} href={href} className={`whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold ${label === 'Portfolio' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#D4D4D4]'}`}>{label}</a>)}
         </nav>
       </header>
       <main id="main-content">
@@ -1241,7 +1241,7 @@ const PortfolioPage = () => {
         </div>
       </main>
       <footer className="border-t border-[#FF8500]/25 bg-[#121212] py-8 text-center text-xs text-[#A3A3A3]"><p>© {new Date().getFullYear()} Learnify. All Rights Reserved.</p><p className="mt-2">Professional Video Production &amp; Editing Agency</p></footer>
-      <PortfolioModal project={selectedProject} onClose={() => setSelectedProject(null)} onSelectQuote={() => { window.location.href = '/#contact'; }} />
+      <PortfolioModal project={selectedProject} onClose={() => setSelectedProject(null)} onSelectQuote={() => { window.location.href = '#/contact'; }} />
     </div>
   );
 };
@@ -1262,12 +1262,12 @@ const ShowreelPage = () => {
             <span className="hidden border-l border-white/15 pl-3 text-[10px] font-semibold uppercase leading-tight tracking-widest text-[#D4D4D4] sm:block">Creative<br/>Production</span>
           </a>
           <nav aria-label="Showreel page navigation" className="hidden items-center gap-1 rounded-2xl border border-white/10 bg-white/5 p-1.5 lg:flex">
-            {[['Home','/#home'],['About','/#about'],['Services','/#services'],['Portfolio','#/portfolio'],['Pricing','#/pricing'],['Team','/#team'],['Contact','/#contact']].map(([label,href]) => <a key={label} href={href} className="rounded-xl px-3 py-2.5 text-sm font-medium text-[#E5E5E5] transition hover:bg-white/10 hover:text-[#FFAA45]">{label}</a>)}
+            {[['Home','/#home'],['About','#/about'],['Services','#/services'],['Portfolio','#/portfolio'],['Pricing','#/pricing'],['Team','#/team'],['Contact','#/contact']].map(([label,href]) => <a key={label} href={href} className="rounded-xl px-3 py-2.5 text-sm font-medium text-[#E5E5E5] transition hover:bg-white/10 hover:text-[#FFAA45]">{label}</a>)}
           </nav>
-          <a href="/#contact" className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-[#FF8500] px-4 py-2.5 text-sm font-bold text-[#121212] transition hover:bg-[#ff9624]">Get a Quote <ArrowRight className="h-4 w-4" /></a>
+          <a href="#/contact" className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-[#FF8500] px-4 py-2.5 text-sm font-bold text-[#121212] transition hover:bg-[#ff9624]">Get a Quote <ArrowRight className="h-4 w-4" /></a>
         </div>
         <nav aria-label="Mobile page navigation" className="flex gap-2 overflow-x-auto border-t border-white/10 px-4 py-2 lg:hidden">
-          {[['Home','/#home'],['About','/#about'],['Services','/#services'],['Portfolio','#/portfolio'],['Pricing','#/pricing'],['Team','/#team'],['Contact','/#contact']].map(([label,href]) => <a key={label} href={href} className="whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold text-[#D4D4D4]">{label}</a>)}
+          {[['Home','/#home'],['About','#/about'],['Services','#/services'],['Portfolio','#/portfolio'],['Pricing','#/pricing'],['Team','#/team'],['Contact','#/contact']].map(([label,href]) => <a key={label} href={href} className="whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold text-[#D4D4D4]">{label}</a>)}
         </nav>
       </header>
 
@@ -1335,12 +1335,12 @@ const ServicesPage = () => {
             <span className="hidden border-l border-white/15 pl-3 text-[10px] font-semibold uppercase leading-tight tracking-widest text-[#D4D4D4] sm:block">Creative<br/>Production</span>
           </a>
           <nav aria-label="Services page navigation" className="hidden items-center gap-1 rounded-2xl border border-white/10 bg-white/5 p-1.5 lg:flex">
-            {[['Home','/#home'],['About','/#about'],['Services','#/services'],['Portfolio','#/portfolio'],['Pricing','#/pricing'],['Team','/#team'],['Contact','/#contact']].map(([label,href]) => <a key={label} href={href} aria-current={label === 'Services' ? 'page' : undefined} className={`rounded-xl px-3 py-2.5 text-sm font-medium transition hover:bg-white/10 hover:text-[#FFAA45] ${label === 'Services' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#E5E5E5]'}`}>{label}</a>)}
+            {[['Home','/#home'],['About','#/about'],['Services','#/services'],['Portfolio','#/portfolio'],['Pricing','#/pricing'],['Team','#/team'],['Contact','#/contact']].map(([label,href]) => <a key={label} href={href} aria-current={label === 'Services' ? 'page' : undefined} className={`rounded-xl px-3 py-2.5 text-sm font-medium transition hover:bg-white/10 hover:text-[#FFAA45] ${label === 'Services' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#E5E5E5]'}`}>{label}</a>)}
           </nav>
-          <a href="/#contact" className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-[#FF8500] px-4 py-2.5 text-sm font-bold text-[#121212] transition hover:bg-[#ff9624]">Get a Quote <ArrowRight className="h-4 w-4" /></a>
+          <a href="#/contact" className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-[#FF8500] px-4 py-2.5 text-sm font-bold text-[#121212] transition hover:bg-[#ff9624]">Get a Quote <ArrowRight className="h-4 w-4" /></a>
         </div>
         <nav aria-label="Mobile page navigation" className="flex gap-2 overflow-x-auto border-t border-white/10 px-4 py-2 lg:hidden">
-          {[['Home','/#home'],['About','/#about'],['Services','#/services'],['Portfolio','#/portfolio'],['Pricing','#/pricing'],['Team','/#team'],['Contact','/#contact']].map(([label,href]) => <a key={label} href={href} className={`whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold ${label === 'Services' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#D4D4D4]'}`}>{label}</a>)}
+          {[['Home','/#home'],['About','#/about'],['Services','#/services'],['Portfolio','#/portfolio'],['Pricing','#/pricing'],['Team','#/team'],['Contact','#/contact']].map(([label,href]) => <a key={label} href={href} className={`whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold ${label === 'Services' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#D4D4D4]'}`}>{label}</a>)}
         </nav>
       </header>
       <main id="main-content">
@@ -1497,12 +1497,12 @@ const TeamPage = () => {
             <span className="hidden border-l border-white/15 pl-3 text-[10px] font-semibold uppercase leading-tight tracking-widest text-[#D4D4D4] sm:block">Creative<br/>Production</span>
           </a>
           <nav aria-label="Team page navigation" className="hidden items-center gap-1 rounded-2xl border border-white/10 bg-white/5 p-1.5 lg:flex">
-            {[['Home','/#home'],['About','/#about'],['Services','#/services'],['Portfolio','#/portfolio'],['Pricing','#/pricing'],['Team','#/team'],['Contact','/#contact']].map(([label,href]) => <a key={label} href={href} aria-current={label === 'Team' ? 'page' : undefined} className={`rounded-xl px-3 py-2.5 text-sm font-medium transition hover:bg-white/10 hover:text-[#FFAA45] ${label === 'Team' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#E5E5E5]'}`}>{label}</a>)}
+            {[['Home','/#home'],['About','#/about'],['Services','#/services'],['Portfolio','#/portfolio'],['Pricing','#/pricing'],['Team','#/team'],['Contact','#/contact']].map(([label,href]) => <a key={label} href={href} aria-current={label === 'Team' ? 'page' : undefined} className={`rounded-xl px-3 py-2.5 text-sm font-medium transition hover:bg-white/10 hover:text-[#FFAA45] ${label === 'Team' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#E5E5E5]'}`}>{label}</a>)}
           </nav>
-          <a href="/#contact" className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-[#FF8500] px-4 py-2.5 text-sm font-bold text-[#121212] transition hover:bg-[#ff9624]">Get a Quote <ArrowRight className="h-4 w-4" /></a>
+          <a href="#/contact" className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-[#FF8500] px-4 py-2.5 text-sm font-bold text-[#121212] transition hover:bg-[#ff9624]">Get a Quote <ArrowRight className="h-4 w-4" /></a>
         </div>
         <nav aria-label="Mobile page navigation" className="flex gap-2 overflow-x-auto border-t border-white/10 px-4 py-2 lg:hidden">
-          {[['Home','/#home'],['About','/#about'],['Services','#/services'],['Portfolio','#/portfolio'],['Pricing','#/pricing'],['Team','#/team'],['Contact','/#contact']].map(([label,href]) => <a key={label} href={href} className={`whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold ${label === 'Team' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#D4D4D4]'}`}>{label}</a>)}
+          {[['Home','/#home'],['About','#/about'],['Services','#/services'],['Portfolio','#/portfolio'],['Pricing','#/pricing'],['Team','#/team'],['Contact','#/contact']].map(([label,href]) => <a key={label} href={href} className={`whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold ${label === 'Team' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#D4D4D4]'}`}>{label}</a>)}
         </nav>
       </header>
       <main id="main-content">
@@ -1618,7 +1618,7 @@ const InquiryPage = ({
             <span className="hidden border-l border-white/15 pl-3 text-[10px] font-semibold uppercase leading-tight tracking-widest text-[#D4D4D4] sm:block">Creative<br/>Production</span>
           </a>
           <nav aria-label="Project inquiry navigation" className="hidden items-center gap-1 rounded-2xl border border-white/10 bg-white/5 p-1.5 lg:flex">
-            {[['Home','/#home'],['About','/#about'],['Services','#/services'],['Portfolio','#/portfolio'],['Pricing','#/pricing'],['Team','#/team'],['Contact','#/contact']].map(([label,href]) => <a key={label} href={href} aria-current={label === 'Contact' ? 'page' : undefined} className={`rounded-xl px-3 py-2.5 text-sm font-medium transition hover:bg-white/10 hover:text-[#FFAA45] ${label === 'Contact' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#E5E5E5]'}`}>{label}</a>)}
+            {[['Home','/#home'],['About','#/about'],['Services','#/services'],['Portfolio','#/portfolio'],['Pricing','#/pricing'],['Team','#/team'],['Contact','#/contact']].map(([label,href]) => <a key={label} href={href} aria-current={label === 'Contact' ? 'page' : undefined} className={`rounded-xl px-3 py-2.5 text-sm font-medium transition hover:bg-white/10 hover:text-[#FFAA45] ${label === 'Contact' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#E5E5E5]'}`}>{label}</a>)}
           </nav>
           <a href={defaultWhatsAppHref} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-[#FF8500] px-4 py-2.5 text-sm font-bold text-[#121212] transition hover:bg-[#ff9624]">WhatsApp Us <ExternalLink className="h-4 w-4" /></a>
         </div>
@@ -2019,6 +2019,144 @@ const InquiryPage = ({
   );
 };
 
+
+const AboutPage = () => {
+  useEffect(() => {
+    document.title = 'About Learnify | Creative Production Partner';
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, []);
+  const nav = [['Home','/#home'],['About','#/about'],['Services','#/services'],['Portfolio','#/portfolio'],['Pricing','#/pricing'],['Team','#/team'],['Contact','#/contact']];
+  return (
+    <div className="min-h-screen overflow-x-hidden bg-white text-[#121212] antialiased">
+      <header className="sticky top-0 z-40 border-b border-[#FF8500]/30 bg-[#121212]/95 text-white shadow-lg backdrop-blur-xl">
+        <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:min-h-20 sm:px-6 lg:px-8">
+          <a href="/#home" aria-label="Learnify Home" className="inline-flex items-center gap-3 rounded-lg"><span className="rounded-xl border border-white/10 bg-white px-3 py-2"><LearnifyLogo variant="light" className="h-7 w-auto sm:h-8" /></span><span className="hidden border-l border-white/15 pl-3 text-[10px] font-semibold uppercase leading-tight tracking-widest text-[#D4D4D4] sm:block">Creative<br/>Production</span></a>
+          <nav aria-label="About page navigation" className="hidden items-center gap-1 rounded-2xl border border-white/10 bg-white/5 p-1.5 lg:flex">{nav.map(([label,href]) => <a key={label} href={href} aria-current={label === 'About' ? 'page' : undefined} className={`rounded-xl px-3 py-2.5 text-sm font-medium transition hover:bg-white/10 hover:text-[#FFAA45] ${label === 'About' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#E5E5E5]'}`}>{label}</a>)}</nav>
+          <a href="#/pricing" className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-[#FF8500] px-4 py-2.5 text-sm font-bold text-[#121212] transition hover:bg-[#ff9624]">Get a Quote <ArrowRight className="h-4 w-4" /></a>
+        </div>
+        <nav aria-label="Mobile page navigation" className="flex gap-2 overflow-x-auto border-t border-white/10 px-4 py-2 lg:hidden">{nav.map(([label,href]) => <a key={label} href={href} className={`whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold ${label === 'About' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#D4D4D4]'}`}>{label}</a>)}</nav>
+      </header>
+      <main id="main-content">
+        <div className="bg-[#121212] px-4 py-12 text-center text-white sm:py-16"><span className="inline-flex rounded-full border border-[#FF8500]/30 bg-[#FF8500]/10 px-4 py-2 text-xs font-bold uppercase tracking-widest text-[#FF8500]">Who We Are</span><h1 className="mt-5 text-4xl font-extrabold tracking-tight sm:text-6xl">About <span className="text-[#FF8500]">Learnify</span></h1><p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#D4D4D4] sm:text-base">Your reliable creative production partner.</p></div>
+        <section id="about" className="relative overflow-hidden bg-white py-20 sm:py-28">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="grid items-start gap-10 lg:grid-cols-12">
+              {/* Narrative Copy */}
+              <div className="min-w-0 lg:col-span-7">
+                <span className="inline-flex rounded-full border border-orange-200 bg-orange-50 px-4 py-2 text-xs font-bold uppercase tracking-widest text-[#A64B00]">
+                  About Learnify
+                </span>
+                <h2 className="mt-5 max-w-xl text-3xl font-extrabold tracking-tight text-[#121212] sm:text-5xl">
+                  Your Reliable <span className="text-[#A64B00]">Creative Production</span> Partner
+                </h2>
+
+                <div className="mt-6 space-y-4 border-l-2 border-[#FF8500] pl-5 text-sm leading-relaxed text-[#3A3A3A] sm:text-base">
+                  <p>
+                    Established on July 23, 2023, Learnify is a professional video production and
+                    editing agency based in Narayanganj, Bangladesh.
+                  </p>
+                  <p>
+                    Founded by Md Shiam Ahmed, a video editor with five years of professional
+                    experience, Learnify brings together a dedicated five-member creative team to
+                    support YouTube creators, content owners, and digital media businesses.
+                  </p>
+                  <p>
+                    We specialize in professional video editing and complete YouTube video
+                    production, transforming ideas, scripts, and voice-overs into engaging visual
+                    stories.
+                  </p>
+                  <p>
+                    Using Adobe Premiere Pro and Adobe After Effects, our team focuses on creative
+                    storytelling, smooth pacing, professional visuals, and attention to detail.
+                  </p>
+                  <p>
+                    Whether you need a reliable editing team or a complete production partner,
+                    Learnify offers flexible and affordable solutions tailored to your content
+                    requirements.
+                  </p>
+                </div>
+
+                <div className="mt-8 grid grid-cols-3 gap-2 sm:gap-4">
+                  {[["2023","Established"],["5","Team members"],["5 years","Founder experience"]].map(([value,label]) => (<div key={label} className="min-w-0 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-3 sm:p-5"><p className="font-heading text-xl font-extrabold text-[#A64B00] sm:text-3xl">{value}</p><p className="mt-1 text-xs font-medium text-[#525252]">{label}</p></div>))}
+                </div>
+                <div className="mt-8 flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => { window.location.hash = '/services'; }}
+                    className="group inline-flex min-h-[50px] items-center justify-center gap-3 rounded-xl border border-[#39332D] bg-gradient-to-r from-[#24201C] to-[#121212] px-5 py-3 text-sm font-bold text-white shadow-md transition duration-300 hover:-translate-y-0.5 hover:border-[#FF8500] hover:shadow-[0_10px_26px_rgba(255,133,0,0.18)] focus:outline-none focus:ring-2 focus:ring-[#FF8500] sm:px-6"
+                  >
+                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#FF8500] text-[#121212] transition-transform duration-300 group-hover:scale-110"><Film className="h-4 w-4" /></span>
+                    <span>Explore Service Packages</span>
+                    <ArrowRight className="h-4 w-4 text-[#FF8500] transition-transform duration-300 group-hover:translate-x-1" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => { window.location.hash = '/team'; }}
+                    className="group inline-flex min-h-[50px] items-center justify-center gap-3 rounded-xl border border-[#39332D] bg-gradient-to-r from-[#24201C] to-[#121212] px-5 py-3 text-sm font-bold text-white shadow-md transition duration-300 hover:-translate-y-0.5 hover:border-[#FF8500] hover:shadow-[0_10px_26px_rgba(255,133,0,0.18)] focus:outline-none focus:ring-2 focus:ring-[#FF8500] sm:px-6"
+                  >
+                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#FF8500] text-[#121212] transition-transform duration-300 group-hover:scale-110"><Users className="h-4 w-4" /></span>
+                    <span>Meet Our 5-Member Team</span>
+                    <ArrowRight className="h-4 w-4 text-[#FF8500] transition-transform duration-300 group-hover:translate-x-1" />
+                  </button>
+                </div>
+              </div>
+
+              {/* Right Column: Mission, Vision & Software Stack */}
+              <div className="min-w-0 space-y-4 lg:col-span-5">
+                <div className="relative overflow-hidden rounded-3xl border border-[#E5E5E5] bg-[#FAFAFA] p-6 shadow-sm transition-shadow hover:shadow-lg sm:p-8">
+                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#FF8500] text-[#121212]">
+                    <Sparkles className="h-5 w-5" />
+                  </div>
+                  <span aria-hidden="true" className="absolute right-6 top-5 font-heading text-5xl font-extrabold text-[#E5E5E5]">01</span>
+                  <h3 className="mt-4 text-xl font-extrabold text-[#121212]">Our Mission</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#404040]">
+                    To make professional video production accessible, reliable, and affordable for
+                    creators and businesses worldwide.
+                  </p>
+                </div>
+
+                <div className="relative overflow-hidden rounded-3xl border border-[#E5E5E5] bg-[#FAFAFA] p-6 shadow-sm transition-shadow hover:shadow-lg sm:p-8">
+                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#121212] text-[#FF8500]">
+                    <Video className="h-5 w-5" />
+                  </div>
+                  <span aria-hidden="true" className="absolute right-6 top-5 font-heading text-5xl font-extrabold text-[#E5E5E5]">02</span>
+                  <h3 className="mt-4 text-xl font-extrabold text-[#121212]">Our Vision</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#404040]">
+                    To become a trusted long-term creative production partner for YouTube creators
+                    and digital media businesses around the world.
+                  </p>
+                </div>
+
+                <div className="rounded-3xl border border-[#333333] bg-[#121212] p-6 text-white shadow-lg sm:p-8">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#FF8500]">
+                    Industry-Standard Editing Software
+                  </p>
+                  <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+                    <div className="flex items-center gap-3 rounded-xl border border-[#333333] bg-[#1E1E1E] p-3">
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#2B1F47] font-heading text-xs font-bold text-[#C4A8FF]">
+                        Pr
+                      </span>
+                      <span className="text-sm font-medium text-white">Adobe Premiere Pro</span>
+                    </div>
+                    <div className="flex items-center gap-3 rounded-xl border border-[#333333] bg-[#1E1E1E] p-3">
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#1E1E4A] font-heading text-xs font-bold text-[#9AA8FF]">
+                        Ae
+                      </span>
+                      <span className="text-sm font-medium text-white">Adobe After Effects</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </
+        <div className="bg-[#F7F7F7] px-4 pb-16 text-center"><a href="/#home" className="group inline-flex min-h-[56px] items-center gap-3 rounded-2xl border border-[#39332D] bg-gradient-to-r from-[#24201C] to-[#121212] px-7 py-3.5 text-sm font-bold text-white shadow-lg transition hover:-translate-y-1 hover:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"><span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FF8500] text-[#121212]"><ArrowRight className="h-4 w-4 rotate-180" /></span>Back to Learnify Home</a></div>
+      </main>
+      <footer className="border-t border-[#FF8500]/25 bg-[#121212] py-8 text-center text-xs text-[#A3A3A3]"><p>© {new Date().getFullYear()} Learnify. All Rights Reserved.</p><p className="mt-2">Professional Video Production &amp; Editing Agency</p></footer>
+    </div>
+  );
+};
+
 /**
  * ============================================================================
  * MAIN APPLICATION COMPONENT
@@ -2034,6 +2172,7 @@ export default function App() {
   const [isServicesPage, setIsServicesPage] = useState(() => window.location.hash === '#/services');
   const [isTeamPage, setIsTeamPage] = useState(() => window.location.hash === '#/team');
   const [isInquiryPage, setIsInquiryPage] = useState(() => window.location.hash === '#/contact');
+  const [isAboutPage, setIsAboutPage] = useState(() => window.location.hash === '#/about');
   useEffect(() => {
     const syncRoute = () => {
       setIsPricingPage(window.location.hash === '#/pricing');
@@ -2042,6 +2181,7 @@ export default function App() {
       setIsServicesPage(window.location.hash === '#/services');
       setIsTeamPage(window.location.hash === '#/team');
       setIsInquiryPage(window.location.hash === '#/contact');
+      setIsAboutPage(window.location.hash === '#/about');
     };
     window.addEventListener('hashchange', syncRoute);
     return () => window.removeEventListener('hashchange', syncRoute);
@@ -2470,6 +2610,7 @@ export default function App() {
   if (isShowreelPage) return <ShowreelPage />;
   if (isServicesPage) return <ServicesPage />;
   if (isTeamPage) return <TeamPage />;
+  if (isAboutPage) return <AboutPage />;
   if (isInquiryPage) return <InquiryPage formData={formData} formErrors={formErrors} formFeedback={formFeedback} handleFormChange={handleFormChange} handleQuoteSubmit={handleQuoteSubmit} isOpeningChannel={isOpeningChannel} handleEmailFallback={handleEmailFallback} defaultWhatsAppHref={defaultWhatsAppHref} />;
 
   return (
@@ -2540,7 +2681,7 @@ export default function App() {
                   href={`#${link.id}`}
                   onClick={(e) => {
                     e.preventDefault();
-                    scrollToSection(link.id);
+                    window.location.hash = link.id === 'home' ? '/home' : `/${link.id}`;
                   }}
                   aria-current={isActive ? 'page' : undefined}
                   className={`relative rounded-xl px-3 py-2.5 text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#FF8500] ${
@@ -2593,7 +2734,7 @@ export default function App() {
                     href={`#${link.id}`}
                     onClick={(e) => {
                       e.preventDefault();
-                      scrollToSection(link.id);
+                      window.location.hash = link.id === 'home' ? '/home' : `/${link.id}`;
                     }}
                     className={`flex min-h-[44px] items-center justify-between rounded-xl px-4 py-2.5 text-base font-medium transition ${
                       isActive
@@ -4351,7 +4492,7 @@ export default function App() {
                       href={`#${link.id}`}
                       onClick={(e) => {
                         e.preventDefault();
-                        scrollToSection(link.id);
+                        window.location.hash = link.id === 'home' ? '/home' : `/${link.id}`;
                       }}
                       className="inline-flex items-center gap-2 transition hover:text-[#FF8500] focus-visible:outline focus-visible:outline-[#FF8500]"
                     >
