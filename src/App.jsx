@@ -886,6 +886,122 @@ const PortfolioModal = ({ project, onClose, onSelectQuote }) => {
   );
 };
 
+
+/**
+ * Dedicated pricing route. Uses a hash route so the page works on GitHub Pages
+ * and custom-domain hosting without requiring server-side rewrite rules.
+ */
+const PricingPage = () => {
+  const [service, setService] = useState('Complete Video Production');
+  const [duration, setDuration] = useState('20');
+  const [quantity, setQuantity] = useState('1');
+  const [requirements, setRequirements] = useState('');
+  const rate = service === 'Complete Video Production' ? 2 : 1;
+  const minutes = Number(duration);
+  const videos = Number(quantity);
+  const validDuration = Number.isFinite(minutes) && minutes >= 0.5 && minutes <= 600;
+  const validQuantity = Number.isSafeInteger(videos) && videos >= 1 && videos <= 100;
+  const safeMinutes = validDuration ? minutes : 0;
+  const safeVideos = validQuantity ? videos : 0;
+  const total = rate * safeMinutes * safeVideos;
+  const quoteMessage = [
+    'Hello Learnify! I would like to request a quote.',
+    'Service: ' + service,
+    'Video duration: ' + safeMinutes + ' minutes',
+    'Number of videos: ' + (safeVideos || 1),
+    'Estimated base price: ' + formatCurrency(total) + ' USD',
+    'Additional requirements: ' + (requirements.trim() || 'Not specified')
+  ].join('\n');
+  const navItems = [
+    ['Home', '/#home'], ['About', '/#about'], ['Services', '/#services'],
+    ['Portfolio', '/#portfolio'], ['Pricing', '#/pricing'],
+    ['Team', '/#team'], ['Contact', '/#contact']
+  ];
+
+  useEffect(() => {
+    document.title = 'Transparent Per-Minute Rates | Learnify';
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    return () => { document.title = 'Learnify | Professional YouTube Video Editing & Production Agency'; };
+  }, []);
+
+  return (
+    <div className="min-h-screen bg-[#F7F7F7] text-[#121212] antialiased">
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap');
+        :root { --font-heading: 'Poppins', sans-serif; --font-body: 'Inter', sans-serif; }
+        html { font-family: var(--font-body); }
+        h1,h2,h3,h4 { font-family: var(--font-heading); }
+      `}</style>
+      <header className="sticky top-0 z-40 border-b border-[#FF8500]/30 bg-[#121212]/95 text-white shadow-lg backdrop-blur-xl">
+        <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:min-h-20 sm:px-6 lg:px-8">
+          <a href="/" aria-label="Learnify Home" className="inline-flex items-center gap-3 rounded-lg">
+            <span className="rounded-xl border border-white/10 bg-white px-3 py-2"><LearnifyLogo variant="light" className="h-7 w-auto sm:h-8" /></span>
+            <span className="hidden border-l border-white/15 pl-3 text-[10px] font-semibold uppercase leading-tight tracking-widest text-[#D4D4D4] sm:block">Creative<br/>Production</span>
+          </a>
+          <nav aria-label="Pricing page navigation" className="hidden items-center gap-1 rounded-2xl border border-white/10 bg-white/5 p-1.5 lg:flex">
+            {navItems.map(([label, href]) => <a key={label} href={href} aria-current={label === 'Pricing' ? 'page' : undefined} className={`rounded-xl px-3 py-2.5 text-sm font-medium transition hover:bg-white/10 hover:text-[#FFAA45] ${label === 'Pricing' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#E5E5E5]'}`}>{label}</a>)}
+          </nav>
+          <a href="/#contact" className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-[#FF8500] px-4 py-2.5 text-sm font-bold text-[#121212] transition hover:bg-[#ff9624]">Contact Us <ArrowRight className="h-4 w-4" /></a>
+        </div>
+        <nav aria-label="Mobile page navigation" className="flex gap-2 overflow-x-auto border-t border-white/10 px-4 py-2 lg:hidden">
+          {navItems.map(([label, href]) => <a key={label} href={href} className={`whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold ${label === 'Pricing' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#D4D4D4]'}`}>{label}</a>)}
+        </nav>
+      </header>
+
+      <main id="main-content">
+        <section className="bg-[#F7F7F7] py-14 sm:py-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-3xl text-center">
+              <span className="inline-flex rounded-full border border-orange-200 bg-orange-50 px-4 py-2 text-xs font-bold uppercase tracking-widest text-[#A64B00]">Transparent Per-Minute Rates</span>
+              <h1 className="mt-5 text-3xl font-extrabold tracking-tight text-[#121212] sm:text-5xl">Simple, Transparent &amp; <span className="text-[#A64B00]">Affordable Pricing</span></h1>
+              <p className="mt-4 text-sm leading-relaxed text-[#525252] sm:text-base">Pay according to the final video duration. Choose professional editing or complete video production based on your content requirements.</p>
+            </div>
+
+            <div className="mt-10 grid gap-6 sm:grid-cols-2">
+              <article className="rounded-3xl border border-[#E5E5E5] bg-white p-6 shadow-sm sm:p-8">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#525252]">Package 01</span>
+                <h2 className="mt-2 text-xl font-bold">Professional Video Editing</h2>
+                <p className="mt-4"><span className="block text-sm font-semibold text-[#525252]">Starting at</span><strong className="text-5xl font-extrabold text-[#A64B00]">$1</strong><span className="ml-2 text-lg font-semibold">/minute</span></p>
+                <p className="mt-3 text-sm text-[#525252]">Formula: Final Video Duration in Minutes × $1</p>
+                <div className="mt-5 border-t border-[#E5E5E5] pt-4"><p className="text-xs font-bold uppercase tracking-wider text-[#525252]">Client Provides:</p><div className="mt-2 flex flex-wrap gap-2"><span className="rounded-lg border border-orange-100 bg-orange-50 px-3 py-2 text-xs font-semibold">Video Script</span><span className="rounded-lg border border-orange-100 bg-orange-50 px-3 py-2 text-xs font-semibold">Voice-over Audio</span></div></div>
+              </article>
+              <article className="rounded-3xl border border-[#FF8500] bg-gradient-to-br from-[#292017] via-[#171717] to-[#121212] p-6 text-white shadow-lg sm:p-8">
+                <div className="flex items-center justify-between"><span className="text-xs font-bold uppercase tracking-wider text-[#FF8500]">Package 02</span><span className="rounded-full bg-[#FF8500] px-2.5 py-1 text-[11px] font-bold text-[#121212]">Complete Solution</span></div>
+                <h2 className="mt-2 text-xl font-bold">Complete Video Production</h2>
+                <p className="mt-4"><span className="block text-sm font-semibold text-[#D4D4D4]">Starting at</span><strong className="text-5xl font-extrabold text-[#FF8500]">$2</strong><span className="ml-2 text-lg font-semibold">/minute</span></p>
+                <p className="mt-3 text-sm text-[#A3A3A3]">Formula: Final Video Duration in Minutes × $2</p>
+                <div className="mt-5 border-t border-white/15 pt-4"><p className="text-xs font-bold uppercase tracking-wider text-[#D4D4D4]">Client Provides:</p><span className="mt-2 inline-flex rounded-lg border border-white/15 bg-white/5 px-3 py-2 text-xs font-semibold">Video Topic or Idea</span></div>
+              </article>
+            </div>
+
+            <div className="mt-8 grid items-start gap-6 lg:grid-cols-2">
+              <div className="overflow-hidden rounded-3xl border border-[#E5E5E5] bg-white shadow-sm">
+                <div className="bg-[#121212] px-5 py-6 text-white sm:px-6"><h2 className="text-xl font-bold">Standard Duration Pricing Guide</h2><p className="mt-1 text-xs text-[#D4D4D4]">All prices in USD based on final delivered video duration</p></div>
+                <div className="overflow-x-auto"><table className="w-full border-collapse text-left text-sm"><thead><tr className="border-b border-[#E5E5E5] text-xs font-bold uppercase tracking-wider text-[#525252]"><th className="px-4 py-3.5 sm:px-6">Video Duration</th><th className="px-4 py-3.5 sm:px-6">Professional Editing</th><th className="px-4 py-3.5 text-[#A64B00] sm:px-6">Complete Production</th></tr></thead><tbody className="divide-y divide-[#E5E5E5]">{PRICING_TABLE_ROWS.map(row => <tr key={row.minutes} className="even:bg-[#FAFAFA]"><td className="px-4 py-3.5 font-semibold sm:px-6">{row.minutes} Minutes</td><td className="px-4 py-3.5 sm:px-6">${row.editing}</td><td className="px-4 py-3.5 font-bold sm:px-6">${row.production}</td></tr>)}</tbody></table></div>
+                <p className="border-t border-[#E5E5E5] bg-[#F7F7F7] px-5 py-4 text-xs leading-relaxed text-[#525252] sm:px-6">Final pricing is based on the delivered video&apos;s total duration. Additional requirements outside the package can be discussed separately before starting the project.</p>
+              </div>
+
+              <div className="rounded-3xl border border-[#FF8500]/40 bg-gradient-to-br from-[#25211C] via-[#171717] to-[#121212] p-5 text-white shadow-xl sm:p-8">
+                <div className="flex items-center gap-3"><div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FF8500] text-[#121212]"><Calculator className="h-5 w-5" /></div><div><h2 className="text-lg font-bold sm:text-xl">Instant Project Price Calculator</h2><p className="text-xs text-[#A3A3A3]">Calculate your estimated base price in real time</p></div></div>
+                <div className="mt-6 space-y-5">
+                  <div><p className="text-xs font-semibold uppercase tracking-wider text-[#D4D4D4]">1. Service Package</p><div className="mt-2 grid gap-2 sm:grid-cols-2">{[['Professional Video Editing','$1 / minute'],['Complete Video Production','$2 / minute']].map(([name,sub]) => <button key={name} type="button" onClick={() => setService(name)} aria-pressed={service === name} className={`rounded-xl border p-3.5 text-left transition ${service === name ? 'border-[#FF8500] bg-[#FF8500]/15 text-white' : 'border-[#333] bg-[#1E1E1E] text-[#D4D4D4]'}`}><span className="block text-xs font-bold">{name}</span><span className="mt-1 block text-[11px] font-semibold text-[#FF8500]">{sub}</span></button>)}</div></div>
+                  <div className="grid gap-4 sm:grid-cols-2"><label className="text-xs font-semibold uppercase tracking-wider text-[#D4D4D4]">2. Video Duration (Minutes)<input type="number" min="0.5" max="600" step="0.5" value={duration} onChange={e => setDuration(e.target.value)} className="mt-2 min-h-[46px] w-full rounded-xl border border-[#333] bg-[#1E1E1E] px-4 py-2.5 text-sm text-white" />{!validDuration && <span className="mt-1 block text-amber-400">Enter 0.5–600 minutes.</span>}</label><label className="text-xs font-semibold uppercase tracking-wider text-[#D4D4D4]">3. Number of Videos<input type="number" min="1" max="100" step="1" value={quantity} onChange={e => setQuantity(e.target.value)} className="mt-2 min-h-[46px] w-full rounded-xl border border-[#333] bg-[#1E1E1E] px-4 py-2.5 text-sm text-white" />{!validQuantity && <span className="mt-1 block text-amber-400">Enter a whole number from 1–100.</span>}</label></div>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#D4D4D4]">4. Optional Project Requirements<textarea rows="2" value={requirements} onChange={e => setRequirements(e.target.value)} placeholder="e.g., Documentary pacing, style references, or target schedule..." className="mt-2 w-full rounded-xl border border-[#333] bg-[#1E1E1E] px-4 py-2.5 text-sm text-white placeholder-[#737373]" /></label>
+                  <div aria-live="polite" className="rounded-2xl border border-[#FF8500]/40 bg-[#121212] p-4 sm:p-5"><div className="flex justify-between gap-3 text-xs text-[#A3A3A3]"><span>Selected Package</span><strong className="text-right text-white">{service}</strong></div><div className="mt-2 flex justify-between text-xs text-[#A3A3A3]"><span>Rate Per Minute</span><strong className="text-white">${rate} USD / min</strong></div><div className="mt-2 flex justify-between text-xs text-[#A3A3A3]"><span>Price Per Video</span><strong className="text-white">{formatCurrency(rate * safeMinutes)} USD</strong></div><div className="mt-2 flex justify-between text-xs text-[#A3A3A3]"><span>Number of Videos</span><strong className="text-white">{safeVideos}</strong></div><div className="mt-4 flex flex-wrap items-baseline justify-between gap-3 border-t border-[#FF8500]/30 pt-5"><div><span className="block text-xs font-semibold uppercase tracking-wider text-[#FF8500]">Estimated Base Price</span><span className="text-[11px] text-[#A3A3A3]">Based on final video duration</span></div><strong className="text-3xl text-[#FF8500]">{formatCurrency(total)} <span className="text-sm">USD</span></strong></div></div>
+                  <a href={validDuration && validQuantity ? buildWhatsAppLink(quoteMessage) : undefined} aria-disabled={!validDuration || !validQuantity} onClick={e => { if (!validDuration || !validQuantity) e.preventDefault(); }} target="_blank" rel="noopener noreferrer" className="flex min-h-[50px] w-full items-center justify-center gap-2 rounded-xl bg-[#FF8500] px-6 py-3.5 text-sm font-bold text-[#121212] transition hover:bg-[#ff9624]">{validDuration && validQuantity ? 'Request This Quote' : 'Enter valid duration and quantity'} <ArrowUpRight className="h-4 w-4" /></a>
+                </div>
+              </div>
+            </div>
+            <div className="mt-8 grid gap-4 rounded-3xl border border-[#E5E5E5] bg-white p-6 sm:grid-cols-3 sm:p-8"><div><strong className="block text-sm">One-Day Delivery</strong><span className="mt-1 block text-xs text-[#525252]">For 10–20 minute videos.</span></div><div><strong className="block text-sm">Unlimited Free Revisions</strong><span className="mt-1 block text-xs text-[#525252]">Included with every video.</span></div><div><strong className="block text-sm">Five-Member Creative Team</strong><span className="mt-1 block text-xs text-[#525252]">Dedicated editing and production support.</span></div></div>
+            <div className="mt-10 text-center"><a href="/#home" className="text-sm font-semibold text-[#A64B00] hover:underline">← Back to Learnify Home</a></div>
+          </div>
+        </section>
+      </main>
+      <footer className="border-t border-[#FF8500]/25 bg-[#121212] py-8 text-center text-xs text-[#A3A3A3]"><p>© {new Date().getFullYear()} Learnify. All Rights Reserved.</p><p className="mt-2">Professional Video Production &amp; Editing Agency</p></footer>
+    </div>
+  );
+};
+
 /**
  * ============================================================================
  * MAIN APPLICATION COMPONENT
@@ -895,6 +1011,12 @@ export default function App() {
   // Navigation & Active Section Tracking
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeNav, setActiveNav] = useState('home');
+  const [isPricingPage, setIsPricingPage] = useState(() => window.location.hash === '#/pricing');
+  useEffect(() => {
+    const syncRoute = () => setIsPricingPage(window.location.hash === '#/pricing');
+    window.addEventListener('hashchange', syncRoute);
+    return () => window.removeEventListener('hashchange', syncRoute);
+  }, []);
 
   // Portfolio Filter & Modal State
   const [portfolioFilter, setPortfolioFilter] = useState('All Projects');
@@ -1303,6 +1425,8 @@ export default function App() {
     'Hello Learnify! I am interested in your video editing and production services. I would like to discuss a project.'
   );
 
+  if (isPricingPage) return <PricingPage />;
+
   return (
     <div className="min-h-screen overflow-x-hidden bg-white text-[#121212] antialiased selection:bg-[#FF8500] selection:text-[#121212]">
       {/* Google Fonts Import for Poppins (Headings) & Inter (Body) */}
@@ -1390,10 +1514,10 @@ export default function App() {
           <div className="flex items-center gap-2 sm:gap-3">
             <button
               type="button"
-              onClick={() => scrollToSection('contact')}
+              onClick={() => { window.location.hash = '/pricing'; }}
               className="hidden min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#FF8500] px-5 py-2.5 text-sm font-semibold text-[#121212] shadow-[0_4px_20px_rgba(255,133,0,0.22)] transition hover:bg-[#ff9624] focus:outline-none focus:ring-2 focus:ring-[#121212] focus:ring-offset-2 sm:inline-flex"
             >
-              Get a Free Quote <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              Get a Quote <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
 
             <button
@@ -1440,10 +1564,10 @@ export default function App() {
               <div className="pt-3">
                 <button
                   type="button"
-                  onClick={() => scrollToSection('contact')}
+                  onClick={() => { window.location.hash = '/pricing'; }}
                   className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#FF8500] px-5 py-3 text-base font-semibold text-[#121212] shadow-sm transition hover:bg-[#ff9624]"
                 >
-                  Get a Free Quote
+                  Get a Quote
                   <ArrowRight className="h-4 w-4" />
                 </button>
               </div>
@@ -1506,10 +1630,10 @@ export default function App() {
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                   <button
                     type="button"
-                    onClick={() => scrollToSection('contact')}
+                    onClick={() => { window.location.hash = '/pricing'; }}
                     className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#FF8500] px-7 py-3.5 text-sm font-bold text-[#121212] shadow-lg shadow-[#FF8500]/15 transition hover:bg-[#ff9624] focus:outline-none focus:ring-2 focus:ring-white sm:text-base"
                   >
-                    Get a Free Quote
+                    Get a Quote
                     <ArrowRight className="h-4 w-4" />
                   </button>
 
