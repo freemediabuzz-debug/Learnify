@@ -30,6 +30,16 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Render 3D social preview and app icons
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y imagemagick
+          convert -background "#0b0c0f" public/social-preview.svg -resize 1200x630! -strip public/social-preview.png
+          convert -background none public/favicon.svg -resize 512x512! -strip public/icon-512.png
+          convert public/favicon.svg -resize 180x180! -strip public/apple-touch-icon.png
+          test -s public/social-preview.png
+          test -s public/apple-touch-icon.png
+
       - name: Render company ID card previews
         run: |
           sudo apt-get update
