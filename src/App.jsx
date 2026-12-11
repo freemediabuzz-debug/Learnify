@@ -1189,26 +1189,46 @@ const PortfolioPage = () => {
               </div>
               <style>{`
                 @keyframes learnifyLibraryShimmer {
-                  0%, 58% { transform: translateX(-160%) skewX(-18deg); opacity: 0; }
-                  68% { opacity: .7; }
-                  100% { transform: translateX(430%) skewX(-18deg); opacity: 0; }
+                  0%, 48% { transform: translateX(-170%) skewX(-18deg); opacity: 0; }
+                  58% { opacity: .95; }
+                  100% { transform: translateX(470%) skewX(-18deg); opacity: 0; }
+                }
+                @keyframes learnifyLibraryGlow {
+                  0%, 100% { box-shadow: 0 0 0 0 rgba(255,133,0,.20), 0 8px 24px rgba(255,133,0,.24); }
+                  50% { box-shadow: 0 0 0 7px rgba(255,133,0,.08), 0 12px 36px rgba(255,133,0,.48); }
+                }
+                @keyframes learnifyLibraryIcon {
+                  0%, 82%, 100% { transform: translateY(0) rotate(0); }
+                  88% { transform: translateY(-3px) rotate(-8deg); }
+                  94% { transform: translateY(0) rotate(5deg); }
                 }
                 @media (prefers-reduced-motion: no-preference) {
-                  .learnify-library-shimmer { animation: learnifyLibraryShimmer 3.8s ease-in-out infinite; }
+                  .learnify-library-shimmer { animation: learnifyLibraryShimmer 2.7s ease-in-out infinite; }
+                  .learnify-library-cta { animation: learnifyLibraryGlow 2.4s ease-in-out infinite; }
+                  .learnify-library-icon { animation: learnifyLibraryIcon 3.2s ease-in-out infinite; }
+                }
+                @media (prefers-reduced-motion: reduce) {
+                  .learnify-library-shimmer, .learnify-library-cta, .learnify-library-icon { animation: none !important; }
                 }
               `}</style>
               <a
                 href={SITE_CONFIG.drivePortfolioUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative isolate inline-flex min-h-[52px] shrink-0 items-center justify-center gap-2.5 overflow-hidden rounded-xl border border-[#FFB45C]/60 bg-gradient-to-r from-[#FF8500] via-[#FF9A1F] to-[#FF8500] px-6 py-3.5 text-sm font-extrabold text-[#121212] shadow-[0_6px_22px_rgba(255,133,0,0.24)] transition duration-300 hover:-translate-y-1 hover:border-[#FFD09A] hover:shadow-[0_12px_32px_rgba(255,133,0,0.38)] focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-[#171717]"
+                aria-label="Explore Learnify's full project library on Google Drive (opens in a new tab)"
+                className="learnify-library-cta group relative isolate inline-flex min-h-[66px] shrink-0 items-center justify-center gap-3 overflow-hidden rounded-2xl border border-[#FFD09A] bg-gradient-to-r from-[#FF7900] via-[#FFA126] to-[#FF8500] px-5 py-3 text-left text-[#17100A] transition duration-300 hover:-translate-y-1 hover:scale-[1.025] hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-[#171717] sm:px-6"
               >
-                <span aria-hidden="true" className="learnify-library-shimmer pointer-events-none absolute inset-y-[-30%] left-0 w-1/3 -translate-x-[160%] bg-gradient-to-r from-transparent via-white/55 to-transparent blur-sm" />
-                <span className="relative flex h-8 w-8 items-center justify-center rounded-lg bg-[#121212]/10 transition duration-300 group-hover:rotate-[-8deg] group-hover:scale-110">
-                  <FolderOpen className="h-4 w-4 transition-transform duration-300 group-hover:scale-110" />
+                <span aria-hidden="true" className="learnify-library-shimmer pointer-events-none absolute inset-y-[-40%] left-0 w-1/3 -translate-x-[170%] bg-gradient-to-r from-transparent via-white/80 to-transparent blur-[2px]" />
+                <span className="learnify-library-icon relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-black/10 bg-[#171717] text-[#FF9A1F] shadow-inner transition duration-300 group-hover:rotate-[-8deg] group-hover:scale-110">
+                  <FolderOpen className="h-5 w-5" />
                 </span>
-                <span className="relative">Explore Our Full Project Library</span>
-                <ExternalLink className="relative h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5" />
+                <span className="relative flex flex-col gap-0.5">
+                  <span className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#3A210B]">Browse our work</span>
+                  <span className="text-sm font-extrabold leading-tight sm:text-[15px]">Explore Our Full Project Library</span>
+                </span>
+                <span className="relative ml-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#171717] text-[#FF9A1F] shadow-md transition duration-300 group-hover:translate-x-1 group-hover:rotate-[-8deg]">
+                  <ExternalLink className="h-4 w-4" />
+                </span>
               </a>
             </div>
           </div>
