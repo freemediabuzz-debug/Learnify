@@ -204,17 +204,17 @@ const YOUTUBE_PORTFOLIO_LABELS = {
     "Beyond Discovery — Narrative Video Showcase",
     "Automotive explainer style • Comparative visuals, clear narrative flow and engaging pacing."
   ],
-  "d1QRTQk5pAk": [
-    "Vintage Expose — Historical Video Showcase",
-    "Royal news documentary style • Event-focused visuals, editorial storytelling and polished pacing."
+  "kXxUOTy2jFo": [
+    "Vintage Expose — Video Editing Showcase 01",
+    "Selected video editing sample from the Vintage Expose YouTube channel."
   ],
-  "JtXW-hzv1u0": [
-    "Vintage Expose — Archival Storytelling Portfolio",
-    "Archival documentary style • Historical imagery, emotional storytelling and thoughtful scene selection."
+  "U4PoMggbig0": [
+    "Vintage Expose — Video Editing Showcase 02",
+    "Selected video editing sample from the Vintage Expose YouTube channel."
   ],
-  "kDdjCjRgL4k": [
-    "Vintage Expose — Documentary Production Showcase",
-    "Royal biography style • Character-focused visuals, narrative continuity and documentary pacing."
+  "xA3s8WYPZTo": [
+    "Vintage Expose — Video Editing Showcase 03",
+    "Selected video editing sample from the Vintage Expose YouTube channel."
   ],
   "xKUCyTu4za8": [
     "Vintage Discovery — Cinematic Documentary Portfolio",
@@ -252,7 +252,7 @@ const PORTFOLIO_PROJECTS = [
     filterTag: 'YouTube Projects',
     platform: 'YouTube',
     url: 'https://youtube.com/@vintageexpose1',
-    samples: ["d1QRTQk5pAk","JtXW-hzv1u0","kDdjCjRgL4k"],
+    samples: ["kXxUOTy2jFo","U4PoMggbig0","xA3s8WYPZTo"],
     summary:
       'YouTube media production focusing on historical and archival storytelling, clean motion text overlays, and immersive audio mixing.',
     disclosure:
