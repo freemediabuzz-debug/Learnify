@@ -749,6 +749,33 @@ const LegalModal = ({ activeLegal, onClose }) => {
  * PORTFOLIO PREVIEW MODAL (ACCESSIBLE, ESCAPE SUPPORT, NO FAKE VIDEO IDs)
  * ============================================================================
  */
+const FounderCVButton = () => {
+  const dialog = useRef(null);
+  const trigger = useRef(null);
+  const url = import.meta.env.BASE_URL + 'Md_Shiam_Ahmed_CV.pdf';
+  return (
+    <>
+      <button ref={trigger} type="button" onClick={() => dialog.current?.showModal()} className="group inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-[#FF8500]/70 bg-gradient-to-r from-[#302315] to-[#191919] px-3 py-2 text-left text-white shadow-[0_4px_18px_rgba(255,133,0,0.18)] transition hover:border-[#FF8500] hover:shadow-[0_4px_24px_rgba(255,133,0,0.4)] motion-safe:hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#FF8500]">
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#FF8500] text-[#121212]"><FileText className="h-4 w-4" /></span>
+        <span><span className="block text-[10px] font-bold tracking-wider text-[#FFAA45]">FOUNDER PROFILE</span><span className="block text-sm font-bold">View My CV</span></span>
+        <ArrowUpRight className="h-4 w-4 text-[#FF8500] transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" />
+      </button>
+      <dialog ref={dialog} onClose={() => trigger.current?.focus()} aria-labelledby="founder-cv-title" className="m-auto w-[94vw] max-w-4xl max-h-[94vh] overflow-auto rounded-2xl border border-[#FF8500]/40 bg-[#191919] p-4 text-white shadow-2xl backdrop:bg-black/80 sm:p-6">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <h2 id="founder-cv-title" className="text-lg font-bold">Md Shiam Ahmed — CV</h2>
+          <button type="button" autoFocus onClick={() => dialog.current?.close()} aria-label="Close CV" className="rounded-lg border border-white/20 p-2 hover:text-[#FF8500]"><X className="h-5 w-5" /></button>
+        </div>
+        <div className="mb-3 flex flex-wrap gap-3">
+          <a href={url} download="Md_Shiam_Ahmed_CV.pdf" className="rounded-lg bg-[#FF8500] px-4 py-3 text-sm font-bold text-[#121212]">Download CV</a>
+          <a href={url} target="_blank" rel="noopener noreferrer" className="rounded-lg border border-white/20 px-4 py-3 text-sm font-semibold">Open PDF</a>
+        </div>
+        <iframe src={url} title="Md Shiam Ahmed CV PDF" className="h-[65vh] w-full rounded-lg bg-white" />
+        <p className="mt-2 text-xs text-[#D4D4D4]">If the preview is unavailable on your device, use Open PDF or Download CV.</p>
+      </dialog>
+    </>
+  );
+};
+
 const PortfolioModal = ({ project, onClose, onSelectQuote }) => {
   const closeButtonRef = useRef(null);
 
@@ -2744,6 +2771,7 @@ export default function App() {
                   >
                     Explore Our Work
                   </button>
+                  <FounderCVButton />
 
                 </div>
 
