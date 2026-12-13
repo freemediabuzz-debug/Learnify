@@ -1669,10 +1669,9 @@ const InquiryPage = ({
                     href={defaultWhatsAppHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-[#FF8500] bg-[#FF8500] px-6 py-3 text-sm font-bold text-[#121212] transition hover:bg-[#FFAA44]"
+                    className="group relative flex min-h-[58px] items-center gap-3 overflow-hidden rounded-xl border px-3 py-2.5 text-left transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D96B00] motion-safe:hover:-translate-y-0.5 w-full border-[#FF8500]/70 bg-gradient-to-r from-[#33200d] to-[#191919] text-white shadow-[0_0_20px_rgba(255,133,0,0.16)] hover:shadow-[0_0_26px_rgba(255,133,0,0.32)]"
                   >
-                    <MessageSquare className="h-4 w-4 text-[#121212]" />
-                    Chat on WhatsApp
+                    <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-1/3 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:translate-x-[400%]" /><span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#FF8500] text-black"><MessageSquare className="h-5 w-5" /></span><span className="relative min-w-0"><span className="block text-[10px] font-bold tracking-wider text-[#FFAA45]">DIRECT COMMUNICATION</span><span className="block text-sm font-bold">Chat on WhatsApp</span></span><ArrowUpRight aria-hidden="true" className="relative ml-auto h-4 w-4 shrink-0 motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" />
                   </a>
                 </div>
               </div>
@@ -1939,19 +1938,17 @@ const InquiryPage = ({
                     <button
                       type="submit"
                       disabled={isOpeningChannel}
-                      className="inline-flex min-h-[50px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#FF8500] px-6 py-3.5 text-sm font-bold text-[#121212] shadow-sm transition hover:bg-[#ff9624] focus:outline-none focus:ring-2 focus:ring-[#121212] disabled:opacity-60"
+                      className="group relative flex min-h-[58px] items-center gap-3 overflow-hidden rounded-xl border px-3 py-2.5 text-left transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D96B00] motion-safe:hover:-translate-y-0.5 flex-1 border-[#FFB347] bg-gradient-to-br from-[#FFB347] to-[#FF8500] text-[#121212] shadow-[0_6px_20px_rgba(255,133,0,0.22)] enabled:hover:shadow-[0_8px_28px_rgba(255,133,0,0.4)] disabled:opacity-60 disabled:cursor-not-allowed disabled:transform-none"
                     >
-                      <Send className="h-4 w-4" />
-                      {isOpeningChannel ? 'Submitting…' : 'Submit Quote Request'}
+                      <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-1/3 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:translate-x-[400%]" /><span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#171717] text-[#FFAA45]"><Send className="h-5 w-5" /></span><span className="relative min-w-0"><span className="block text-[10px] font-bold tracking-wider ">PROJECT INQUIRY</span><span className="block text-sm font-bold">{isOpeningChannel ? 'Submitting…' : 'Submit Quote Request'}</span></span><ArrowUpRight aria-hidden="true" className="relative ml-auto h-4 w-4 shrink-0 motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" />
                     </button>
 
                     <button
                       type="button"
                       onClick={handleEmailFallback}
-                      className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl border border-[#D4D4D4] bg-[#F7F7F7] px-5 py-3.5 text-sm font-semibold text-[#121212] transition hover:border-[#121212] hover:bg-white"
+                      className="group relative flex min-h-[58px] items-center gap-3 overflow-hidden rounded-xl border px-3 py-2.5 text-left transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D96B00] motion-safe:hover:-translate-y-0.5 border-[#FF8500]/70 bg-gradient-to-r from-[#33200d] to-[#191919] text-white shadow-sm hover:shadow-[0_6px_20px_rgba(255,133,0,0.22)]"
                     >
-                      <Mail className="h-4 w-4 text-[#D96B00]" />
-                      Open Email Draft
+                      <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-1/3 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:translate-x-[400%]" /><span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#FF8500] text-black"><Mail className="h-5 w-5" /></span><span className="relative min-w-0"><span className="block text-[10px] font-bold tracking-wider text-[#FFAA45]">EMAIL ALTERNATIVE</span><span className="block text-sm font-bold">Open Email Draft</span></span><ArrowUpRight aria-hidden="true" className="relative ml-auto h-4 w-4 shrink-0 motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" />
                     </button>
                   </div>
                 </form>
@@ -3989,10 +3986,9 @@ export default function App() {
                     href={defaultWhatsAppHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-[#FF8500] bg-[#FF8500] px-6 py-3 text-sm font-bold text-[#121212] transition hover:bg-[#FFAA44]"
+                    className="group relative flex min-h-[58px] items-center gap-3 overflow-hidden rounded-xl border px-3 py-2.5 text-left transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D96B00] motion-safe:hover:-translate-y-0.5 w-full border-[#FF8500]/70 bg-gradient-to-r from-[#33200d] to-[#191919] text-white shadow-[0_0_20px_rgba(255,133,0,0.16)] hover:shadow-[0_0_26px_rgba(255,133,0,0.32)]"
                   >
-                    <MessageSquare className="h-4 w-4 text-[#121212]" />
-                    Chat on WhatsApp
+                    <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-1/3 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:translate-x-[400%]" /><span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#FF8500] text-black"><MessageSquare className="h-5 w-5" /></span><span className="relative min-w-0"><span className="block text-[10px] font-bold tracking-wider text-[#FFAA45]">DIRECT COMMUNICATION</span><span className="block text-sm font-bold">Chat on WhatsApp</span></span><ArrowUpRight aria-hidden="true" className="relative ml-auto h-4 w-4 shrink-0 motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" />
                   </a>
                 </div>
               </div>
@@ -4259,19 +4255,17 @@ export default function App() {
                     <button
                       type="submit"
                       disabled={isOpeningChannel}
-                      className="inline-flex min-h-[50px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#FF8500] px-6 py-3.5 text-sm font-bold text-[#121212] shadow-sm transition hover:bg-[#ff9624] focus:outline-none focus:ring-2 focus:ring-[#121212] disabled:opacity-60"
+                      className="group relative flex min-h-[58px] items-center gap-3 overflow-hidden rounded-xl border px-3 py-2.5 text-left transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D96B00] motion-safe:hover:-translate-y-0.5 flex-1 border-[#FFB347] bg-gradient-to-br from-[#FFB347] to-[#FF8500] text-[#121212] shadow-[0_6px_20px_rgba(255,133,0,0.22)] enabled:hover:shadow-[0_8px_28px_rgba(255,133,0,0.4)] disabled:opacity-60 disabled:cursor-not-allowed disabled:transform-none"
                     >
-                      <Send className="h-4 w-4" />
-                      {isOpeningChannel ? 'Submitting…' : 'Submit Quote Request'}
+                      <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-1/3 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:translate-x-[400%]" /><span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#171717] text-[#FFAA45]"><Send className="h-5 w-5" /></span><span className="relative min-w-0"><span className="block text-[10px] font-bold tracking-wider ">PROJECT INQUIRY</span><span className="block text-sm font-bold">{isOpeningChannel ? 'Submitting…' : 'Submit Quote Request'}</span></span><ArrowUpRight aria-hidden="true" className="relative ml-auto h-4 w-4 shrink-0 motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" />
                     </button>
 
                     <button
                       type="button"
                       onClick={handleEmailFallback}
-                      className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl border border-[#D4D4D4] bg-[#F7F7F7] px-5 py-3.5 text-sm font-semibold text-[#121212] transition hover:border-[#121212] hover:bg-white"
+                      className="group relative flex min-h-[58px] items-center gap-3 overflow-hidden rounded-xl border px-3 py-2.5 text-left transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D96B00] motion-safe:hover:-translate-y-0.5 border-[#FF8500]/70 bg-gradient-to-r from-[#33200d] to-[#191919] text-white shadow-sm hover:shadow-[0_6px_20px_rgba(255,133,0,0.22)]"
                     >
-                      <Mail className="h-4 w-4 text-[#D96B00]" />
-                      Open Email Draft
+                      <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-1/3 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:translate-x-[400%]" /><span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#FF8500] text-black"><Mail className="h-5 w-5" /></span><span className="relative min-w-0"><span className="block text-[10px] font-bold tracking-wider text-[#FFAA45]">EMAIL ALTERNATIVE</span><span className="block text-sm font-bold">Open Email Draft</span></span><ArrowUpRight aria-hidden="true" className="relative ml-auto h-4 w-4 shrink-0 motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" />
                     </button>
                   </div>
                 </form>
