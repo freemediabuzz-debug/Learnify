@@ -1,0 +1,76 @@
+import { guides, routePath } from './page-content.js';
+
+export const EditorialLinks = ({ links }) => (
+  <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+    {links.map(([href, text]) => (
+      <li key={href}>
+        <a href={href} className="inline-block py-1.5 font-bold text-[#994500] underline underline-offset-4 focus-visible:outline focus-visible:outline-2">
+          {text}
+        </a>
+      </li>
+    ))}
+  </ul>
+);
+
+export const EditorialSection = ({ heading, children, links, id }) => (
+  <section id={id} className="bg-[#F7F7F7] px-5 py-10 text-[#121212]">
+    <div className="mx-auto max-w-4xl">
+      <h2 className="font-heading text-2xl font-bold">{heading}</h2>
+      <div className="mt-3 max-w-3xl space-y-3 leading-relaxed text-[#404040]">{children}</div>
+      {links && <EditorialLinks links={links} />}
+    </div>
+  </section>
+);
+
+export function GuideLinks() {
+  return <EditorialLinks links={Object.entries(guides).map(([slug, guide]) => [routePath(slug), guide.heading])} />;
+}
+
+export function GuidePage({ guide, logo, analytics }) {
+  return (
+    <div className="min-h-screen bg-white text-[#121212]">
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-white focus:p-3">Skip to main content</a>
+      <header className="bg-[#121212] text-white">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-5 py-4">
+          <a href="/" aria-label="Learnify Home" className="rounded-lg bg-white px-3 py-2">{logo}</a>
+          <nav aria-label="Guide navigation" className="flex flex-wrap gap-4 text-sm font-semibold">
+            <a href="/services/" className="hover:underline">Services</a>
+            <a href="/portfolio/" className="hover:underline">Portfolio</a>
+            <a href="/pricing/" className="hover:underline">Pricing</a>
+            <a href="/contact/" className="hover:underline">Contact</a>
+          </nav>
+        </div>
+      </header>
+      <main id="main-content">
+        <article>
+          <header className="bg-[#FFF6EC] px-5 py-12">
+            <div className="mx-auto max-w-3xl">
+              <h1 className="font-heading text-3xl font-extrabold tracking-tight sm:text-5xl">{guide.heading}</h1>
+              <p className="mt-4 text-lg leading-relaxed text-[#404040]">{guide.intro}</p>
+              <a href="/about/" className="mt-4 inline-block text-sm font-semibold text-[#994500] underline">Learnify production team</a>
+            </div>
+          </header>
+          <div className="mx-auto max-w-3xl space-y-8 px-5 py-10">
+            {guide.sections.map(([heading, copy]) => (
+              <section key={heading}>
+                <h2 className="font-heading text-xl font-bold">{heading}</h2>
+                <p className="mt-2 leading-relaxed text-[#404040]">{copy}</p>
+              </section>
+            ))}
+            <section className="rounded-xl border border-orange-200 bg-[#FFF6EC] p-5">
+              <h2 className="font-heading text-xl font-bold">Checklist for your handoff</h2>
+              <ul className="mt-3 list-disc space-y-2 pl-5">{guide.template.map(item => <li key={item}>{item}</li>)}</ul>
+            </section>
+            <EditorialLinks links={guide.links} />
+          </div>
+        </article>
+      </main>
+      <footer className="bg-[#121212] px-5 py-6 text-sm text-[#D4D4D4]">
+        <div className="mx-auto flex max-w-3xl flex-wrap justify-between gap-4">
+          <a href="/">Learnify</a>
+          {analytics}
+        </div>
+      </footer>
+    </div>
+  );
+}

@@ -1,63 +1,103 @@
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { renderPage } from '../.seo-ssr/entry-server.js';
+import { guides, pageMetadata, routePath } from '../src/page-content.js';
 import { servicePages } from '../src/service-pages.js';
-import {renderPage} from '../.seo-ssr/entry-server.js';
-import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs';
-const base='https://learnify.dpdns.org/';
-const pages=[["about","About Learnify | Video Editing Agency","Meet Learnify, a dedicated creative team providing professional video editing and production."],["services","Video Editing & Production Packages | Learnify","Compare editing-only and complete YouTube production packages, including what to send, what you receive and starting rates."],["portfolio","Video Editing Portfolio | Learnify","Explore selected video editing projects and channel showcases from Learnify."],["pricing","YouTube Video Editing Pricing per Minute | Learnify","Estimate your YouTube video cost. Editing starts at $1 and complete production starts at $2 per finished minute."],["team","Meet Our Creative Video Editing Team | Learnify","Meet the creative professionals behind Learnify video editing and production."],["contact","Request a Video Editing Project Quote | Learnify","Contact Learnify to discuss your video editing or production project and request a quote."]];
-for (const [slug, page] of Object.entries(servicePages)) {
-  pages.push([slug, page.heading + ' | Learnify', page.description]);
+
+const base = 'https://learnify.dpdns.org';
+const template = readFileSync('dist/index.html', 'utf8');
+const pages = Object.entries(pageMetadata);
+const escapeHtml = text => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+
+function setMetadata(source, { title, description }, url) {
+  return source
+    .replace(/<title>[^<]*<\/title>/, () => '<title>' + escapeHtml(title) + '</title>')
+    .replace(/(<meta (?:name|property)="(?:description|og:description|twitter:description)" content=")[^"]*(")/g, (_, prefix, suffix) => prefix + escapeHtml(description) + suffix)
+    .replace(/(<meta (?:name|property)="(?:og:title|twitter:title)" content=")[^"]*(")/g, (_, prefix, suffix) => prefix + escapeHtml(title) + suffix)
+    .replace(/(<link rel="canonical" href=")[^"]*(")/, (_, prefix, suffix) => prefix + url + suffix)
+    .replace(/(<meta property="og:url" content=")[^"]*(")/, (_, prefix, suffix) => prefix + url + suffix);
 }
-const html=readFileSync('dist/index.html','utf8');
-function render(html,path){const body=renderPage(path);if((body.match(/<h1\b/g)||[]).length!==1)throw Error('Expected one H1: '+path);if(!body.includes('href="/services/"'))throw Error('Missing services link: '+path);return html.replace('<div id="root"></div>',()=>'<div id="root">'+body+'</div>');}
-const schemaMatch=html.match(/<script[^>]*id="learnify-structured-data"[^>]*>([\s\S]*?)<\/script>/);
-if(!schemaMatch)throw Error('Missing Learnify structured data');
-const schema=JSON.parse(schemaMatch[1]);
-const website=schema['@graph'].find(n=>n['@type']==='WebSite');
-const organization=schema['@graph'].find(n=>n['@type']==='Organization');
-if(website?.name!=='Learnify'||website.url!==base||organization?.url!==base||!organization.logo?.url||!organization.founder?.name)throw Error('Invalid branding schema');
+
+const schemaMatch = template.match(/<script[^>]*id="learnify-structured-data"[^>]*>([\s\S]*?)<\/script>/);
+if (!schemaMatch) throw Error('Missing Learnify structured data');
+const schema = JSON.parse(schemaMatch[1]);
+const website = schema['@graph'].find(node => node['@type'] === 'WebSite');
+const organization = schema['@graph'].find(node => node['@type'] === 'Organization');
+if (website?.name !== 'Learnify' || website.url !== base + '/' || organization?.url !== base + '/' || !organization.logo?.url || !organization.founder?.name) {
+  throw Error('Invalid Learnify branding schema');
+}
 console.log('Learnify branding schema checks passed');
-writeFileSync('dist/index.html',render(html,'/'));
-for(const [slug,title,description] of pages){
- const url=base+slug+'/';
- let page=html.replace(/<title>[^<]*<\/title>/, '<title>'+title+'</title>').replace(/(<meta (?:name|property)="(?:description|og:description|twitter:description)" content=")[^"]*(")/g,'$1'+description+'$2').replace(/(<meta (?:name|property)="(?:og:title|twitter:title)" content=")[^"]*(")/g,'$1'+title+'$2').replace(/(<link rel="canonical" href=")[^"]*(")/,'$1'+url+'$2').replace(/(<meta property="og:url" content=")[^"]*(")/,'$1'+url+'$2');
- mkdirSync('dist/'+slug,{recursive:true});writeFileSync('dist/'+slug+'/index.html',render(page,'/'+slug+'/'));
-}
-writeFileSync('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+['',...pages.map(p=>p[0]+'/')].map(p=>'<url><loc>'+base+p+'</loc></url>').join('')+'</urlset>\n');
 
-const missing=new Set();
-for(const slug of ['',...pages.map(p=>p[0]+'/')]){
- const source=readFileSync('dist/'+slug+'index.html','utf8');
- for(const match of source.matchAll(/\bhref="([^"]+)"/g)){
-  const href=match[1].replaceAll('&amp;','&');
-  if(!href.startsWith('/') && !href.startsWith(base))continue;
-  if(href.startsWith('//'))continue;
-  const url=new URL(href,base);
-  const path=decodeURIComponent(url.pathname);
-  if(!existsSync('dist'+path) && !existsSync('dist'+path+'/index.html'))missing.add(path);
- }
-}
-const servicesHub = readFileSync('dist/services/index.html', 'utf8');
-for (const [slug, page] of Object.entries(servicePages)) {
-  const source = readFileSync('dist/' + slug + '/index.html', 'utf8');
-  if (!servicesHub.includes('href="/' + slug + '/"')) throw Error('Service page missing from hub: ' + slug);
-  for (const target of ['contact', 'pricing', 'portfolio', ...page.related]) {
-    if (!source.includes('href="/' + target + '/"')) throw Error('Missing service link: ' + slug + ' → ' + target);
+const rendered = new Map();
+for (const [path, metadata] of pages) {
+  const markup = renderPage(path);
+  if ((markup.match(/<h1\b/g) ?? []).length !== 1) throw Error('Expected one H1: ' + path);
+  if (!markup.includes('href="/services/"')) throw Error('Missing services link: ' + path);
+  const url = base + path;
+  const html = setMetadata(template, metadata, url).replace('<div id="root"></div>', () => '<div id="root">' + markup + '</div>');
+  if (!html.includes('<title>' + escapeHtml(metadata.title) + '</title>') || !html.includes('name="description" content="' + escapeHtml(metadata.description) + '"') || !html.includes('rel="canonical" href="' + url + '"') || !html.includes('property="og:url" content="' + url + '"')) {
+    throw Error('Missing or inconsistent page metadata: ' + path);
   }
-  if (missing.has('/' + slug + '/')) throw Error('Missing service page output: ' + slug);
+  rendered.set(path, html);
+  mkdirSync('dist' + path, { recursive: true });
+  writeFileSync('dist' + path + 'index.html', html);
 }
-console.log('Internal link audit:',missing.size ? [...missing].join(', ') : 'No missing local link targets');
-if(missing.size)console.warn('Review missing local link targets before next release.');
+for (const field of ['title', 'description']) {
+  if (new Set(pages.map(([, page]) => page[field])).size !== pages.length) throw Error('Duplicate page ' + field);
+}
+writeFileSync('dist/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + pages.map(([path]) => '<url><loc>' + base + path + '</loc></url>').join('\n') + '\n</urlset>\n');
 
-const external=new Set();
-for(const slug of ['',...pages.map(p=>p[0]+'/')]){
- const source=readFileSync('dist/'+slug+'index.html','utf8');
- for(const m of source.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)){
-  const href=m[1].replaceAll('&amp;','&');
-  if(/^https?:\/\//.test(href)&&new URL(href).hostname!==new URL(base).hostname)external.add(href);
- }
+const missing = new Set();
+const external = new Set();
+for (const [path, source] of rendered) {
+  for (const match of source.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
+    const href = match[1].replaceAll('&amp;', '&');
+    if (href.startsWith('//')) continue;
+    const target = new URL(href, base + path);
+    if (target.origin !== base) {
+      if (target.protocol === 'https:' || target.protocol === 'http:') external.add(href);
+      continue;
+    }
+    const targetPath = decodeURIComponent(target.pathname);
+    if (!existsSync('dist' + targetPath) && !existsSync('dist' + targetPath + '/index.html')) {
+      missing.add(path + ' → ' + href);
+    }
+    const targetDocument = rendered.get(targetPath);
+    if (target.hash && targetDocument && !targetDocument.includes('id="' + decodeURIComponent(target.hash.slice(1)) + '"')) {
+      missing.add(path + ' → ' + href);
+    }
+  }
 }
-const results=await Promise.all([...external].map(async url=>{
- try{const response=await fetch(url,{method:'GET',redirect:'follow',signal:AbortSignal.timeout(12000)});await response.body?.cancel();return [response.status,url];}
- catch{return ['UNVERIFIED',url];}
+
+const hub = rendered.get('/services/');
+for (const [slug, page] of Object.entries(servicePages)) {
+  const path = routePath(slug);
+  const html = rendered.get(path);
+  if (!hub.includes('href="' + path + '"')) throw Error('Service page missing from hub: ' + path);
+  const links = [page.quotePath, '/pricing/', '/portfolio/', ...page.related.map(routePath), ...page.resources.map(([href]) => href)];
+  for (const href of links) {
+    if (!html.includes('href="' + href + '"')) throw Error('Missing contextual service link: ' + path + ' → ' + href);
+  }
+}
+for (const [slug, guide] of Object.entries(guides)) {
+  const path = routePath(slug);
+  if (!hub.includes('href="' + path + '"')) throw Error('Guide missing from services hub: ' + path);
+  for (const [href] of guide.links) {
+    if (!rendered.get(path).includes('href="' + href + '"')) throw Error('Missing guide link: ' + path + ' → ' + href);
+  }
+}
+if (missing.size) throw Error('Broken internal links:\n' + [...missing].join('\n'));
+console.log('Internal link audit: all ' + rendered.size + ' published pages and their anchors passed');
+
+const results = await Promise.all([...external].map(async url => {
+  try {
+    const response = await fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(12000) });
+    await response.body?.cancel();
+    return [response.status, url];
+  } catch {
+    return ['UNVERIFIED', url];
+  }
 }));
-for(const [status,url] of results)console.log('External link audit:',status,url);
-console.log('External link audit summary:',results.length,'checked;',results.filter(([s])=>s===404||s===410).length,'404/410;',results.filter(([s])=>typeof s!=='number'||s>=400&&s!==404&&s!==410).length,'other failures or unverified');
+for (const [status, url] of results) console.log('External link audit:', status, url);
+const broken = results.filter(([status]) => status === 404 || status === 410);
+const unverified = results.filter(([status]) => typeof status !== 'number' || status >= 400 && status !== 404 && status !== 410);
+console.log('External link audit summary:', results.length, 'checked;', broken.length, '404/410;', unverified.length, 'other failures or unverified');

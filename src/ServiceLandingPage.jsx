@@ -1,5 +1,6 @@
 import React from 'react';
 import { servicePagePath, servicePages } from './service-pages.js';
+import { EditorialLinks } from './EditorialContent.jsx';
 
 export const ServiceLinks = ({ slugs = Object.keys(servicePages) }) => (
   <ul className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -47,7 +48,10 @@ export default function ServiceLandingPage({ page, logo, analytics }) {
               <p className="mt-2 max-w-3xl leading-relaxed text-[#404040]">{copy}</p>
             </section>
           ))}
-          <p><a href="/pricing/" className="font-bold text-[#994500] underline underline-offset-4">Compare packages and calculate your estimate</a></p>
+          <section aria-labelledby="service-resources">
+            <h2 id="service-resources" className="font-heading text-xl font-bold">Prepare for your project</h2>
+            <EditorialLinks links={[...page.resources, ['/pricing/', 'Compare packages and calculate your estimate']]} />
+          </section>
           <section aria-labelledby="related-services" className="border-t border-[#DDD] pt-7">
             <h2 id="related-services" className="font-heading text-xl font-bold">Related services</h2>
             <ServiceLinks slugs={page.related} />

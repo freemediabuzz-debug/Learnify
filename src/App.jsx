@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import ServiceLandingPage, { ServiceLinks } from './ServiceLandingPage.jsx';
 import { servicePages } from './service-pages.js';
+import { EditorialLinks, EditorialSection, GuideLinks, GuidePage } from './EditorialContent.jsx';
+import { guides, pageMetadata, routePath } from './page-content.js';
 import {
   Play,
   ArrowRight,
@@ -29,7 +31,6 @@ import {
   FileText,
   Music,
   Wand2,
-  Calendar,
   Building2,
   Handshake,
   FolderOpen,
@@ -95,13 +96,12 @@ const localToday = () => {
   const d = new Date();
   return [d.getFullYear(), String(d.getMonth()+1).padStart(2,'0'), String(d.getDate()).padStart(2,'0')].join('-');
 };
+const prefersEditingPackage = () => typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('service') === 'editing';
 const QUOTE_LIMITS = { fullName: 100, email: 254, channelName: 150, channelUrl: 500, projectDescription: 3000 };
 const SITE_CONFIG = {
   brandName: 'Learnify',
   registeredName: 'Learnify Computer Center',
   tagline: 'Your Vision. Our Editing.',
-  establishedDate: 'July 23, 2023',
-  establishedYear: '2023',
   founderName: 'Md Shiam Ahmed',
   founderExperienceYears: 5,
   teamSize: 5,
@@ -506,17 +506,20 @@ const FAQ_ITEMS = [
   {
     question: 'How much does video editing cost?',
     answer:
-      'Professional video editing starts at $1 per minute of final video duration.'
+      'Professional video editing starts at $1 USD per finished minute. A 15-minute video starts at $15.',
+    links: [['/pricing/', 'Calculate an editing estimate']]
   },
   {
     question: 'How much does complete video production cost?',
     answer:
-      'Complete video production starts at $2 per minute of final video duration.'
+      'Complete video production starts at $2 USD per finished minute. A 15-minute video starts at $30.',
+    links: [['/pricing/', 'See package rates']]
   },
   {
     question: 'What do I need to provide for video editing?',
     answer:
-      'You need to provide your video script and voice-over audio, along with any specific project requirements.'
+      'Send the latest script and voice-over audio, plus any reference videos and visuals that must appear in the edit.',
+    links: [['/youtube-video-editing-brief/', 'Use the editing brief checklist']]
   },
   {
     question: 'What do I need to provide for complete video production?',
@@ -533,9 +536,9 @@ const FAQ_ITEMS = [
     answer: 'We provide unlimited free revisions on every video.'
   },
   {
-    question: 'Do you provide human voice-over?',
+    question: 'What kind of voice-over is included?',
     answer:
-      'Our complete video production package includes AI-generated voice-over.'
+      'Complete production includes AI-generated narration. For editing-only projects, send your recorded narration with the script.'
   },
   {
     question: 'Can you work with multiple YouTube channels?',
@@ -555,7 +558,8 @@ const FAQ_ITEMS = [
   {
     question: 'Where can I see your previous work?',
     answer:
-      'Explore our Portfolio section or visit our Google Drive project library.'
+      'You can watch documentary, explainer and archive-led work in our portfolio. Tell us which sample matches the style you want.',
+    links: [['/portfolio/#documentary-samples', 'Watch documentary editing samples']]
   },
   {
     question: 'What payment methods do you accept?',
@@ -914,7 +918,7 @@ const PortfolioModal = ({ project, onClose, onSelectQuote }) => {
  * and custom-domain hosting without requiring server-side rewrite rules.
  */
 const PricingPage = () => {
-  const [service, setService] = useState('Complete Video Production');
+  const [service, setService] = useState(() => prefersEditingPackage() ? 'Professional Video Editing' : 'Complete Video Production');
   const [duration, setDuration] = useState('20');
   const [quantity, setQuantity] = useState('1');
   const [requirements, setRequirements] = useState('');
@@ -936,14 +940,12 @@ const PricingPage = () => {
   ].join('\n');
   const navItems = [
     ['Home', '/'], ['About', '/about/'], ['Services', '/services/'],
-    ['Portfolio', '/#portfolio'], ['Pricing', '/pricing/'],
+    ['Portfolio', '/portfolio/'], ['Pricing', '/pricing/'],
     ['Team', '/team/'], ['Contact', '/contact/']
   ];
 
   useEffect(() => {
-    document.title = 'YouTube Video Editing Pricing per Minute | Learnify';
     window.scrollTo({ top: 0, behavior: 'instant' });
-    return () => { document.title = 'Learnify | Professional YouTube Video Editing & Production Agency'; };
   }, []);
 
   return (
@@ -975,7 +977,7 @@ const PricingPage = () => {
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-3xl text-center">
               <span className="inline-flex rounded-full border border-orange-200 bg-orange-50 px-4 py-2 text-xs font-bold uppercase tracking-widest text-[#A64B00]">Transparent Per-Minute Rates</span>
-              <h1 className="mt-5 text-3xl font-extrabold tracking-tight text-[#121212] sm:text-5xl">Simple, Transparent &amp; <span className="text-[#A64B00]">Affordable Pricing</span></h1>
+              <h1 className="mt-5 text-3xl font-extrabold tracking-tight text-[#121212] sm:text-5xl">YouTube Video Editing <span className="text-[#A64B00]">Pricing per Minute</span></h1>
               <p className="mt-4 text-sm leading-relaxed text-[#525252] sm:text-base">Pay according to the final video duration. Choose professional editing or complete video production based on your content requirements.</p>
             </div>
 
@@ -1031,8 +1033,15 @@ const PricingPage = () => {
             </div>
           </div>
         </section>
+        <EditorialSection heading="How to calculate your editing estimate" id="pricing-examples" links={[
+          ['/services/', 'Compare editing and production packages'],
+          ['/contact/', 'Request a quote for your project'],
+          ['/#faq', 'Read delivery and revision questions'],
+        ]}>
+          <p>Multiply the finished runtime by the package’s starting rate, then multiply by the number of videos. A single 15-minute video starts at $15 for editing or $30 for complete production. Three 15-minute editing projects start at $45 in total.</p>
+          <p>All prices are in USD. Include any animation, source footage or deadline requirements when requesting your final quote.</p>
+        </EditorialSection>
       </main>
-      <section className="bg-[#F7F7F7] px-4 py-10 text-[#121212]"><div className="mx-auto max-w-4xl"><h2 className="text-2xl font-bold">Understanding your project estimate</h2><p className="mt-3 leading-relaxed text-[#525252]">The final price depends on the finished video duration, the selected service package and any additional requirements. Use the pricing calculator to estimate your project before submitting an inquiry. If you already have a script and voice-over, choose professional editing. If you need help developing a topic into a finished video, explore complete production.</p><a href="/services/" className="mt-4 inline-block font-bold text-[#994500]">Explore our services</a></div></section>
       <footer className="border-t border-[#FF8500]/25 bg-[#121212] py-8 text-center text-xs text-[#A3A3A3]"><p>© {new Date().getFullYear()} Learnify. All Rights Reserved.</p><p className="mt-2">Professional Video Production &amp; Editing Agency</p></footer>
     </div>
   );
@@ -1048,7 +1057,6 @@ const PortfolioPage = () => {
   }, [portfolioFilter]);
 
   useEffect(() => {
-    document.title = 'Portfolio & Channel Showcase | Learnify';
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, []);
 
@@ -1081,7 +1089,7 @@ const PortfolioPage = () => {
                   Portfolio &amp; Channel Showcase
                 </span>
                 <h1 className="mt-5 max-w-3xl text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
-                  Our Work <span className="text-[#FF8500]">Speaks for Itself</span>
+                  YouTube &amp; Documentary <span className="text-[#FF8500]">Editing Portfolio</span>
                 </h1>
                 <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#A3A3A3] sm:text-base">
                   Explore selected video editing and production projects across YouTube and
@@ -1245,6 +1253,15 @@ const PortfolioPage = () => {
             </div>
           </div>
         </section>
+        <EditorialSection heading="Documentary and explainer editing samples" id="documentary-samples" links={[
+          ['https://www.youtube.com/watch?v=sTq0ylHy6jQ', 'Watch the Beyond Discovery automotive example'],
+          ['https://www.youtube.com/watch?v=xKUCyTu4za8', 'Watch the Vintage Discovery royal history example'],
+          ['/documentary-video-editing/', 'Explore documentary editing'],
+          ['/contact/?service=editing', 'Request a quote for a similar edit'],
+        ]}>
+          <p>Beyond Discovery is previous client work. Watch the automotive example for how narration and visual cuts introduce a technical topic. The Vintage Discovery sample shows how imagery and music shape the tone of a royal history story.</p>
+          <p>If you want a similar edit, include the example and a timestamp that shows the style you want us to use.</p>
+        </EditorialSection>
         <div className="bg-[#121212] px-4 pb-16 text-center">
           <a href="/" className="group inline-flex min-h-[56px] items-center gap-3 rounded-2xl border border-[#39332D] bg-gradient-to-r from-[#24201C] to-[#121212] px-7 py-3.5 text-sm font-bold text-white shadow-lg transition hover:-translate-y-1 hover:border-[#FF8500] hover:shadow-[0_14px_34px_rgba(255,133,0,0.22)] focus:outline-none focus:ring-2 focus:ring-[#FF8500]">
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FF8500] text-[#121212]"><ArrowRight className="h-4 w-4 rotate-180" /></span>
@@ -1263,7 +1280,6 @@ const PortfolioPage = () => {
 
 const ServicesPage = () => {
   useEffect(() => {
-    document.title = 'Video Editing & Production Packages | Learnify';
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, []);
 
@@ -1384,9 +1400,8 @@ const ServicesPage = () => {
 
                   {/* Package CTA Actions */}
                   <div className="mt-8 flex flex-col gap-2.5 border-t border-[#E5E5E5] pt-6 xl:flex-row">
-                    <button
-                      type="button"
-                      onClick={() => { window.location.assign('/pricing/'); }}
+                    <a
+                      href={pkg.id === 'editing' ? '/pricing/?service=editing' : '/pricing/'}
                       className={`group inline-flex min-h-[54px] flex-1 items-center justify-center gap-2 rounded-2xl border border-[#FF8500]/40 px-4 py-3 text-sm font-bold shadow-lg transition-all duration-300 motion-safe:hover:-translate-y-1 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#FF8500] ${
                         pkg.highlighted
                           ? 'bg-gradient-to-r from-[#FF8500] to-[#FFB347] text-[#121212] hover:shadow-orange-300/60'
@@ -1396,7 +1411,7 @@ const ServicesPage = () => {
                       {pkg.highlighted ? <Sparkles className="h-4 w-4 shrink-0"/> : <Film className="h-4 w-4 shrink-0 text-[#FF8500]"/>}
                       <span>{pkg.ctaText}</span>
                       <ArrowRight className="h-4 w-4 shrink-0 transition-transform motion-safe:group-hover:translate-x-1" />
-                    </button>
+                    </a>
 
                     <a
                       href={buildWhatsAppLink(
@@ -1420,9 +1435,14 @@ const ServicesPage = () => {
           <div className="mx-auto max-w-4xl">
             <h2 id="service-types" className="font-heading text-2xl font-bold">Choose a service for your channel</h2>
             <ServiceLinks />
+            <div className="mt-7">
+              <h3 className="font-heading text-lg font-bold">Prepare your production brief</h3>
+              <GuideLinks />
+            </div>
             <div id="motion-graphics" className="mt-7 scroll-mt-28">
               <h3 className="font-heading text-lg font-bold">Motion graphics and animation</h3>
-              <p className="mt-2 text-[#525252]">Tell us if your video needs animated titles, timelines or other explanatory graphics. Motion graphics and animation can be included in complete production according to the project brief.</p>
+              <p className="mt-2 text-[#525252]">For animated titles, timelines, diagrams or lower thirds, send your brand assets, the text or data to show and an example of the motion you want. We discuss the required graphics when confirming the production scope.</p>
+              <EditorialLinks links={[['/complete-video-production/', 'See complete production inclusions'], ['/pricing/', 'Estimate your project cost']]} />
             </div>
           </div>
         </section>
@@ -1447,7 +1467,6 @@ const TeamPage = () => {
   };
 
   useEffect(() => {
-    document.title = 'Our Creative Team | Learnify';
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, []);
 
@@ -1549,8 +1568,15 @@ const TeamPage = () => {
         <div className="bg-[#F7F7F7] px-4 pb-16 text-center">
           <a href="/" className="group inline-flex min-h-[56px] items-center gap-3 rounded-2xl border border-[#39332D] bg-gradient-to-r from-[#24201C] to-[#121212] px-7 py-3.5 text-sm font-bold text-white shadow-lg transition hover:-translate-y-1 hover:border-[#FF8500] hover:shadow-[0_14px_34px_rgba(255,133,0,0.22)] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"><span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FF8500] text-[#121212]"><ArrowRight className="h-4 w-4 rotate-180" /></span>Back to Learnify Home</a>
         </div>
+        <EditorialSection heading="How the editing team handles your brief" links={[
+          ['/about/', 'About Learnify and the founder'],
+          ['/portfolio/#documentary-samples', 'Watch examples of our editing'],
+          ['/youtube-video-editing-brief/', 'Prepare a brief for the team'],
+        ]}>
+          <p>Founder Md Shiam Ahmed works with senior and video editors across Learnify’s editing and production projects. Before editing, share the audience, target length and reference episode so the team can use the same notes throughout the cut and review.</p>
+          <p>When reviewing a draft, send consolidated feedback with timestamps. For a recurring series, list any graphic, font or narration choices that should stay consistent from episode to episode.</p>
+        </EditorialSection>
       </main>
-      <section className="bg-[#F7F7F7] px-4 py-10 text-[#121212]"><div className="mx-auto max-w-4xl"><h2 className="text-2xl font-bold">How our creative team works</h2><p className="mt-3 leading-relaxed text-[#525252]">Our five-member team supports video editing and production projects through a coordinated workflow. Project requirements guide the editing approach, visual selection and storytelling. Share your channel references, target audience and feedback so the team can align the finished video with your goals. Explore our portfolio to see examples of our work and contact us to discuss your next project.</p><p className="mt-3 leading-relaxed text-[#525252]">Before editing begins, share your audience, preferred pacing, visual references and any assets that must appear in the video. During review, timestamped feedback helps identify specific changes. For recurring channel projects, discuss your publishing schedule and expected project volume with the team. A consistent brief helps editors maintain a recognizable style across episodes. You can review examples in our portfolio and compare our service packages before discussing a project. Clear communication about narration, graphics, music and delivery requirements helps everyone understand the intended result.</p><a href="/services/" className="mt-4 inline-block font-bold text-[#994500]">Explore our services</a></div></section>
       <footer className="border-t border-[#FF8500]/25 bg-[#121212] py-8 text-center text-xs text-[#A3A3A3]"><p>© {new Date().getFullYear()} Learnify. All Rights Reserved.</p><p className="mt-2">Professional Video Production &amp; Editing Agency</p></footer>
     </div>
   );
@@ -1568,7 +1594,6 @@ const InquiryPage = ({
   defaultWhatsAppHref
 }) => {
   useEffect(() => {
-    document.title = 'Project Inquiry | Get a Free Quote | Learnify';
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, []);
 
@@ -1598,8 +1623,8 @@ const InquiryPage = ({
       <main id="main-content">
         <div className="bg-[#121212] px-4 py-12 text-center text-white sm:py-16">
           <span className="inline-flex rounded-full border border-[#FF8500]/30 bg-[#FF8500]/10 px-4 py-2 text-xs font-bold uppercase tracking-widest text-[#FF8500]">Start a Conversation</span>
-          <h1 className="mt-5 text-4xl font-extrabold tracking-tight sm:text-6xl">Project <span className="text-[#FF8500]">Inquiry</span></h1>
-          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#D4D4D4] sm:text-base">Tell us about your video project. Share your requirements and request a quote from the Learnify team.</p>
+          <h1 className="mt-5 text-4xl font-extrabold tracking-tight sm:text-6xl">Request a Video Editing <span className="text-[#FF8500]">Quote</span></h1>
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#D4D4D4] sm:text-base">Request editing or complete YouTube production. Share your target runtime, project format and delivery date so we can quote the scope.</p>
         </div>
         <section id="contact" className="relative overflow-hidden bg-gradient-to-br from-[#F7F7F7] via-white to-[#FFF3E5] py-16 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -1935,7 +1960,7 @@ const InquiryPage = ({
                         value={formData.projectDescription}
                         onChange={(e) => handleFormChange('projectDescription', e.target.value)}
                         aria-invalid={Boolean(formErrors.projectDescription)}
-                        placeholder="Share your video topic, style preferences, script/voice-over status, or ongoing channel needs..."
+                        placeholder="Example: 15-minute history documentary, script and narration ready. Reference episode and target delivery date included."
                         className="mt-1.5 w-full rounded-xl border border-[#D4D4D4] bg-[#FAFAFA] px-4 py-2.5 text-sm text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
                       />
                       {formErrors.projectDescription && (
@@ -1979,8 +2004,15 @@ const InquiryPage = ({
         <div className="bg-[#F7F7F7] px-4 pb-16 text-center">
           <a href="/" className="group inline-flex min-h-[56px] items-center gap-3 rounded-2xl border border-[#39332D] bg-gradient-to-r from-[#24201C] to-[#121212] px-7 py-3.5 text-sm font-bold text-white shadow-lg transition hover:-translate-y-1 hover:border-[#FF8500] hover:shadow-[0_14px_34px_rgba(255,133,0,0.22)] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"><span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FF8500] text-[#121212]"><ArrowRight className="h-4 w-4 rotate-180" /></span>Back to Learnify Home</a>
         </div>
+        <EditorialSection heading="What to include in your quote request" links={[
+          ['/services/', 'Compare editing and production packages'],
+          ['/pricing/', 'Calculate a starting estimate'],
+        ]}>
+          <p>Include the topic, finished runtime, number of videos and target delivery date. Add a reference link and explain what you like about it. If you already have a script and narration, say they are ready. For a series, include your upload schedule.</p>
+          <p>If you share a file or folder link, check that it can be viewed and include only the materials the team needs for the project.</p>
+          <GuideLinks />
+        </EditorialSection>
       </main>
-      <section className="bg-[#F7F7F7] px-4 py-10 text-[#121212]"><div className="mx-auto max-w-4xl"><h2 className="text-2xl font-bold">Prepare your project brief</h2><p className="mt-3 leading-relaxed text-[#525252]">Include your intended video length, topic, preferred editing style and delivery requirements. If available, share your channel URL, script, voice-over and examples of videos you like. These details help us understand your project and prepare a relevant quote. You can also contact Learnify by email if you need to discuss requirements before submitting the form.</p><p className="mt-3 leading-relaxed text-[#525252]">For ongoing channel work, include your expected publishing frequency and the number of videos you need. If your source files are large, provide a folder link with appropriate viewing permissions. Mention any caption requirements, preferred aspect ratio and deadline. Review our pricing page for an initial estimate.</p><a href="/services/" className="mt-4 inline-block font-bold text-[#994500]">Explore our services</a></div></section>
       <footer className="border-t border-[#FF8500]/25 bg-[#121212] py-8 text-center text-xs text-[#A3A3A3]"><p>© {new Date().getFullYear()} Learnify. All Rights Reserved.</p><p className="mt-2">Professional Video Production &amp; Editing Agency</p></footer>
     </div>
   );
@@ -1989,7 +2021,6 @@ const InquiryPage = ({
 
 const AboutPage = () => {
   useEffect(() => {
-    document.title = 'About Learnify | Creative Production Partner';
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, []);
   const nav = [['Home','/'],['About','/about/'],['Services','/services/'],['Portfolio','/portfolio/'],['Pricing','/pricing/'],['Team','/team/'],['Contact','/contact/']];
@@ -2022,8 +2053,8 @@ const AboutPage = () => {
 
                 <div className="mt-6 space-y-4 border-l-2 border-[#FF8500] pl-5 text-sm leading-relaxed text-[#3A3A3A] sm:text-base">
                   <p>
-                    Established on July 23, 2023, Learnify is a professional video production and
-                    editing agency based in Narayanganj, Bangladesh.
+                    Learnify is a YouTube video editing and production team based in Narayanganj,
+                    Bangladesh. We operate as Learnify Computer Center.
                   </p>
                   <p>
                     Founded by Md Shiam Ahmed, a video editor with five years of professional
@@ -2047,7 +2078,7 @@ const AboutPage = () => {
                 </div>
 
                 <div className="mt-8 grid grid-cols-3 gap-2 sm:gap-4">
-                  {[["2023","Established"],["5","Team members"],["5 years","Founder experience"]].map(([value,label]) => (<div key={label} className="min-w-0 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-3 sm:p-5"><p className="font-heading text-xl font-extrabold text-[#A64B00] sm:text-3xl">{value}</p><p className="mt-1 text-xs font-medium text-[#525252]">{label}</p></div>))}
+                  {[["Narayanganj","Based in Bangladesh"],["5","Team members"],["5 years","Founder experience"]].map(([value,label]) => (<div key={label} className="min-w-0 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-3 sm:p-5"><p className="font-heading text-xl font-extrabold text-[#A64B00] sm:text-3xl">{value}</p><p className="mt-1 text-xs font-medium text-[#525252]">{label}</p></div>))}
                 </div>
                 <div className="mt-8 flex flex-wrap items-center gap-3">
                   <button
@@ -2122,8 +2153,14 @@ const AboutPage = () => {
           </div>
         </section>
         <div className="bg-[#F7F7F7] px-4 pb-16 text-center"><a href="/" className="group inline-flex min-h-[56px] items-center gap-3 rounded-2xl border border-[#39332D] bg-gradient-to-r from-[#24201C] to-[#121212] px-7 py-3.5 text-sm font-bold text-white shadow-lg transition hover:-translate-y-1 hover:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"><span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FF8500] text-[#121212]"><ArrowRight className="h-4 w-4 rotate-180" /></span>Back to Learnify Home</a></div>
+        <EditorialSection heading="Meet the people behind your edit" links={[
+          ['/team/', 'Meet the Learnify editing team'],
+          ['/portfolio/#documentary-samples', 'Watch selected documentary editing samples'],
+          ['/contact/', 'Discuss your project with Learnify'],
+        ]}>
+          <p>Learnify Computer Center is the registered business behind the Learnify brand. Md Shiam Ahmed leads the five-member team in Narayanganj. Our portfolio identifies the channel and format so you can see the story pacing, visual choices and sound before you commission an edit.</p>
+        </EditorialSection>
       </main>
-      <section className="bg-[#F7F7F7] px-4 py-10 text-[#121212]"><div className="mx-auto max-w-4xl"><h2 className="text-2xl font-bold">A creative partner for your channel</h2><p className="mt-3 leading-relaxed text-[#525252]">Learnify focuses on professional video editing and complete video production for creators. Our workflow brings together storytelling, relevant visuals, sound and motion graphics according to the project brief. Whether you need editing support or a complete production package, explore our services, review our portfolio and discuss your requirements with our team before starting.</p><a href="/services/" className="mt-4 inline-block font-bold text-[#994500]">Explore our services</a></div></section>
       <footer className="border-t border-[#FF8500]/25 bg-[#121212] py-8 text-center text-xs text-[#A3A3A3]"><p>© {new Date().getFullYear()} Learnify. All Rights Reserved.</p><p className="mt-2">Professional Video Production &amp; Editing Agency</p></footer>
     </div>
   );
@@ -2137,6 +2174,7 @@ const AboutPage = () => {
 export default function App({ initialPath = typeof window === 'undefined' ? '/' : window.location.pathname } = {}) {
   const serviceSlug = initialPath.replace(/^\/|\/$/g, '');
   const servicePage = Object.hasOwn(servicePages, serviceSlug) ? servicePages[serviceSlug] : null;
+  const guide = Object.hasOwn(guides, serviceSlug) ? guides[serviceSlug] : null;
   // Navigation & Active Section Tracking
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeNav, setActiveNav] = useState('home');
@@ -2159,24 +2197,10 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
     return () => window.removeEventListener('hashchange', syncRoute);
   }, []);
   useEffect(() => {
-    if (servicePage) {
-      document.title = servicePage.heading + ' | Learnify';
-      return;
-    }
-    document.title = isPricingPage
-      ? 'YouTube Video Editing Pricing per Minute | Learnify'
-      : isPortfolioPage
-        ? 'Portfolio & Channel Showcase | Learnify'
-          : isServicesPage
-            ? 'Video Editing & Production Packages | Learnify'
-            : isTeamPage
-              ? 'Our Creative Team | Learnify'
-              : isInquiryPage
-                ? 'Project Inquiry | Get a Free Quote | Learnify'
-                : isAboutPage
-                  ? 'About Learnify | Creative Production Partner'
-                  : 'Learnify | Professional YouTube Video Editing & Production Agency';
-  }, [isPricingPage, isPortfolioPage, isServicesPage, isTeamPage, isInquiryPage, isAboutPage, servicePage]);
+    const path = serviceSlug ? routePath(serviceSlug) : '/';
+    const metadata = Object.hasOwn(pageMetadata, path) ? pageMetadata[path] : pageMetadata['/'];
+    document.title = metadata.title;
+  }, [serviceSlug]);
 
   // Portfolio Filter & Modal State
   const [portfolioFilter, setPortfolioFilter] = useState('All Projects');
@@ -2192,16 +2216,13 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
   const [calcVideos, setCalcVideos] = useState('1');
   const [calcRequirements, setCalcRequirements] = useState('');
 
-  // FAQ Accordion State (first item open by default for immediate clarity)
-  const [openFaqIndex, setOpenFaqIndex] = useState(0);
-
   // Quote Request Form State
   const [formData, setFormData] = useState(() => ({
     fullName: '',
     email: '',
     channelName: '',
     channelUrl: '',
-    servicePackage: typeof window !== 'undefined' && isInquiryPage && new URLSearchParams(window.location.search).get('service') === 'editing'
+    servicePackage: isInquiryPage && prefersEditingPackage()
       ? 'Professional Video Editing'
       : 'Complete Video Production',
     duration: '20',
@@ -2510,6 +2531,9 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
     'Hello Learnify! I am interested in your video editing and production services. I would like to discuss a project.'
   );
 
+  if (guide) {
+    return <GuidePage guide={guide} logo={<LearnifyLogo variant="light" className="h-7 w-auto" />} analytics={<AnalyticsPreferences />} />;
+  }
   if (servicePage) {
     return <ServiceLandingPage page={servicePage} logo={<LearnifyLogo variant="light" className="h-7 w-auto" />} analytics={<AnalyticsPreferences />} />;
   }
@@ -2703,25 +2727,23 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
                 </div>
 
                 <h1 className="mt-5 text-[2.5rem] font-extrabold leading-[1.04] tracking-tight text-white sm:text-6xl lg:text-[4.25rem]">
-                  Your Vision.
-                  <br />
-                  Our Editing.
-                  <br />
-                  <span className="text-[#FF8500]">Powerful Stories.</span>
+                  YouTube Video Editing
+                  <br className="hidden sm:block" />
+                  <span className="text-[#FF8500]"> &amp; Production</span>
                 </h1>
 
                 <p className="mt-4 text-base font-semibold text-[#E5E5E5] sm:text-lg">
-                  Professional YouTube Video Production That Brings Your Ideas to Life.
+                  Your Vision. Our Editing.
                 </p>
 
                 <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#A3A3A3] sm:text-base">
-                  Learnify is a dedicated five-member video production and editing agency helping
-                  YouTube creators and digital media businesses transform ideas, scripts, and
-                  voice-overs into engaging, professionally edited videos.
+                  Work with a five-member team in Bangladesh for long-form YouTube edits, documentaries
+                  and faceless videos. Send your script and narration for editing, or share a topic for
+                  complete production.
                 </p>
                 <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#A3A3A3] sm:text-base">
-                  From professional editing to complete video production, we make your content
-                  creation process simpler, faster, and more affordable.
+                  <a href="/youtube-video-editing/" className="font-semibold text-[#FFAA45] underline">Editing starts at $1 per finished minute</a>.
+                  {' '}<a href="/complete-video-production/" className="font-semibold text-[#FFAA45] underline">Complete production starts at $2</a>.
                 </p>
 
                 {/* Primary & Secondary CTAs */}
@@ -2750,7 +2772,7 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
                   }
                 `}</style>
                 <div className="mt-10 grid grid-cols-2 gap-3 border-t border-[#383838] pt-7 sm:grid-cols-4">
-                  {[['Established','2023','Since'],['Founder Experience','5','Years'],['Creative Team','5','Members'],['Transparent Rate','$1','/Min']].map(([label,value,unit],index) => (
+                  {[['Based in','BD','Bangladesh'],['Founder Experience','5','Years'],['Creative Team','5','Members'],['Transparent Rate','$1','/Min']].map(([label,value,unit],index) => (
                     <div key={label} style={{animationDelay: `${index * 140}ms`}} className="learnify-hero-stat group relative overflow-hidden rounded-2xl border border-[#FF8500]/25 bg-gradient-to-br from-[#302419] to-[#171717] p-3.5 transition-colors hover:border-[#FF8500]">
                       <span aria-hidden="true" className="learnify-hero-stat-shine pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/10 to-transparent" style={{animationDelay: `${index * 450}ms`}} />
                       <span aria-hidden="true" className="mb-3 block h-1 w-7 rounded-full bg-[#FF8500] transition-all group-hover:w-12" />
@@ -2820,7 +2842,7 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
               </div>
               <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {[
-                  [Calendar, '2023', 'Established', 'Founded on July 23, 2023 in Narayanganj, Bangladesh.'],
+                  [MapPin, 'BD', 'Based in Bangladesh', 'Our production team works from Narayanganj, Bangladesh.'],
                   [Award, '5 Years', 'Founder Experience', 'Led by founder Md Shiam Ahmed with hands-on post-production expertise.'],
                   [Users, '5', 'Team Members', 'A dedicated five-member creative team including the founder.'],
                   [Film, 'Up to 3', 'Projects Per Day', 'Reported daily production capacity depending on project requirements.'],
@@ -2860,8 +2882,8 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
 
                 <div className="mt-6 space-y-4 border-l-2 border-[#FF8500] pl-5 text-sm leading-relaxed text-[#3A3A3A] sm:text-base">
                   <p>
-                    Established on July 23, 2023, Learnify is a professional video production and
-                    editing agency based in Narayanganj, Bangladesh.
+                    Learnify is a YouTube video editing and production team based in Narayanganj,
+                    Bangladesh. We operate as Learnify Computer Center.
                   </p>
                   <p>
                     Founded by Md Shiam Ahmed, a video editor with five years of professional
@@ -2885,7 +2907,7 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
                 </div>
 
                 <div className="mt-8 grid grid-cols-3 gap-2 sm:gap-4">
-                  {[["2023","Established"],["5","Team members"],["5 years","Founder experience"]].map(([value,label]) => (<div key={label} className="min-w-0 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-3 sm:p-5"><p className="font-heading text-xl font-extrabold text-[#A64B00] sm:text-3xl">{value}</p><p className="mt-1 text-xs font-medium text-[#525252]">{label}</p></div>))}
+                  {[["Narayanganj","Based in Bangladesh"],["5","Team members"],["5 years","Founder experience"]].map(([value,label]) => (<div key={label} className="min-w-0 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-3 sm:p-5"><p className="font-heading text-xl font-extrabold text-[#A64B00] sm:text-3xl">{value}</p><p className="mt-1 text-xs font-medium text-[#525252]">{label}</p></div>))}
                 </div>
                 <div className="mt-8 flex flex-wrap items-center gap-3">
                   <button
@@ -3053,9 +3075,8 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
 
                   {/* Package CTA Actions */}
                   <div className="mt-8 flex flex-col gap-2.5 border-t border-[#E5E5E5] pt-6 xl:flex-row">
-                    <button
-                      type="button"
-                      onClick={() => { window.location.assign('/pricing/'); }}
+                    <a
+                      href={pkg.id === 'editing' ? '/pricing/?service=editing' : '/pricing/'}
                       className={`group inline-flex min-h-[54px] flex-1 items-center justify-center gap-2 rounded-2xl border border-[#FF8500]/40 px-4 py-3 text-sm font-bold shadow-lg transition-all duration-300 motion-safe:hover:-translate-y-1 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#FF8500] ${
                         pkg.highlighted
                           ? 'bg-gradient-to-r from-[#FF8500] to-[#FFB347] text-[#121212] hover:shadow-orange-300/60'
@@ -3065,7 +3086,7 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
                       {pkg.highlighted ? <Sparkles className="h-4 w-4 shrink-0"/> : <Film className="h-4 w-4 shrink-0 text-[#FF8500]"/>}
                       <span>{pkg.ctaText}</span>
                       <ArrowRight className="h-4 w-4 shrink-0 transition-transform motion-safe:group-hover:translate-x-1" />
-                    </button>
+                    </a>
 
                     <a
                       href={buildWhatsAppLink(
@@ -3652,7 +3673,7 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
                 </button>
               </div>
               <div className="grid gap-4 sm:grid-cols-3">
-                {[[ShieldCheck, '2023', 'Established in 2023', 'A dedicated video editing agency based in Bangladesh.'], [Users, '05', 'Five-person editing team', 'Collaborate with our founder and editing specialists.'], [MessageSquare, 'Direct', 'Direct communication', 'Discuss your scope, pricing and delivery expectations before starting.']].map(([Icon, metric, title, copy]) => (
+                {[[ShieldCheck, 'Licensed', 'Registered business', 'Learnify operates as Learnify Computer Center.'], [Users, '05', 'Five-person editing team', 'Collaborate with our founder and editing specialists.'], [MessageSquare, 'Direct', 'Direct communication', 'Discuss your scope, pricing and delivery expectations before starting.']].map(([Icon, metric, title, copy]) => (
                   <article key={title} className="group flex min-w-0 flex-col rounded-2xl border border-white/10 bg-gradient-to-br from-[#252525] to-[#191919] p-5 transition-colors hover:border-[#FF8500]/70">
                     <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#FF8500]/30 bg-[#FF8500]/10"><Icon className="h-5 w-5 text-[#FF8500]" aria-hidden="true" /></div>
                     <div aria-hidden="true" className="mt-5 text-3xl font-extrabold tracking-tight text-[#FF8500]">{metric}</div>
@@ -3779,7 +3800,7 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
                   <h2 className="mt-6 text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">A Professional Business <span className="text-[#FF8500]">You Can Trust</span></h2>
                   <p className="mt-5 text-sm leading-relaxed text-[#D4D4D4] sm:text-base">Learnify operates as a trade-licensed video editing business in Bangladesh, registered under <strong className="text-white">Learnify Computer Center</strong>.</p>
                   <div className="mt-7 grid gap-3 sm:grid-cols-2">
-                    {[['Trade-Licensed Business','Business registration',ShieldCheck],['Established in 2023','Agency history',CheckCircle2],['Narayanganj, Bangladesh','Business location',MapPin],['Professional Creative Team','Production expertise',CheckCircle2],['Direct Business Communication','Client support',MessageSquare]].map(([credential, detail, Icon], index) => <div key={credential} className={`group flex items-center gap-3 rounded-2xl border border-white/10 bg-gradient-to-br from-white/10 to-white/[0.02] p-3 transition-all duration-300 hover:border-[#FF8500]/60 hover:bg-[#FF8500]/10 motion-safe:hover:-translate-y-0.5 ${index === 4 ? 'sm:col-span-2' : ''}`}><span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#FF8500]/25 bg-[#FF8500]/10 text-[#FFAA45]"><Icon className="h-5 w-5" /></span><span className="min-w-0"><span className="block text-[10px] font-bold uppercase tracking-wider text-[#FFAA45]">{detail}</span><span className="block text-sm font-semibold">{credential}</span></span></div>)}
+                    {[['Trade-Licensed Business','Business registration',ShieldCheck],['Narayanganj, Bangladesh','Business location',MapPin],['Professional Creative Team','Production expertise',CheckCircle2],['Direct Business Communication','Client support',MessageSquare]].map(([credential, detail, Icon], index) => <div key={credential} className={`group flex items-center gap-3 rounded-2xl border border-white/10 bg-gradient-to-br from-white/10 to-white/[0.02] p-3 transition-all duration-300 hover:border-[#FF8500]/60 hover:bg-[#FF8500]/10 motion-safe:hover:-translate-y-0.5 ${index === 4 ? 'sm:col-span-2' : ''}`}><span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#FF8500]/25 bg-[#FF8500]/10 text-[#FFAA45]"><Icon className="h-5 w-5" /></span><span className="min-w-0"><span className="block text-[10px] font-bold uppercase tracking-wider text-[#FFAA45]">{detail}</span><span className="block text-sm font-semibold">{credential}</span></span></div>)}
                   </div>
                 </div>
                 <div className="relative flex min-w-0 flex-col justify-center rounded-3xl border border-[#FF8500]/50 bg-gradient-to-br from-[#29231c] via-[#1c1c1c] to-[#151515] p-6 shadow-[0_0_35px_rgba(255,133,0,0.09)] sm:p-8">
@@ -3818,47 +3839,23 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
                 <p className="mt-4 text-sm leading-relaxed text-[#D4D4D4]">Everything you need to know about our services, pricing and production process.</p>
                 <div className="mt-6 grid gap-2">{[[Film,'Services & Production'],[Calculator,'Pricing & Packages'],[Clock,'Delivery & Revisions']].map(([Icon,label]) => <div key={label} className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-3 py-2.5"><Icon aria-hidden="true" className="h-4 w-4 shrink-0 text-[#FFAA45]" /><span className="text-xs font-semibold text-[#E5E5E5]">{label}</span></div>)}</div>
                 <div className="mt-6 rounded-2xl border border-[#FF8500]/25 bg-black/25 p-4"><p className="text-[10px] font-bold uppercase tracking-wider text-[#FFAA45]">Personalized Support</p><p className="mt-2 font-bold">Still have a question?</p><p className="mt-2 text-sm leading-relaxed text-[#D4D4D4]">Let’s discuss your next video project.</p>
-                <a href="#contact" className="group relative mt-4 flex min-h-[56px] w-full items-center gap-3 overflow-hidden rounded-xl border border-[#FF8500]/70 bg-gradient-to-r from-[#FFB347] to-[#FF8500] p-3 text-left text-[#121212] shadow-[0_0_20px_rgba(255,133,0,0.2)] transition-all duration-300 hover:shadow-[0_0_26px_rgba(255,133,0,0.4)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFAA45] motion-safe:hover:-translate-y-0.5"><span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-1/3 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:translate-x-[400%]" /><span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#181818] text-[#FFAA45]"><MessageSquare aria-hidden="true" className="h-5 w-5" /></span><span className="relative min-w-0 flex-1"><span className="block text-[10px] font-bold uppercase tracking-wider">Project Assistance</span><span className="block text-sm font-extrabold">Contact Our Team</span></span><ArrowUpRight aria-hidden="true" className="relative h-4 w-4 shrink-0 motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" /></a></div>
+                <a href="/contact/" className="group relative mt-4 flex min-h-[56px] w-full items-center gap-3 overflow-hidden rounded-xl border border-[#FF8500]/70 bg-gradient-to-r from-[#FFB347] to-[#FF8500] p-3 text-left text-[#121212] shadow-[0_0_20px_rgba(255,133,0,0.2)] transition-all duration-300 hover:shadow-[0_0_26px_rgba(255,133,0,0.4)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFAA45] motion-safe:hover:-translate-y-0.5"><span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-1/3 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:translate-x-[400%]" /><span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#181818] text-[#FFAA45]"><MessageSquare aria-hidden="true" className="h-5 w-5" /></span><span className="relative min-w-0 flex-1"><span className="block text-[10px] font-bold uppercase tracking-wider">Project Assistance</span><span className="block text-sm font-extrabold">Contact Our Team</span></span><ArrowUpRight aria-hidden="true" className="relative h-4 w-4 shrink-0 motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" /></a></div>
               </div>
             </div>
 
             <div className="min-w-0 space-y-3 lg:col-span-8">
-              {FAQ_ITEMS.map((faq, idx) => {
-                const isOpen = openFaqIndex === idx;
-                const buttonId = `faq-trigger-${idx}`;
-                const panelId = `faq-panel-${idx}`;
-                return (
-                  <div key={faq.question} className={`overflow-hidden rounded-2xl border bg-white transition-colors ${isOpen ? "border-[#FF8500] shadow-md" : "border-[#E5E5E5] hover:border-[#FF8500]/60"}`}>
-                    <h3>
-                      <button
-                        id={buttonId}
-                        type="button"
-                        aria-expanded={isOpen}
-                        aria-controls={panelId}
-                        onClick={() => setOpenFaqIndex(isOpen ? -1 : idx)}
-                        className="flex min-h-[56px] w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-bold text-[#121212] transition hover:bg-[#F7F7F7] focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[#FF8500] sm:px-6 sm:text-base"
-                      >
-                        <span className="flex min-w-0 items-center gap-3"><span aria-hidden="true" className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-xs font-bold ${isOpen ? "bg-[#FF8500] text-[#121212]" : "bg-[#FFF0DD] text-[#995000]"}`}>{String(idx + 1).padStart(2, "0")}</span><span>{faq.question}</span></span>
-                        <ChevronDown
-                          className={`h-5 w-5 shrink-0 text-[#D96B00] transition-transform duration-200 ${
-                            isOpen ? 'rotate-180' : ''
-                          }`}
-                        />
-                      </button>
-                    </h3>
-                    {isOpen && (
-                      <div
-                        id={panelId}
-                        role="region"
-                        aria-labelledby={buttonId}
-                        className="border-t border-[#F0E5D8] bg-[#FFFAF4] px-5 py-5 text-sm leading-relaxed text-[#404040] sm:px-6"
-                      >
-                        {faq.answer}
-                      </div>
-                    )}
+              {FAQ_ITEMS.map((faq, idx) => (
+                <details key={faq.question} name="learnify-faq" open={idx === 0 ? true : undefined} className="group overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white open:border-[#FF8500]">
+                  <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left font-bold text-[#121212] hover:bg-[#F7F7F7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#FF8500] sm:px-6">
+                    <span>{faq.question}</span>
+                    <ChevronDown aria-hidden="true" className="h-5 w-5 shrink-0 text-[#D96B00] group-open:rotate-180" />
+                  </summary>
+                  <div className="border-t border-[#F0E5D8] bg-[#FFFAF4] px-5 py-4 text-sm leading-relaxed text-[#404040] sm:px-6">
+                    <p>{faq.answer}</p>
+                    {faq.links && <EditorialLinks links={faq.links} />}
                   </div>
-                );
-              })}
+                </details>
+              ))}
             </div>
             </div>
           </div>
@@ -4201,7 +4198,7 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
                         value={formData.projectDescription}
                         onChange={(e) => handleFormChange('projectDescription', e.target.value)}
                         aria-invalid={Boolean(formErrors.projectDescription)}
-                        placeholder="Share your video topic, style preferences, script/voice-over status, or ongoing channel needs..."
+                        placeholder="Example: 15-minute history documentary, script and narration ready. Reference episode and target delivery date included."
                         className="mt-1.5 w-full rounded-xl border border-[#D4D4D4] bg-[#FAFAFA] px-4 py-2.5 text-sm text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
                       />
                       {formErrors.projectDescription && (
@@ -4318,7 +4315,7 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
               </p>
               <p className="mt-1 text-sm font-semibold text-[#FF8500]">{SITE_CONFIG.tagline}</p>
               <p className="mt-3 text-xs leading-relaxed text-[#A3A3A3]">
-                Registered Business: {SITE_CONFIG.registeredName} • Established July 23, 2023.
+                Registered business: {SITE_CONFIG.registeredName}.
               </p>
             </div>
 
@@ -4437,7 +4434,7 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
                   </a>
                 </li>
               </ul></div></details>
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#FF8500]/25 bg-[#FF8500]/5 p-5"><div><p className="text-xs font-semibold uppercase tracking-widest text-[#FFAA45]">Learnify Computer Center</p><p className="mt-1 text-sm text-[#D4D4D4]">Trade-licensed business · Established 2023</p></div><button type="button" onClick={() => scrollToSection('home')} className="group relative isolate inline-flex min-h-[52px] w-full items-center gap-3 overflow-hidden rounded-xl border border-[#FF8500]/60 bg-gradient-to-br from-[#302012] via-[#1C1C1C] to-[#121212] px-3 py-2 text-white shadow-[0_4px_18px_rgba(255,133,0,0.12)] transition-all duration-300 hover:border-[#FFAA44] hover:shadow-[0_6px_24px_rgba(255,133,0,0.3)] motion-safe:hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF8500] sm:w-auto">
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#FF8500]/25 bg-[#FF8500]/5 p-5"><div><p className="text-xs font-semibold uppercase tracking-widest text-[#FFAA45]">Learnify Computer Center</p><p className="mt-1 text-sm text-[#D4D4D4]">Trade-licensed business · Narayanganj, Bangladesh</p></div><button type="button" onClick={() => scrollToSection('home')} className="group relative isolate inline-flex min-h-[52px] w-full items-center gap-3 overflow-hidden rounded-xl border border-[#FF8500]/60 bg-gradient-to-br from-[#302012] via-[#1C1C1C] to-[#121212] px-3 py-2 text-white shadow-[0_4px_18px_rgba(255,133,0,0.12)] transition-all duration-300 hover:border-[#FFAA44] hover:shadow-[0_6px_24px_rgba(255,133,0,0.3)] motion-safe:hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF8500] sm:w-auto">
             <span aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 -translate-x-full bg-gradient-to-r from-transparent via-[#FF8500]/15 to-transparent motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:translate-x-full" />
             <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#FFB34D] to-[#FF8500] text-xl font-bold text-[#121212]"><span className="motion-safe:transition-transform motion-safe:group-hover:-translate-y-1">↑</span></span>
             <span className="flex flex-1 flex-col text-left"><span className="text-[9px] font-bold uppercase tracking-widest text-[#FFAA45]">Quick navigation</span><span className="text-sm font-extrabold">Back to top</span></span>
