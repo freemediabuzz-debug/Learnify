@@ -63,6 +63,12 @@ jobs:
           pdftoppm -f 1 -l 1 -singlefile -scale-to 1800 -jpeg license.pdf public/documents/trade-license
           test -s public/documents/trade-license.jpg
 
+      - name: Render founder CV preview
+        run: |
+          mkdir -p public/documents
+          pdftoppm -f 1 -l 1 -singlefile -scale-to 2200 -png public/Md_Shiam_Ahmed_CV.pdf public/documents/founder-cv
+          test -s public/documents/founder-cv.png
+
       - name: Build website
         run: npm run build
 
