@@ -1030,6 +1030,7 @@ const PricingPage = () => {
           </div>
         </section>
       </main>
+      <section className="bg-[#F7F7F7] px-4 py-10 text-[#121212]"><div className="mx-auto max-w-4xl"><h2 className="text-2xl font-bold">Understanding your project estimate</h2><p className="mt-3 leading-relaxed text-[#525252]">The final price depends on the finished video duration, the selected service package and any additional requirements. Use the pricing calculator to estimate your project before submitting an inquiry. If you already have a script and voice-over, choose professional editing. If you need help developing a topic into a finished video, explore complete production.</p><a href="/services/" className="mt-4 inline-block font-bold text-[#994500]">Explore our services</a></div></section>
       <footer className="border-t border-[#FF8500]/25 bg-[#121212] py-8 text-center text-xs text-[#A3A3A3]"><p>© {new Date().getFullYear()} Learnify. All Rights Reserved.</p><p className="mt-2">Professional Video Production &amp; Editing Agency</p></footer>
     </div>
   );
@@ -1417,6 +1418,7 @@ const ServicesPage = () => {
           <a href="/" className="group inline-flex min-h-[56px] items-center gap-3 rounded-2xl border border-[#39332D] bg-gradient-to-r from-[#24201C] to-[#121212] px-7 py-3.5 text-sm font-bold text-white shadow-lg transition hover:-translate-y-1 hover:border-[#FF8500] hover:shadow-[0_14px_34px_rgba(255,133,0,0.22)] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"><span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FF8500] text-[#121212]"><ArrowRight className="h-4 w-4 rotate-180" /></span>Back to Learnify Home</a>
         </div>
       </main>
+      <section className="bg-[#F7F7F7] px-4 py-10 text-[#121212]"><div className="mx-auto max-w-4xl"><h2 className="text-2xl font-bold">Choose the right production workflow</h2><p className="mt-3 leading-relaxed text-[#525252]">For editing-only projects, share your script, recorded narration and visual references. For complete production, share your topic, intended audience and preferred style. Learnify can help with research, scripting, AI narration, stock visuals, motion graphics and editing as appropriate to the selected package. Discuss specific requirements before production begins.</p><a href="/services/" className="mt-4 inline-block font-bold text-[#994500]">Explore our services</a></div></section>
       <footer className="border-t border-[#FF8500]/25 bg-[#121212] py-8 text-center text-xs text-[#A3A3A3]"><p>© {new Date().getFullYear()} Learnify. All Rights Reserved.</p><p className="mt-2">Professional Video Production &amp; Editing Agency</p></footer>
     </div>
   );
@@ -1537,6 +1539,7 @@ const TeamPage = () => {
           <a href="/" className="group inline-flex min-h-[56px] items-center gap-3 rounded-2xl border border-[#39332D] bg-gradient-to-r from-[#24201C] to-[#121212] px-7 py-3.5 text-sm font-bold text-white shadow-lg transition hover:-translate-y-1 hover:border-[#FF8500] hover:shadow-[0_14px_34px_rgba(255,133,0,0.22)] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"><span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FF8500] text-[#121212]"><ArrowRight className="h-4 w-4 rotate-180" /></span>Back to Learnify Home</a>
         </div>
       </main>
+      <section className="bg-[#F7F7F7] px-4 py-10 text-[#121212]"><div className="mx-auto max-w-4xl"><h2 className="text-2xl font-bold">How our creative team works</h2><p className="mt-3 leading-relaxed text-[#525252]">Our five-member team supports video editing and production projects through a coordinated workflow. Project requirements guide the editing approach, visual selection and storytelling. Share your channel references, target audience and feedback so the team can align the finished video with your goals. Explore our portfolio to see examples of our work and contact us to discuss your next project.</p><a href="/services/" className="mt-4 inline-block font-bold text-[#994500]">Explore our services</a></div></section>
       <footer className="border-t border-[#FF8500]/25 bg-[#121212] py-8 text-center text-xs text-[#A3A3A3]"><p>© {new Date().getFullYear()} Learnify. All Rights Reserved.</p><p className="mt-2">Professional Video Production &amp; Editing Agency</p></footer>
     </div>
   );
@@ -1966,6 +1969,7 @@ const InquiryPage = ({
           <a href="/" className="group inline-flex min-h-[56px] items-center gap-3 rounded-2xl border border-[#39332D] bg-gradient-to-r from-[#24201C] to-[#121212] px-7 py-3.5 text-sm font-bold text-white shadow-lg transition hover:-translate-y-1 hover:border-[#FF8500] hover:shadow-[0_14px_34px_rgba(255,133,0,0.22)] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"><span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FF8500] text-[#121212]"><ArrowRight className="h-4 w-4 rotate-180" /></span>Back to Learnify Home</a>
         </div>
       </main>
+      <section className="bg-[#F7F7F7] px-4 py-10 text-[#121212]"><div className="mx-auto max-w-4xl"><h2 className="text-2xl font-bold">Prepare your project brief</h2><p className="mt-3 leading-relaxed text-[#525252]">Include your intended video length, topic, preferred editing style and delivery requirements. If available, share your channel URL, script, voice-over and examples of videos you like. These details help us understand your project and prepare a relevant quote. You can also contact Learnify by email if you need to discuss requirements before submitting the form.</p><a href="/services/" className="mt-4 inline-block font-bold text-[#994500]">Explore our services</a></div></section>
       <footer className="border-t border-[#FF8500]/25 bg-[#121212] py-8 text-center text-xs text-[#A3A3A3]"><p>© {new Date().getFullYear()} Learnify. All Rights Reserved.</p><p className="mt-2">Professional Video Production &amp; Editing Agency</p></footer>
     </div>
   );
@@ -2108,6 +2112,7 @@ const AboutPage = () => {
         </section>
         <div className="bg-[#F7F7F7] px-4 pb-16 text-center"><a href="/" className="group inline-flex min-h-[56px] items-center gap-3 rounded-2xl border border-[#39332D] bg-gradient-to-r from-[#24201C] to-[#121212] px-7 py-3.5 text-sm font-bold text-white shadow-lg transition hover:-translate-y-1 hover:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"><span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FF8500] text-[#121212]"><ArrowRight className="h-4 w-4 rotate-180" /></span>Back to Learnify Home</a></div>
       </main>
+      <section className="bg-[#F7F7F7] px-4 py-10 text-[#121212]"><div className="mx-auto max-w-4xl"><h2 className="text-2xl font-bold">A creative partner for your channel</h2><p className="mt-3 leading-relaxed text-[#525252]">Learnify focuses on professional video editing and complete video production for creators. Our workflow brings together storytelling, relevant visuals, sound and motion graphics according to the project brief. Whether you need editing support or a complete production package, explore our services, review our portfolio and discuss your requirements with our team before starting.</p><a href="/services/" className="mt-4 inline-block font-bold text-[#994500]">Explore our services</a></div></section>
       <footer className="border-t border-[#FF8500]/25 bg-[#121212] py-8 text-center text-xs text-[#A3A3A3]"><p>© {new Date().getFullYear()} Learnify. All Rights Reserved.</p><p className="mt-2">Professional Video Production &amp; Editing Agency</p></footer>
     </div>
   );
