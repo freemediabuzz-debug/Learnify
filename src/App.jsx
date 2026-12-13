@@ -2075,23 +2075,24 @@ const AboutPage = () => {
                   </p>
                 </div>
 
-                <div className="rounded-3xl border border-[#333333] bg-[#121212] p-6 text-white shadow-lg sm:p-8">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[#FF8500]">
-                    Industry-Standard Editing Software
-                  </p>
-                  <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-                    <div className="flex items-center gap-3 rounded-xl border border-[#333333] bg-[#1E1E1E] p-3">
-                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#2B1F47] font-heading text-xs font-bold text-[#C4A8FF]">
-                        Pr
-                      </span>
-                      <span className="text-sm font-medium text-white">Adobe Premiere Pro</span>
+                <div className="relative overflow-hidden rounded-3xl border border-[#FF8500]/40 bg-gradient-to-br from-[#302218] via-[#171717] to-[#101010] p-5 text-white shadow-xl sm:p-7">
+                  <div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full border border-[#FF8500]/20 bg-[#FF8500]/5" />
+                  <div className="relative">
+                    <p className="text-[10px] font-bold uppercase tracking-widest text-[#FF9B32]">Industry-Standard Editing Software</p>
+                    <h3 className="mt-2 font-heading text-xl font-bold text-white">Our Creative <span className="text-[#FF8500]">Toolkit</span></h3>
+                    <p className="mt-1 text-xs text-[#BDBDBD]">Professional tools. Creative precision.</p>
+                    <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+                      {[{ mark: 'Pr', name: 'Adobe Premiere Pro', detail: 'Editing & storytelling', color: '#C4A8FF', surface: '#2B1F47' }, { mark: 'Ae', name: 'Adobe After Effects', detail: 'Motion graphics & VFX', color: '#AAB5FF', surface: '#1E1E4A' }].map((tool) => (
+                        <div key={tool.mark} className="group rounded-2xl border border-white/10 bg-white/5 p-3 transition-all duration-300 hover:border-[#FF8500]/60 hover:bg-white/10 motion-safe:hover:-translate-y-1">
+                          <div className="flex items-center gap-3">
+                            <span style={{ backgroundColor: tool.surface, color: tool.color, borderColor: tool.color }} className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border font-heading text-lg font-bold shadow-lg">{tool.mark}</span>
+                            <div className="min-w-0"><p className="text-sm font-bold leading-tight text-white">{tool.name}</p><p className="mt-1 text-[10px] leading-relaxed text-[#BDBDBD]">{tool.detail}</p></div>
+                          </div>
+                          <div aria-hidden="true" className="mt-3 h-1 overflow-hidden rounded-full bg-white/10"><div style={{ backgroundColor: tool.color }} className="h-full w-2/3 rounded-full transition-all duration-500 motion-safe:group-hover:w-full" /></div>
+                        </div>
+                      ))}
                     </div>
-                    <div className="flex items-center gap-3 rounded-xl border border-[#333333] bg-[#1E1E1E] p-3">
-                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#1E1E4A] font-heading text-xs font-bold text-[#9AA8FF]">
-                        Ae
-                      </span>
-                      <span className="text-sm font-medium text-white">Adobe After Effects</span>
-                    </div>
+                    <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-white/10 pt-3 text-[10px] font-medium text-[#D4D4D4]"><span className="h-2 w-2 rounded-full bg-[#FF8500]" /> Adobe Creative Suite <span className="text-[#FF9B32]">•</span> Post-production workflow</div>
                   </div>
                 </div>
               </div>
@@ -2977,23 +2978,24 @@ export default function App() {
                   </p>
                 </div>
 
-                <div className="rounded-3xl border border-[#333333] bg-[#121212] p-6 text-white shadow-lg sm:p-8">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[#FF8500]">
-                    Industry-Standard Editing Software
-                  </p>
-                  <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-                    <div className="flex items-center gap-3 rounded-xl border border-[#333333] bg-[#1E1E1E] p-3">
-                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#2B1F47] font-heading text-xs font-bold text-[#C4A8FF]">
-                        Pr
-                      </span>
-                      <span className="text-sm font-medium text-white">Adobe Premiere Pro</span>
+                <div className="relative overflow-hidden rounded-3xl border border-[#FF8500]/40 bg-gradient-to-br from-[#302218] via-[#171717] to-[#101010] p-5 text-white shadow-xl sm:p-7">
+                  <div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full border border-[#FF8500]/20 bg-[#FF8500]/5" />
+                  <div className="relative">
+                    <p className="text-[10px] font-bold uppercase tracking-widest text-[#FF9B32]">Industry-Standard Editing Software</p>
+                    <h3 className="mt-2 font-heading text-xl font-bold text-white">Our Creative <span className="text-[#FF8500]">Toolkit</span></h3>
+                    <p className="mt-1 text-xs text-[#BDBDBD]">Professional tools. Creative precision.</p>
+                    <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+                      {[{ mark: 'Pr', name: 'Adobe Premiere Pro', detail: 'Editing & storytelling', color: '#C4A8FF', surface: '#2B1F47' }, { mark: 'Ae', name: 'Adobe After Effects', detail: 'Motion graphics & VFX', color: '#AAB5FF', surface: '#1E1E4A' }].map((tool) => (
+                        <div key={tool.mark} className="group rounded-2xl border border-white/10 bg-white/5 p-3 transition-all duration-300 hover:border-[#FF8500]/60 hover:bg-white/10 motion-safe:hover:-translate-y-1">
+                          <div className="flex items-center gap-3">
+                            <span style={{ backgroundColor: tool.surface, color: tool.color, borderColor: tool.color }} className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border font-heading text-lg font-bold shadow-lg">{tool.mark}</span>
+                            <div className="min-w-0"><p className="text-sm font-bold leading-tight text-white">{tool.name}</p><p className="mt-1 text-[10px] leading-relaxed text-[#BDBDBD]">{tool.detail}</p></div>
+                          </div>
+                          <div aria-hidden="true" className="mt-3 h-1 overflow-hidden rounded-full bg-white/10"><div style={{ backgroundColor: tool.color }} className="h-full w-2/3 rounded-full transition-all duration-500 motion-safe:group-hover:w-full" /></div>
+                        </div>
+                      ))}
                     </div>
-                    <div className="flex items-center gap-3 rounded-xl border border-[#333333] bg-[#1E1E1E] p-3">
-                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#1E1E4A] font-heading text-xs font-bold text-[#9AA8FF]">
-                        Ae
-                      </span>
-                      <span className="text-sm font-medium text-white">Adobe After Effects</span>
-                    </div>
+                    <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-white/10 pt-3 text-[10px] font-medium text-[#D4D4D4]"><span className="h-2 w-2 rounded-full bg-[#FF8500]" /> Adobe Creative Suite <span className="text-[#FF9B32]">•</span> Post-production workflow</div>
                   </div>
                 </div>
               </div>
