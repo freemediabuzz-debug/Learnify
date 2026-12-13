@@ -760,17 +760,17 @@ const FounderCVButton = () => {
         <span><span className="block text-[10px] font-bold tracking-wider text-[#FFAA45]">FOUNDER PROFILE</span><span className="block text-sm font-bold">View My CV</span></span>
         <ArrowUpRight className="h-4 w-4 text-[#FF8500] transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" />
       </button>
-      <dialog ref={dialog} onClose={() => trigger.current?.focus()} aria-labelledby="founder-cv-title" className="m-auto w-[94vw] max-w-4xl max-h-[94vh] overflow-auto rounded-2xl border border-[#FF8500]/40 bg-[#191919] p-4 text-white shadow-2xl backdrop:bg-black/80 sm:p-6">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <h2 id="founder-cv-title" className="text-lg font-bold">Md Shiam Ahmed — CV</h2>
-          <button type="button" autoFocus onClick={() => dialog.current?.close()} aria-label="Close CV" className="rounded-lg border border-white/20 p-2 hover:text-[#FF8500]"><X className="h-5 w-5" /></button>
+      <dialog ref={dialog} onClose={() => trigger.current?.focus()} onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close(); }} aria-labelledby="founder-cv-title" className="fixed inset-0 m-auto max-h-[92dvh] w-[94vw] max-w-3xl overflow-y-auto rounded-2xl border border-[#333] bg-[#121212] p-4 text-white shadow-2xl backdrop:bg-black/80 sm:p-6">
+        <div className="mb-4 flex items-center justify-between gap-3">
+          <div><p className="text-xs font-bold uppercase tracking-widest text-[#FF8500]">Learnify · Founder Profile</p><h2 id="founder-cv-title" className="mt-1 text-xl font-bold">Md Shiam Ahmed — CV</h2></div>
+          <button type="button" autoFocus aria-label="Close CV" onClick={() => dialog.current?.close()} className="shrink-0 rounded-full border border-white/30 p-3 hover:bg-white/10"><X className="h-5 w-5" /></button>
         </div>
-        <div className="mb-3 flex flex-wrap gap-3">
-          <a href={url} download="Md_Shiam_Ahmed_CV.pdf" className="rounded-lg bg-[#FF8500] px-4 py-3 text-sm font-bold text-[#121212]">Download CV</a>
-          <a href={url} target="_blank" rel="noopener noreferrer" className="rounded-lg border border-white/20 px-4 py-3 text-sm font-semibold">Open PDF</a>
+        <div className="rounded-xl bg-[#202020] p-2 sm:p-4">
+          <img loading="lazy" src={import.meta.env.BASE_URL + 'documents/founder-cv.png'} alt="Md Shiam Ahmed professional CV" className="block h-auto w-full rounded-lg" />
         </div>
-        <iframe src={url} title="Md Shiam Ahmed CV PDF" className="h-[65vh] w-full rounded-lg bg-white" />
-        <p className="mt-2 text-xs text-[#D4D4D4]">If the preview is unavailable on your device, use Open PDF or Download CV.</p>
+        <div className="mt-4 flex justify-center">
+          <a href={url} download="Md_Shiam_Ahmed_CV.pdf" className="inline-flex items-center gap-2 rounded-xl bg-[#FF8500] px-5 py-3 text-sm font-bold text-[#121212] hover:bg-orange-400"><FileText className="h-4 w-4" /> Download CV</a>
+        </div>
       </dialog>
     </>
   );
