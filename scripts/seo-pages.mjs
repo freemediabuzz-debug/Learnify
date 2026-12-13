@@ -1,5 +1,5 @@
 import {renderPage} from '../.seo-ssr/entry-server.js';
-import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs';
 const base='https://learnify.dpdns.org/';
 const pages=[["about","About Learnify | Video Editing Agency","Meet Learnify, a dedicated creative team providing professional video editing and production."],["services","Video Editing & Production Services | Learnify","Explore professional video editing and complete video production services from Learnify."],["portfolio","Video Editing Portfolio | Learnify","Explore selected video editing projects and channel showcases from Learnify."],["pricing","Video Editing Pricing | Learnify","Compare per-minute video editing and complete production packages from Learnify."],["team","Meet Our Creative Video Editing Team | Learnify","Meet the creative professionals behind Learnify video editing and production."],["contact","Request a Video Editing Project Quote | Learnify","Contact Learnify to discuss your video editing or production project and request a quote."]];
 const html=readFileSync('dist/index.html','utf8');
@@ -11,3 +11,18 @@ for(const [slug,title,description] of pages){
  mkdirSync('dist/'+slug,{recursive:true});writeFileSync('dist/'+slug+'/index.html',render(page,'/'+slug+'/'));
 }
 writeFileSync('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+['',...pages.map(p=>p[0]+'/')].map(p=>'<url><loc>'+base+p+'</loc></url>').join('')+'</urlset>\n');
+
+const missing=new Set();
+for(const slug of ['',...pages.map(p=>p[0]+'/')]){
+ const source=readFileSync('dist/'+slug+'index.html','utf8');
+ for(const match of source.matchAll(/\bhref="([^"]+)"/g)){
+  const href=match[1].replaceAll('&amp;','&');
+  if(!href.startsWith('/') && !href.startsWith(base))continue;
+  if(href.startsWith('//'))continue;
+  const url=new URL(href,base);
+  const path=decodeURIComponent(url.pathname);
+  if(!existsSync('dist'+path) && !existsSync('dist'+path+'/index.html'))missing.add(path);
+ }
+}
+console.log('Internal link audit:',missing.size ? [...missing].join(', ') : 'No missing local link targets');
+if(missing.size)console.warn('Review missing local link targets before next release.');
