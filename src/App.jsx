@@ -1477,30 +1477,26 @@ const TeamPage = () => {
 
             {/* Founder Featured Card */}
             {TEAM_MEMBERS.filter((m) => m.isFounder).map((founder) => (
-              <div
-                key={founder.name}
-                role="button" tabIndex={0} aria-label={'View company ID card for ' + founder.name} onClick={() => openTeamId(founder)} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openTeamId(founder); } }}
-                className="group relative cursor-pointer overflow-hidden focus-visible:ring-2 focus-visible:ring-orange-500 mx-auto mt-12 rounded-[2rem] border border-[#FF8500]/50 bg-gradient-to-br from-[#121212] via-[#202020] to-[#121212] p-6 text-white shadow-xl transition hover:border-[#FF8500] sm:p-10"
-              >
-                <div className="flex flex-col items-center gap-8 text-center sm:flex-row sm:text-left">
-                  <div
-                    className="relative flex h-40 w-40 shrink-0 items-center justify-center rounded-2xl border border-[#FF8500]/40 bg-[#242424] font-heading text-2xl font-extrabold text-[#FF8500] sm:h-64 sm:w-64"
-                  >
-                    <span>{founder.initials}</span><img src={founder.photo} alt={founder.name} loading="lazy" className="absolute inset-0 h-full w-full rounded-2xl object-cover object-[43%_35%]" onError={e => { e.currentTarget.style.display = 'none'; }} />
+              <article key={founder.name} className="relative isolate mx-auto mt-12 overflow-hidden rounded-[2rem] border border-[#FF8500]/50 bg-gradient-to-br from-[#302013] via-[#191919] to-[#101010] p-6 text-white shadow-xl sm:p-9">
+                <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FFAA45] to-transparent" />
+                <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-80 w-80 rounded-full border border-[#FF8500]/15 bg-[#FF8500]/5" />
+                <div className="relative grid items-center gap-7 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-10">
+                  <div className="mx-auto w-full max-w-[300px]">
+                    <div className="relative flex aspect-square items-center justify-center overflow-hidden rounded-2xl border border-[#FF8500]/50 bg-[#242424] text-3xl font-extrabold text-[#FF8500] shadow-[0_0_30px_rgba(255,133,0,0.12)]">
+                      <span>{founder.initials}</span><img src={founder.photo} alt={founder.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-[43%_35%]" onError={e => { e.currentTarget.style.display = 'none'; }} />
+                    </div>
+                    <div className="mt-3 flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-black/25 px-3 py-2 text-xs font-bold uppercase tracking-wider text-[#FFAA45]"><Users className="h-4 w-4" aria-hidden="true" /> Learnify Leadership</div>
                   </div>
-                  <div>
-                    <span className="inline-block rounded-full bg-[#FF8500] px-3 py-1 text-xs font-bold text-[#121212]">
-                      {founder.role}
-                    </span>
-                    <h3 className="mt-4 text-3xl font-extrabold text-white sm:text-4xl">{founder.name}</h3>
-                    <p className="mt-1 text-sm font-medium text-[#D4D4D4]">{founder.experience}</p>
-                    <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#D4D4D4]">
-                      Leading creative direction, quality control, and international client
-                      production workflows at Learnify.
-                    </p><span className="mt-5 inline-flex rounded-xl border border-[#FF8500]/60 px-4 py-3 text-sm font-bold text-[#FF8500] transition group-hover:bg-[#FF8500] group-hover:text-black">View Company ID Card</span>
+                  <div className="min-w-0">
+                    <span className="inline-flex items-center gap-2 rounded-full border border-[#FF8500]/40 bg-[#FF8500]/10 px-3 py-2 text-xs font-bold uppercase tracking-wider text-[#FFAA45]"><Award className="h-4 w-4" aria-hidden="true" /> {founder.role}</span>
+                    <h3 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">{founder.name}</h3>
+                    <p className="mt-2 text-sm font-semibold text-[#FFAA45]">{founder.experience}</p>
+                    <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#D4D4D4]">Leading creative direction, quality control, and international client production workflows at Learnify.</p>
+                    <div className="mt-5 grid gap-2 sm:grid-cols-3">{[[Sparkles,'Creative Direction'],[ShieldCheck,'Quality Control'],[Users,'Team Leadership']].map(([Icon,label]) => <div key={label} className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 p-3"><Icon className="h-4 w-4 shrink-0 text-[#FFAA45]" aria-hidden="true" /><span className="text-xs font-semibold">{label}</span></div>)}</div>
+                    <button type="button" onClick={() => openTeamId(founder)} className="group relative mt-6 flex min-h-[56px] w-full items-center gap-3 overflow-hidden rounded-xl border border-[#FF8500]/70 bg-gradient-to-r from-[#FFB347] to-[#FF8500] p-3 text-left text-[#121212] shadow-[0_0_20px_rgba(255,133,0,0.2)] transition hover:shadow-[0_0_28px_rgba(255,133,0,0.4)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFAA45] sm:w-auto sm:min-w-[260px]"><span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-1/3 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:translate-x-[400%]" /><span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#181818] text-[#FFAA45]"><FileText className="h-5 w-5" aria-hidden="true" /></span><span className="relative flex-1"><span className="block text-[10px] font-bold uppercase tracking-wider">Founder Credentials</span><span className="block text-sm font-extrabold">View Company ID Card</span></span><ArrowUpRight className="relative h-4 w-4 shrink-0 motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" aria-hidden="true" /></button>
                   </div>
                 </div>
-              </div>
+              </article>
             ))}
 
             {/* Remaining 4 Team Members Grid */}
