@@ -4304,17 +4304,17 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => { window.location.hash = '/pricing'; }}
-                className="inline-flex group min-h-[54px] items-center justify-center gap-2 rounded-xl bg-[#FF8500] shadow-[0_8px_28px_rgba(255,133,0,0.22)] motion-safe:hover:-translate-y-0.5 px-7 py-3.5 text-sm font-bold text-[#121212] transition hover:bg-[#ff9624] focus:outline-none focus:ring-2 focus:ring-white sm:text-base"
-              >
-                Start Your Project
-                <ArrowRight className="h-4 w-4" />
+                className="group relative inline-flex min-h-[64px] w-full items-center gap-3 overflow-hidden rounded-xl border px-4 py-3 text-left transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFAA45] motion-safe:hover:-translate-y-1 sm:w-auto sm:min-w-[220px] border-[#FFB347] bg-gradient-to-br from-[#FFB347] to-[#FF8500] text-[#121212] shadow-[0_8px_28px_rgba(255,133,0,0.28)] hover:shadow-[0_8px_36px_rgba(255,133,0,0.45)]">
+                <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-1/3 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:translate-x-[400%]" />
+                <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#171717] text-[#FFAA45]"><Calculator className="h-5 w-5" /></span>
+                <span className="relative"><span className="block text-[10px] font-bold tracking-wider">PROJECT ESTIMATE</span><span className="block text-sm font-bold sm:text-base">Start Your Project</span></span>
+                <ArrowUpRight aria-hidden="true" className="relative ml-auto h-5 w-5 shrink-0 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" />
               </button>
-              <button
-                type="button"
-                onClick={() => { window.location.hash = '/portfolio'; }}
-                className="inline-flex min-h-[54px] items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/5 px-7 py-3.5 text-sm font-semibold text-white transition hover:border-[#FF8500] hover:text-[#FF8500] sm:text-base"
-              >
-                Explore Our Portfolio
+              <button type="button" onClick={() => { window.location.hash = '/portfolio'; }} className="group relative inline-flex min-h-[64px] w-full items-center gap-3 overflow-hidden rounded-xl border px-4 py-3 text-left transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFAA45] motion-safe:hover:-translate-y-1 sm:w-auto sm:min-w-[220px] border-[#FF8500]/70 bg-gradient-to-r from-[#33200d] to-[#191919] text-white shadow-[0_0_20px_rgba(255,133,0,0.12)] hover:border-[#FFAA45] hover:shadow-[0_0_26px_rgba(255,133,0,0.30)]">
+                <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-1/3 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:translate-x-[400%]" />
+                <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#FFB347] to-[#FF8500] text-black"><Film className="h-5 w-5" /></span>
+                <span className="relative"><span className="block text-[10px] font-bold tracking-wider text-[#FFAA45]">OUR PORTFOLIO</span><span className="block text-sm font-bold sm:text-base">Explore Our Portfolio</span></span>
+                <ArrowUpRight aria-hidden="true" className="relative ml-auto h-5 w-5 shrink-0 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" />
               </button>
             </div>
 
