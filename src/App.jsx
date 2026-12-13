@@ -1090,7 +1090,7 @@ const PortfolioPage = () => {
               <div
                 role="group"
                 aria-label="Filter portfolio projects"
-                className="flex flex-wrap gap-2 rounded-2xl border border-[#383838] bg-[#191919] p-2"
+                className="grid grid-cols-2 gap-2 rounded-2xl border border-[#FF8500]/30 bg-gradient-to-br from-[#29221a] to-[#141414] p-3 shadow-xl"
               >
                 {['All Projects', 'Client Projects', 'YouTube Projects', 'Facebook Projects'].map(
                   (filterName) => {
@@ -1101,12 +1101,13 @@ const PortfolioPage = () => {
                         type="button"
                         aria-pressed={active}
                         onClick={() => setPortfolioFilter(filterName)}
-                        className={`min-h-[42px] rounded-xl px-4 py-2 text-xs font-semibold transition focus:outline-none focus:ring-2 focus:ring-[#FF8500] sm:text-sm ${
+                        className={`inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border px-3 py-2 text-xs font-bold transition-all duration-300 motion-safe:hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-[#FF8500] sm:text-sm ${
                           active
-                            ? 'bg-[#FF8500] text-[#121212]'
-                            : 'border border-[#333333] bg-[#242424] text-[#D4D4D4] hover:border-[#FF8500] hover:text-white'
+                            ? 'border-[#FFB347] bg-gradient-to-r from-[#FF8500] to-[#FFB347] text-[#121212] shadow-lg shadow-orange-500/20'
+                            : 'border-[#444444] bg-[#242424] text-[#E5E5E5] hover:border-[#FF8500] hover:text-white'
                         }`}
                       >
+                        {filterName === "All Projects" ? <Layers className="h-4 w-4 shrink-0"/> : filterName === "Client Projects" ? <Users className="h-4 w-4 shrink-0"/> : filterName === "YouTube Projects" ? <Play className="h-4 w-4 shrink-0"/> : <Video className="h-4 w-4 shrink-0"/>}
                         {filterName}
                       </button>
                     );
@@ -1376,14 +1377,15 @@ const ServicesPage = () => {
                     <button
                       type="button"
                       onClick={() => { window.location.hash = '/pricing'; }}
-                      className={`inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold transition focus:outline-none focus:ring-2 focus:ring-[#FF8500] ${
+                      className={`group inline-flex min-h-[54px] flex-1 items-center justify-center gap-2 rounded-2xl border border-[#FF8500]/40 px-4 py-3 text-sm font-bold shadow-lg transition-all duration-300 motion-safe:hover:-translate-y-1 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#FF8500] ${
                         pkg.highlighted
-                          ? 'bg-[#FF8500] text-[#121212] hover:bg-[#ff9624]'
-                          : 'bg-[#121212] text-white hover:bg-[#242424]'
+                          ? 'bg-gradient-to-r from-[#FF8500] to-[#FFB347] text-[#121212] hover:shadow-orange-300/60'
+                          : 'bg-gradient-to-br from-[#303030] to-[#121212] text-white hover:shadow-orange-300/40'
                       }`}
                     >
-                      {pkg.ctaText}
-                      <ArrowRight className="h-4 w-4" />
+                      {pkg.highlighted ? <Sparkles className="h-4 w-4 shrink-0"/> : <Film className="h-4 w-4 shrink-0 text-[#FF8500]"/>}
+                      <span>{pkg.ctaText}</span>
+                      <ArrowRight className="h-4 w-4 shrink-0 transition-transform motion-safe:group-hover:translate-x-1" />
                     </button>
 
                     <a
@@ -1392,10 +1394,11 @@ const ServicesPage = () => {
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-[#D4D4D4] bg-white px-4 py-3 text-sm font-semibold text-[#121212] transition hover:border-[#FF8500] hover:text-[#D96B00]"
+                      className="group inline-flex min-h-[54px] items-center justify-center gap-2 rounded-2xl border border-emerald-200 bg-gradient-to-br from-white to-emerald-50 px-4 py-3 text-sm font-bold text-emerald-800 shadow-sm transition-all duration-300 motion-safe:hover:-translate-y-1 hover:border-emerald-500 hover:shadow-md focus-visible:ring-2 focus-visible:ring-emerald-600"
                     >
+                      <MessageSquare className="h-4 w-4 shrink-0 text-emerald-600"/>
                       WhatsApp Inquiry
-                      <ExternalLink className="h-3.5 w-3.5" />
+                      <ExternalLink className="h-3.5 w-3.5 shrink-0 transition-transform motion-safe:group-hover:-translate-y-0.5" />
                     </a>
                   </div>
                 </article>
@@ -3087,14 +3090,15 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => { window.location.hash = '/pricing'; }}
-                      className={`inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold transition focus:outline-none focus:ring-2 focus:ring-[#FF8500] ${
+                      className={`group inline-flex min-h-[54px] flex-1 items-center justify-center gap-2 rounded-2xl border border-[#FF8500]/40 px-4 py-3 text-sm font-bold shadow-lg transition-all duration-300 motion-safe:hover:-translate-y-1 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#FF8500] ${
                         pkg.highlighted
-                          ? 'bg-[#FF8500] text-[#121212] hover:bg-[#ff9624]'
-                          : 'bg-[#121212] text-white hover:bg-[#242424]'
+                          ? 'bg-gradient-to-r from-[#FF8500] to-[#FFB347] text-[#121212] hover:shadow-orange-300/60'
+                          : 'bg-gradient-to-br from-[#303030] to-[#121212] text-white hover:shadow-orange-300/40'
                       }`}
                     >
-                      {pkg.ctaText}
-                      <ArrowRight className="h-4 w-4" />
+                      {pkg.highlighted ? <Sparkles className="h-4 w-4 shrink-0"/> : <Film className="h-4 w-4 shrink-0 text-[#FF8500]"/>}
+                      <span>{pkg.ctaText}</span>
+                      <ArrowRight className="h-4 w-4 shrink-0 transition-transform motion-safe:group-hover:translate-x-1" />
                     </button>
 
                     <a
@@ -3103,10 +3107,11 @@ export default function App() {
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-[#D4D4D4] bg-white px-4 py-3 text-sm font-semibold text-[#121212] transition hover:border-[#FF8500] hover:text-[#D96B00]"
+                      className="group inline-flex min-h-[54px] items-center justify-center gap-2 rounded-2xl border border-emerald-200 bg-gradient-to-br from-white to-emerald-50 px-4 py-3 text-sm font-bold text-emerald-800 shadow-sm transition-all duration-300 motion-safe:hover:-translate-y-1 hover:border-emerald-500 hover:shadow-md focus-visible:ring-2 focus-visible:ring-emerald-600"
                     >
+                      <MessageSquare className="h-4 w-4 shrink-0 text-emerald-600"/>
                       WhatsApp Inquiry
-                      <ExternalLink className="h-3.5 w-3.5" />
+                      <ExternalLink className="h-3.5 w-3.5 shrink-0 transition-transform motion-safe:group-hover:-translate-y-0.5" />
                     </a>
                   </div>
                 </article>
@@ -3138,7 +3143,7 @@ export default function App() {
               <div
                 role="group"
                 aria-label="Filter portfolio projects"
-                className="flex flex-wrap gap-2 rounded-2xl border border-[#383838] bg-[#191919] p-2"
+                className="grid grid-cols-2 gap-2 rounded-2xl border border-[#FF8500]/30 bg-gradient-to-br from-[#29221a] to-[#141414] p-3 shadow-xl"
               >
                 {['All Projects', 'Client Projects', 'YouTube Projects', 'Facebook Projects'].map(
                   (filterName) => {
@@ -3149,12 +3154,13 @@ export default function App() {
                         type="button"
                         aria-pressed={active}
                         onClick={() => setPortfolioFilter(filterName)}
-                        className={`min-h-[42px] rounded-xl px-4 py-2 text-xs font-semibold transition focus:outline-none focus:ring-2 focus:ring-[#FF8500] sm:text-sm ${
+                        className={`inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border px-3 py-2 text-xs font-bold transition-all duration-300 motion-safe:hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-[#FF8500] sm:text-sm ${
                           active
-                            ? 'bg-[#FF8500] text-[#121212]'
-                            : 'border border-[#333333] bg-[#242424] text-[#D4D4D4] hover:border-[#FF8500] hover:text-white'
+                            ? 'border-[#FFB347] bg-gradient-to-r from-[#FF8500] to-[#FFB347] text-[#121212] shadow-lg shadow-orange-500/20'
+                            : 'border-[#444444] bg-[#242424] text-[#E5E5E5] hover:border-[#FF8500] hover:text-white'
                         }`}
                       >
+                        {filterName === "All Projects" ? <Layers className="h-4 w-4 shrink-0"/> : filterName === "Client Projects" ? <Users className="h-4 w-4 shrink-0"/> : filterName === "YouTube Projects" ? <Play className="h-4 w-4 shrink-0"/> : <Video className="h-4 w-4 shrink-0"/>}
                         {filterName}
                       </button>
                     );
