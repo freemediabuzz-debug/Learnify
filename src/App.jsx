@@ -1,4 +1,6 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
+import ServiceLandingPage, { ServiceLinks } from './ServiceLandingPage.jsx';
+import { servicePages } from './service-pages.js';
 import {
   Play,
   ArrowRight,
@@ -939,7 +941,7 @@ const PricingPage = () => {
   ];
 
   useEffect(() => {
-    document.title = 'Transparent Per-Minute Rates | Learnify';
+    document.title = 'YouTube Video Editing Pricing per Minute | Learnify';
     window.scrollTo({ top: 0, behavior: 'instant' });
     return () => { document.title = 'Learnify | Professional YouTube Video Editing & Production Agency'; };
   }, []);
@@ -1261,7 +1263,7 @@ const PortfolioPage = () => {
 
 const ServicesPage = () => {
   useEffect(() => {
-    document.title = 'What We Offer | Professional Video Production Services | Learnify';
+    document.title = 'Video Editing & Production Packages | Learnify';
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, []);
 
@@ -1414,11 +1416,20 @@ const ServicesPage = () => {
             </div>
           </div>
         </section>
+        <section className="bg-[#F7F7F7] px-4 pb-12" aria-labelledby="service-types">
+          <div className="mx-auto max-w-4xl">
+            <h2 id="service-types" className="font-heading text-2xl font-bold">Choose a service for your channel</h2>
+            <ServiceLinks />
+            <div id="motion-graphics" className="mt-7 scroll-mt-28">
+              <h3 className="font-heading text-lg font-bold">Motion graphics and animation</h3>
+              <p className="mt-2 text-[#525252]">Tell us if your video needs animated titles, timelines or other explanatory graphics. Motion graphics and animation can be included in complete production according to the project brief.</p>
+            </div>
+          </div>
+        </section>
         <div className="bg-[#F7F7F7] px-4 pb-16 text-center">
           <a href="/" className="group inline-flex min-h-[56px] items-center gap-3 rounded-2xl border border-[#39332D] bg-gradient-to-r from-[#24201C] to-[#121212] px-7 py-3.5 text-sm font-bold text-white shadow-lg transition hover:-translate-y-1 hover:border-[#FF8500] hover:shadow-[0_14px_34px_rgba(255,133,0,0.22)] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"><span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FF8500] text-[#121212]"><ArrowRight className="h-4 w-4 rotate-180" /></span>Back to Learnify Home</a>
         </div>
       </main>
-      <section className="bg-[#F7F7F7] px-4 py-10 text-[#121212]"><div className="mx-auto max-w-4xl"><h2 className="text-2xl font-bold">Choose the right production workflow</h2><p className="mt-3 leading-relaxed text-[#525252]">For editing-only projects, share your script, recorded narration and visual references. For complete production, share your topic, intended audience and preferred style. Learnify can help with research, scripting, AI narration, stock visuals, motion graphics and editing as appropriate to the selected package. Discuss specific requirements before production begins.</p><p className="mt-3 leading-relaxed text-[#525252]">For documentary and educational videos, share your preferred narration style, footage references, captions and graphics. For recurring channel projects, provide a reference episode and brand guidelines. Compare our editing packages and review the portfolio before deciding on the right production approach.</p><a href="/services/" className="mt-4 inline-block font-bold text-[#994500]">Explore our services</a></div></section>
       <footer className="border-t border-[#FF8500]/25 bg-[#121212] py-8 text-center text-xs text-[#A3A3A3]"><p>© {new Date().getFullYear()} Learnify. All Rights Reserved.</p><p className="mt-2">Professional Video Production &amp; Editing Agency</p></footer>
     </div>
   );
@@ -2124,6 +2135,8 @@ const AboutPage = () => {
  * ============================================================================
  */
 export default function App({ initialPath = typeof window === 'undefined' ? '/' : window.location.pathname } = {}) {
+  const serviceSlug = initialPath.replace(/^\/|\/$/g, '');
+  const servicePage = Object.hasOwn(servicePages, serviceSlug) ? servicePages[serviceSlug] : null;
   // Navigation & Active Section Tracking
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeNav, setActiveNav] = useState('home');
@@ -2146,12 +2159,16 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
     return () => window.removeEventListener('hashchange', syncRoute);
   }, []);
   useEffect(() => {
+    if (servicePage) {
+      document.title = servicePage.heading + ' | Learnify';
+      return;
+    }
     document.title = isPricingPage
-      ? 'Transparent Per-Minute Rates | Learnify'
+      ? 'YouTube Video Editing Pricing per Minute | Learnify'
       : isPortfolioPage
         ? 'Portfolio & Channel Showcase | Learnify'
           : isServicesPage
-            ? 'What We Offer | Professional Video Production Services | Learnify'
+            ? 'Video Editing & Production Packages | Learnify'
             : isTeamPage
               ? 'Our Creative Team | Learnify'
               : isInquiryPage
@@ -2159,7 +2176,7 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
                 : isAboutPage
                   ? 'About Learnify | Creative Production Partner'
                   : 'Learnify | Professional YouTube Video Editing & Production Agency';
-  }, [isPricingPage, isPortfolioPage, isServicesPage, isTeamPage, isInquiryPage, isAboutPage]);
+  }, [isPricingPage, isPortfolioPage, isServicesPage, isTeamPage, isInquiryPage, isAboutPage, servicePage]);
 
   // Portfolio Filter & Modal State
   const [portfolioFilter, setPortfolioFilter] = useState('All Projects');
@@ -2179,17 +2196,19 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
   const [openFaqIndex, setOpenFaqIndex] = useState(0);
 
   // Quote Request Form State
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState(() => ({
     fullName: '',
     email: '',
     channelName: '',
     channelUrl: '',
-    servicePackage: 'Complete Video Production',
+    servicePackage: typeof window !== 'undefined' && isInquiryPage && new URLSearchParams(window.location.search).get('service') === 'editing'
+      ? 'Professional Video Editing'
+      : 'Complete Video Production',
     duration: '20',
     numberOfVideos: '1',
     projectDescription: '',
     preferredDeliveryDate: ''
-  });
+  }));
   const [formErrors, setFormErrors] = useState({});
   const [formFeedback, setFormFeedback] = useState(null);
   const [isOpeningChannel, setIsOpeningChannel] = useState(false);
@@ -2491,6 +2510,9 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
     'Hello Learnify! I am interested in your video editing and production services. I would like to discuss a project.'
   );
 
+  if (servicePage) {
+    return <ServiceLandingPage page={servicePage} logo={<LearnifyLogo variant="light" className="h-7 w-auto" />} analytics={<AnalyticsPreferences />} />;
+  }
   if (isPricingPage) return <PricingPage />;
   if (isPortfolioPage) return <PortfolioPage />;
   if (isServicesPage) return <ServicesPage />;
