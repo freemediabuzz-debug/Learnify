@@ -4,6 +4,13 @@ const base='https://learnify.dpdns.org/';
 const pages=[["about","About Learnify | Video Editing Agency","Meet Learnify, a dedicated creative team providing professional video editing and production."],["services","Video Editing & Production Services | Learnify","Explore professional video editing and complete video production services from Learnify."],["portfolio","Video Editing Portfolio | Learnify","Explore selected video editing projects and channel showcases from Learnify."],["pricing","Video Editing Pricing | Learnify","Compare per-minute video editing and complete production packages from Learnify."],["team","Meet Our Creative Video Editing Team | Learnify","Meet the creative professionals behind Learnify video editing and production."],["contact","Request a Video Editing Project Quote | Learnify","Contact Learnify to discuss your video editing or production project and request a quote."]];
 const html=readFileSync('dist/index.html','utf8');
 function render(html,path){const body=renderPage(path);if((body.match(/<h1\b/g)||[]).length!==1)throw Error('Expected one H1: '+path);if(!body.includes('href="/services/"'))throw Error('Missing services link: '+path);return html.replace('<div id="root"></div>',()=>'<div id="root">'+body+'</div>');}
+const schemaMatch=html.match(/<script[^>]*id="learnify-structured-data"[^>]*>([\s\S]*?)<\/script>/);
+if(!schemaMatch)throw Error('Missing Learnify structured data');
+const schema=JSON.parse(schemaMatch[1]);
+const website=schema['@graph'].find(n=>n['@type']==='WebSite');
+const organization=schema['@graph'].find(n=>n['@type']==='Organization');
+if(website?.name!=='Learnify'||website.url!==base||organization?.url!==base||!organization.logo?.url||!organization.founder?.name)throw Error('Invalid branding schema');
+console.log('Learnify branding schema checks passed');
 writeFileSync('dist/index.html',render(html,'/'));
 for(const [slug,title,description] of pages){
  const url=base+slug+'/';
