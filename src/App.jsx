@@ -2755,21 +2755,15 @@ export default function App() {
 
                 {/* Primary & Secondary CTAs */}
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-                  <button
-                    type="button"
-                    onClick={() => { window.location.hash = '/pricing'; }}
-                    className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#FF8500] px-7 py-3.5 text-sm font-bold text-[#121212] shadow-lg shadow-[#FF8500]/15 transition hover:bg-[#ff9624] focus:outline-none focus:ring-2 focus:ring-white sm:text-base"
-                  >
-                    Get a Quote
-                    <ArrowRight className="h-4 w-4" />
+                  <button type="button" onClick={() => { window.location.hash = '/pricing'; }} className="group inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-[#FF8500]/70 bg-gradient-to-r from-[#302315] to-[#191919] px-3 py-2 text-left text-white shadow-[0_4px_18px_rgba(255,133,0,0.18)] transition hover:border-[#FF8500] hover:shadow-[0_4px_24px_rgba(255,133,0,0.4)] motion-safe:hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#FF8500]">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#FF8500] text-[#121212]"><Calculator className="h-4 w-4" /></span>
+                    <span><span className="block text-[10px] font-bold tracking-wider text-[#FFAA45]">PROJECT ESTIMATE</span><span className="block text-sm font-bold">Get a Quote</span></span>
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-[#FF8500] transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" />
                   </button>
-
-                  <button
-                    type="button"
-                    onClick={() => { window.location.hash = '/portfolio'; }}
-                    className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-[#333333] bg-[#242424] px-7 py-3.5 text-sm font-semibold text-white transition hover:border-[#FF8500] hover:text-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500] sm:text-base"
-                  >
-                    Explore Our Work
+                  <button type="button" onClick={() => { window.location.hash = '/portfolio'; }} className="group inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-[#FF8500]/70 bg-gradient-to-r from-[#302315] to-[#191919] px-3 py-2 text-left text-white shadow-[0_4px_18px_rgba(255,133,0,0.18)] transition hover:border-[#FF8500] hover:shadow-[0_4px_24px_rgba(255,133,0,0.4)] motion-safe:hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#FF8500]">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#FF8500] text-[#121212]"><Film className="h-4 w-4" /></span>
+                    <span><span className="block text-[10px] font-bold tracking-wider text-[#FFAA45]">OUR PORTFOLIO</span><span className="block text-sm font-bold">Explore Our Work</span></span>
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-[#FF8500] transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" />
                   </button>
                   <FounderCVButton />
 
