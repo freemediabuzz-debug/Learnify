@@ -2809,91 +2809,41 @@ export default function App() {
               </div>
 
               {/* Right Column: Cinematic Post-Production Studio Preview Card */}
-              <div className="lg:col-span-5">
-                <div className="rounded-3xl border border-[#FF8500]/30 bg-gradient-to-br from-[#29231d] to-[#171717] p-4 shadow-2xl shadow-black/50 sm:p-6">
-                  {/* Studio Monitor Top Bar */}
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#444] pb-4">
-                    <div className="flex items-center gap-2">
-                      <span className="h-2.5 w-2.5 rounded-full bg-[#FF8500]" />
-                      <span className="text-xs font-semibold uppercase tracking-wider text-[#D4D4D4]">
-                        Learnify Post-Production Suite
-                      </span>
-                    </div>
-                    <span className="rounded-md bg-[#242424] px-2.5 py-1 text-[11px] font-medium text-[#A3A3A3]">
-                      1080p / 4K Ready
-                    </span>
+              <div className="min-w-0 lg:col-span-5">
+                <style>{`
+                  @keyframes lfStudioScan { 0% { left: 2%; } 100% { left: 98%; } }
+                  @keyframes lfStudioGlow { 0%,100% { opacity: .45; } 50% { opacity: .85; } }
+                  .lf-studio-playhead { animation: lfStudioScan 9s linear infinite; }
+                  .lf-studio-glow { animation: lfStudioGlow 4s ease-in-out infinite; }
+                  @media (prefers-reduced-motion: reduce) { .lf-studio-playhead,.lf-studio-glow { animation: none; } }
+                `}</style>
+                <div className="group relative isolate overflow-hidden rounded-3xl border border-[#FF8500]/50 bg-gradient-to-br from-[#302218] via-[#191919] to-[#101010] p-4 shadow-[0_20px_70px_rgba(255,133,0,0.13)] sm:p-5">
+                  <div aria-hidden="true" className="lf-studio-glow pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-[#FFB45A] to-transparent shadow-[0_0_20px_3px_rgba(255,133,0,0.5)]" />
+                  <div className="relative flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+                    <div className="flex items-center gap-2"><span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#FF8500] text-black"><Film className="h-4 w-4" aria-hidden="true" /></span><div><p className="text-[9px] font-bold tracking-widest text-[#FFAA45]">LEARNIFY CREATIVE STUDIO</p><p className="text-xs font-bold text-white">Post-Production Suite</p></div></div>
+                    <span className="rounded-md border border-[#FF8500]/30 bg-[#FF8500]/10 px-2 py-1 text-[10px] font-bold text-[#FFB45A]">1080p / 4K Ready</span>
                   </div>
-
-                  {/* Clean Studio Visual Preview Area (No fabricated client analytics) */}
-                  <div className="mt-4 rounded-2xl border border-[#383838] bg-[#121212] p-3 sm:p-5">
-                    <div className="flex items-center justify-between text-xs text-[#A3A3A3]">
-                      <span>Primary Workflow Stack</span>
-                      <span className="font-medium text-[#FF8500]">Adobe Creative Suite</span>
+                  <div className="mt-3 overflow-hidden rounded-xl border border-white/10 bg-[#101010]">
+                    <div className="flex items-center justify-between border-b border-white/10 px-3 py-2 text-[10px] text-[#B5B5B5]"><span>PROGRAM MONITOR</span><span>STUDIO PREVIEW</span></div>
+                    <div className="relative flex aspect-[2.5/1] items-center justify-center overflow-hidden bg-gradient-to-br from-[#3B210F] via-[#151515] to-[#080808]">
+                      <svg aria-hidden="true" viewBox="0 0 360 140" className="absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="lfStudioLine"><stop stopColor="#FF8500" stopOpacity="0"/><stop offset=".5" stopColor="#FF8500"/><stop offset="1" stopColor="#FF8500" stopOpacity="0"/></linearGradient></defs>{Array.from({length:9},(_,i)=><path key={i} d={`M ${i*45} 0 V140 M0 ${i*18} H360`} stroke="#ffffff" strokeOpacity=".055"/>)}<path d="M0 115 L80 80 125 95 220 25 360 65 M0 130 L100 110 180 125 280 50 360 80" stroke="url(#lfStudioLine)" fill="none" strokeWidth="1.5"/></svg>
+                      <div className="relative text-center"><p className="text-[9px] font-bold tracking-[.25em] text-[#FFAA45]">FROM RAW TO REMARKABLE</p><p className="mt-1 font-heading text-2xl font-extrabold tracking-tight text-white">Create. <span className="text-[#FF8500]">Cut.</span> Deliver.</p><p className="mt-1 text-[10px] text-[#B5B5B5]">Professional video production</p></div>
                     </div>
-
-                    {/* Software Badges */}
-                    <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                      <div className="flex items-center gap-3 rounded-xl border border-[#2E2E2E] bg-[#1C1C1C] p-3">
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#2B1F47] font-heading text-sm font-bold text-[#C4A8FF]">
-                          Pr
-                        </div>
-                        <div className="min-w-0">
-                          <p className="truncate text-xs font-semibold text-white">Premiere Pro</p>
-                          <p className="truncate text-[11px] text-[#A3A3A3]">Pacing &amp; Cut</p>
-                        </div>
-                      </div>
-                      <div className="flex items-center gap-3 rounded-xl border border-[#2E2E2E] bg-[#1C1C1C] p-3">
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#1E1E4A] font-heading text-sm font-bold text-[#9AA8FF]">
-                          Ae
-                        </div>
-                        <div className="min-w-0">
-                          <p className="truncate text-xs font-semibold text-white">After Effects</p>
-                          <p className="truncate text-[11px] text-[#A3A3A3]">Motion &amp; VFX</p>
-                        </div>
-                      </div>
+                  </div>
+                  <div className="mt-3 grid grid-cols-2 gap-2">
+                    {[['Pr','Premiere Pro','Editing & storytelling','#C4A8FF','#2B1F47'],['Ae','After Effects','Motion & VFX','#9AA8FF','#1E1E4A']].map(([abbr,name,desc,color,bg])=><div key={abbr} className="flex min-w-0 items-center gap-2 rounded-xl border border-white/10 bg-white/5 p-2 transition hover:border-[#FF8500]/60"><span style={{color,background:bg}} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg font-bold">{abbr}</span><div className="min-w-0"><p className="text-xs font-bold text-white">{name}</p><p className="text-[10px] text-[#B5B5B5]">{desc}</p></div></div>)}
+                  </div>
+                  <div className="mt-3 rounded-xl border border-white/10 bg-[#101010] p-3">
+                    <div className="flex flex-wrap justify-between gap-1 text-[10px]"><span className="font-bold tracking-wider text-[#B5B5B5]">ILLUSTRATIVE TIMELINE</span><span className="font-mono text-[#FFAA45]">00:10:00 — 00:20:00</span></div>
+                    <div className="mt-2 flex justify-between pl-7 font-mono text-[9px] text-[#999]"><span>00:00</span><span>00:10</span><span>00:20</span></div>
+                    <div className="relative mt-1 space-y-1.5">
+                      {[['V2','#FF8500',[35,24,35]],['V1','#397BD8',[25,40,29]],['A1','#159D77',[96]],['SFX','#9A72D8',[18,34,22]]].map(([label,color,widths])=><div key={label} className="flex items-center gap-1.5"><span className="w-6 shrink-0 font-mono text-[9px] text-[#B5B5B5]">{label}</span><div className="flex h-4 flex-1 gap-1 overflow-hidden rounded bg-white/5">{widths.map((w,i)=><span key={i} style={{width:w+'%',backgroundColor:color,backgroundImage:label==='A1'?'repeating-linear-gradient(90deg, transparent 0 3px, #ffffff55 3px 4px)':'repeating-linear-gradient(90deg, transparent 0 14px, #ffffff18 14px 15px)'}} className="rounded-sm border border-white/10" />)}</div></div>)}
+                      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-7 right-0"><div className="lf-studio-playhead absolute inset-y-0 w-px bg-white shadow-[0_0_8px_#FF8500]" style={{left:'35%'}}><span className="absolute -top-1 -left-1 h-2 w-2 rounded-sm bg-[#FF8500]" /></div></div>
                     </div>
-
-                    {/* Visual NLE Timeline Representation */}
-                    <div className="mt-5 space-y-2 rounded-xl border border-[#262626] bg-[#161616] p-3.5">
-                      <div className="flex items-center justify-between text-[11px] text-[#A3A3A3]">
-                        <span>ILLUSTRATIVE TIMELINE</span>
-                        <span className="font-mono text-[#FF8500]">00:10:00 — 00:20:00</span>
-                      </div>
-                      <div className="space-y-1.5">
-                        <div className="flex items-center gap-2">
-                          <span className="w-8 font-mono text-[10px] text-[#A3A3A3]">V2</span>
-                          <div className="h-2.5 flex-1 rounded bg-[#FF8500]/80" />
-                          <div className="h-2.5 w-16 rounded bg-[#FF8500]/45" />
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <span className="w-8 font-mono text-[10px] text-[#A3A3A3]">V1</span>
-                          <div className="h-2.5 w-24 rounded bg-[#3B82F6]/60" />
-                          <div className="h-2.5 flex-1 rounded bg-[#3B82F6]/80" />
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <span className="w-8 font-mono text-[10px] text-[#A3A3A3]">A1</span>
-                          <div className="h-2.5 flex-1 rounded bg-emerald-500/70" />
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <span className="w-8 font-mono text-[10px] text-[#A3A3A3]">SFX</span>
-                          <div className="h-2.5 w-12 rounded bg-purple-400/70" />
-                          <div className="h-2.5 w-20 rounded bg-purple-400/70" />
-                          <div className="h-2.5 w-14 rounded bg-purple-400/70" />
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Service & Turnaround Highlights inside Preview Card */}
-                    <div className="mt-5 space-y-2.5 text-xs">
-                      <div className="flex items-center justify-between rounded-lg bg-[#1A1A1A] px-3 py-2.5">
-                        <span className="text-[#A3A3A3]">Turnaround (10–20 min)</span>
-                        <span className="font-semibold text-white">One-Day Delivery</span>
-                      </div>
-                      <div className="flex items-center justify-between rounded-lg bg-[#1A1A1A] px-3 py-2.5">
-                        <span className="text-[#A3A3A3]">Revisions Policy</span>
-                        <span className="font-semibold text-[#FF8500]">Unlimited Free Revisions</span>
-                      </div>
-                    </div>
+                  </div>
+                  <div className="mt-3 grid grid-cols-2 gap-2">
+                    <div className="rounded-xl border border-[#FF8500]/20 bg-[#FF8500]/5 p-3"><Clock className="mb-1 h-4 w-4 text-[#FF8500]" aria-hidden="true"/><p className="text-sm font-extrabold text-white">One-Day Delivery</p><p className="mt-1 text-[10px] text-[#B5B5B5]">10–20 minute videos</p></div>
+                    <div className="rounded-xl border border-[#FF8500]/20 bg-[#FF8500]/5 p-3"><RefreshCw className="mb-1 h-4 w-4 text-[#FF8500]" aria-hidden="true"/><p className="text-sm font-extrabold text-[#FFAA45]">Unlimited</p><p className="mt-1 text-[10px] text-[#B5B5B5]">Free revisions</p></div>
                   </div>
                 </div>
               </div>
