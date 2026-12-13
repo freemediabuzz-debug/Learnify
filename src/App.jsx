@@ -997,7 +997,7 @@ const PricingPage = () => {
             <div className="mt-8 grid items-start gap-6 lg:grid-cols-2">
               <div className="overflow-hidden rounded-3xl border border-[#FF8500]/40 bg-white shadow-xl">
                 <div className="bg-gradient-to-br from-[#392719] via-[#202020] to-[#121212] px-5 py-6 text-white sm:px-6"><div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#FF8500]"><Calculator className="h-5 w-5"/> Transparent pricing • USD</div><h2 className="text-xl font-bold">Standard Duration Pricing Guide</h2><p className="mt-1 text-xs text-[#D4D4D4]">All prices in USD based on final delivered video duration</p></div>
-                <div className="overflow-x-auto"><table className="w-full border-collapse text-left text-sm"><thead><tr className="border-b border-[#E5E5E5] text-xs font-bold uppercase tracking-wider text-[#525252]"><th className="px-4 py-3.5 sm:px-6">Video Duration</th><th className="px-4 py-3.5 sm:px-6">Professional Editing<span className="mt-1 block text-sm text-[#303030]"></th> / min</span></th><th className="px-4 py-3.5 text-[#A64B00] sm:px-6">Complete Production<span className="mt-1 block text-sm text-[#A64B00]">$2 / min</span></th></tr></thead><tbody className="divide-y divide-[#E5E5E5]">{PRICING_TABLE_ROWS.map(row => <tr key={row.minutes} className="even:bg-[#FAFAFA] transition-colors hover:bg-orange-50"><td className="px-4 py-3.5 font-semibold sm:px-6"><span className="inline-flex items-center gap-2"><Clock className="h-4 w-4 shrink-0 text-[#A64B00]"/>{row.minutes} min</span></td><td className="px-4 py-3.5 sm:px-6">${row.editing}</td><td className="bg-orange-50 px-4 py-3.5 font-extrabold text-[#A64B00] sm:px-6">${row.production}</td></tr>)}</tbody></table></div>
+                <div className="overflow-x-auto"><table className="w-full border-collapse text-left text-sm"><thead><tr className="border-b border-[#E5E5E5] text-xs font-bold uppercase tracking-wider text-[#525252]"><th className="px-4 py-3.5 sm:px-6">Video Duration</th><th className="px-4 py-3.5 sm:px-6">Professional Editing<span className="mt-1 block text-sm text-[#303030]">$1 / min</span></th><th className="px-4 py-3.5 text-[#A64B00] sm:px-6">Complete Production<span className="mt-1 block text-sm text-[#A64B00]">$2 / min</span></th></tr></thead><tbody className="divide-y divide-[#E5E5E5]">{PRICING_TABLE_ROWS.map(row => <tr key={row.minutes} className="even:bg-[#FAFAFA] transition-colors hover:bg-orange-50"><td className="px-4 py-3.5 font-semibold sm:px-6"><span className="inline-flex items-center gap-2"><Clock className="h-4 w-4 shrink-0 text-[#A64B00]"/>{row.minutes} min</span></td><td className="px-4 py-3.5 sm:px-6">${row.editing}</td><td className="bg-orange-50 px-4 py-3.5 font-extrabold text-[#A64B00] sm:px-6">${row.production}</td></tr>)}</tbody></table></div>
                 <p className="border-t border-[#E5E5E5] bg-[#F7F7F7] px-5 py-4 text-xs leading-relaxed text-[#525252] sm:px-6">Final pricing is based on the delivered video&apos;s total duration. Additional requirements outside the package can be discussed separately before starting the project.</p>
               </div>
 
@@ -3379,9 +3379,7 @@ export default function App() {
                             Video Duration
                           </th>
                           <th scope="col" className="px-4 py-3.5 sm:px-6">
-                            Professional Editing<span className="mt-1 block text-sm text-[#303030]">
-                          </th> / min</span>
-                          </th>
+                            Professional Editing<span className="mt-1 block text-sm text-[#303030]">$1 / min</span></th>
                           <th scope="col" className="px-4 py-3.5 text-[#A64B00] sm:px-6">
                             Complete Production<span className="mt-1 block text-sm text-[#A64B00]">$2 / min</span>
                           </th>
