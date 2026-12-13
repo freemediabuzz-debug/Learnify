@@ -60,7 +60,7 @@ jobs:
       - name: Render trade license preview
         run: |
           mkdir -p public/documents
-          pdftoppm -f 1 -l 1 -singlefile -scale-to 1800 -jpeg license.pdf public/documents/trade-license
+          cp trade-license.jpg public/documents/trade-license.jpg
           test -s public/documents/trade-license.jpg
 
       - name: Render founder CV preview
