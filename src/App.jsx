@@ -1293,17 +1293,24 @@ const ServicesPage = () => {
       <main id="main-content">
         <section id="services" className="relative overflow-hidden bg-[#F7F7F7] py-20 sm:py-28">
           <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="mx-auto max-w-2xl text-center">
-              <span className="inline-flex rounded-full border border-orange-200 bg-orange-50 px-4 py-2 text-xs font-bold uppercase tracking-widest text-[#A64B00]">
-                What We Offer
-              </span>
-              <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-[#121212] sm:text-5xl">
-                Professional Video Production Services
+            <div className="relative isolate mx-auto max-w-4xl overflow-hidden px-4 py-5 text-center sm:px-8 sm:py-8">
+              <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(255,133,0,0.09),transparent_70%)]" />
+              <div className="flex items-center justify-center gap-3">
+                <span aria-hidden="true" className="h-px w-8 bg-gradient-to-r from-transparent to-[#FF8500] sm:w-16" />
+                <span className="inline-flex items-center gap-2 rounded-full border border-[#FF8500]/35 bg-[#FFF3E5] px-4 py-2 text-[11px] font-extrabold uppercase tracking-widest text-[#9A4500]"><span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#FF8500] shadow-[0_0_8px_rgba(255,133,0,0.5)]" />What We Offer</span>
+                <span aria-hidden="true" className="h-px w-8 bg-gradient-to-l from-transparent to-[#FF8500] sm:w-16" />
+              </div>
+              <h2 className="mt-5 text-3xl font-extrabold leading-[1.08] tracking-tight text-[#121212] sm:text-5xl lg:text-6xl">
+                Professional Video<br className="hidden sm:block" /> <span className="bg-gradient-to-r from-[#994500] via-[#C45A00] to-[#A64B00] bg-clip-text text-transparent">Production Services</span>
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#525252] sm:text-base">
-                From individual video editing to complete content production, choose the service
-                that fits your creative needs.
+              <div aria-hidden="true" className="mx-auto mt-5 flex items-center justify-center gap-1.5"><span className="h-1 w-8 rounded-full bg-[#FF8500]" /><span className="h-1 w-3 rounded-full bg-[#FF8500]/50" /><span className="h-1 w-1 rounded-full bg-[#FF8500]/30" /></div>
+              <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#525252] sm:text-base">
+                From individual video editing to complete content production, choose the service that fits your creative needs.
               </p>
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-2 text-xs font-semibold text-[#303030]">
+                <span className="rounded-full border border-black/10 bg-white px-3 py-2"><span aria-hidden="true" className="mr-1.5 text-[#A64B00]">01</span>Professional Editing</span>
+                <span className="rounded-full border border-[#FF8500]/30 bg-white px-3 py-2"><span aria-hidden="true" className="mr-1.5 text-[#A64B00]">02</span>Complete Production</span>
+              </div>
             </div>
 
             <div className="mt-14 grid items-stretch gap-6 lg:grid-cols-2">
@@ -3008,17 +3015,24 @@ export default function App() {
            =================================================================== */}
         <section id="services" className="relative overflow-hidden bg-[#F7F7F7] py-20 sm:py-28">
           <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="mx-auto max-w-2xl text-center">
-              <span className="inline-flex rounded-full border border-orange-200 bg-orange-50 px-4 py-2 text-xs font-bold uppercase tracking-widest text-[#A64B00]">
-                What We Offer
-              </span>
-              <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-[#121212] sm:text-5xl">
-                Professional Video Production Services
+            <div className="relative isolate mx-auto max-w-4xl overflow-hidden px-4 py-5 text-center sm:px-8 sm:py-8">
+              <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(255,133,0,0.09),transparent_70%)]" />
+              <div className="flex items-center justify-center gap-3">
+                <span aria-hidden="true" className="h-px w-8 bg-gradient-to-r from-transparent to-[#FF8500] sm:w-16" />
+                <span className="inline-flex items-center gap-2 rounded-full border border-[#FF8500]/35 bg-[#FFF3E5] px-4 py-2 text-[11px] font-extrabold uppercase tracking-widest text-[#9A4500]"><span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#FF8500] shadow-[0_0_8px_rgba(255,133,0,0.5)]" />What We Offer</span>
+                <span aria-hidden="true" className="h-px w-8 bg-gradient-to-l from-transparent to-[#FF8500] sm:w-16" />
+              </div>
+              <h2 className="mt-5 text-3xl font-extrabold leading-[1.08] tracking-tight text-[#121212] sm:text-5xl lg:text-6xl">
+                Professional Video<br className="hidden sm:block" /> <span className="bg-gradient-to-r from-[#994500] via-[#C45A00] to-[#A64B00] bg-clip-text text-transparent">Production Services</span>
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#525252] sm:text-base">
-                From individual video editing to complete content production, choose the service
-                that fits your creative needs.
+              <div aria-hidden="true" className="mx-auto mt-5 flex items-center justify-center gap-1.5"><span className="h-1 w-8 rounded-full bg-[#FF8500]" /><span className="h-1 w-3 rounded-full bg-[#FF8500]/50" /><span className="h-1 w-1 rounded-full bg-[#FF8500]/30" /></div>
+              <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#525252] sm:text-base">
+                From individual video editing to complete content production, choose the service that fits your creative needs.
               </p>
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-2 text-xs font-semibold text-[#303030]">
+                <span className="rounded-full border border-black/10 bg-white px-3 py-2"><span aria-hidden="true" className="mr-1.5 text-[#A64B00]">01</span>Professional Editing</span>
+                <span className="rounded-full border border-[#FF8500]/30 bg-white px-3 py-2"><span aria-hidden="true" className="mr-1.5 text-[#A64B00]">02</span>Complete Production</span>
+              </div>
             </div>
 
             <div className="mt-14 grid items-stretch gap-6 lg:grid-cols-2">
