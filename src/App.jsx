@@ -933,9 +933,9 @@ const PricingPage = () => {
     'Additional requirements: ' + (requirements.trim() || 'Not specified')
   ].join('\n');
   const navItems = [
-    ['Home', '/#home'], ['About', '#/about'], ['Services', '#/services'],
-    ['Portfolio', '/#portfolio'], ['Pricing', '#/pricing'],
-    ['Team', '#/team'], ['Contact', '#/contact']
+    ['Home', '/'], ['About', '/about/'], ['Services', '/services/'],
+    ['Portfolio', '/#portfolio'], ['Pricing', '/pricing/'],
+    ['Team', '/team/'], ['Contact', '/contact/']
   ];
 
   useEffect(() => {
@@ -961,7 +961,7 @@ const PricingPage = () => {
           <nav aria-label="Pricing page navigation" className="hidden items-center gap-1 rounded-2xl border border-white/10 bg-white/5 p-1.5 lg:flex">
             {navItems.map(([label, href]) => <a key={label} href={href} aria-current={label === 'Pricing' ? 'page' : undefined} className={`rounded-xl px-3 py-2.5 text-sm font-medium transition hover:bg-white/10 hover:text-[#FFAA45] ${label === 'Pricing' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#E5E5E5]'}`}>{label}</a>)}
           </nav>
-          <a href="#/contact" className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-[#FF8500] px-4 py-2.5 text-sm font-bold text-[#121212] transition hover:bg-[#ff9624]">Contact Us <ArrowRight className="h-4 w-4" /></a>
+          <a href="/contact/" className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-[#FF8500] px-4 py-2.5 text-sm font-bold text-[#121212] transition hover:bg-[#ff9624]">Contact Us <ArrowRight className="h-4 w-4" /></a>
         </div>
         <nav aria-label="Mobile page navigation" className="flex gap-2 overflow-x-auto border-t border-white/10 px-4 py-2 lg:hidden">
           {navItems.map(([label, href]) => <a key={label} href={href} className={`whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold ${label === 'Pricing' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#D4D4D4]'}`}>{label}</a>)}
@@ -1016,7 +1016,7 @@ const PricingPage = () => {
             <div className="mt-12 flex flex-col items-center text-center">
               <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-[#737373]">Want to explore more?</p>
               <a
-                href="/#home"
+                href="/"
                 className="group inline-flex min-h-[58px] items-center justify-center gap-3 rounded-2xl border border-[#39332D] bg-gradient-to-r from-[#24201C] to-[#121212] px-6 py-3.5 text-sm font-bold text-white shadow-[0_10px_30px_rgba(18,18,18,0.16)] transition duration-300 hover:-translate-y-1 hover:border-[#FF8500] hover:shadow-[0_14px_34px_rgba(255,133,0,0.22)] focus:outline-none focus:ring-2 focus:ring-[#FF8500] focus:ring-offset-2 sm:px-8 sm:text-base"
               >
                 <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FF8500] text-[#121212] transition-transform duration-300 group-hover:-translate-x-1">
@@ -1053,20 +1053,20 @@ const PortfolioPage = () => {
     <div className="min-h-screen overflow-x-hidden bg-[#121212] text-white antialiased">
       <header className="sticky top-0 z-40 border-b border-[#FF8500]/30 bg-[#121212]/95 text-white shadow-lg backdrop-blur-xl">
         <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:min-h-20 sm:px-6 lg:px-8">
-          <a href="/#home" aria-label="Learnify Home" className="inline-flex items-center gap-3 rounded-lg">
+          <a href="/" aria-label="Learnify Home" className="inline-flex items-center gap-3 rounded-lg">
             <span className="rounded-xl border border-white/10 bg-white px-3 py-2"><LearnifyLogo variant="light" className="h-7 w-auto sm:h-8" /></span>
             <span className="hidden border-l border-white/15 pl-3 text-[10px] font-semibold uppercase leading-tight tracking-widest text-[#D4D4D4] sm:block">Creative<br/>Production</span>
           </a>
           <nav aria-label="Portfolio page navigation" className="hidden items-center gap-1 rounded-2xl border border-white/10 bg-white/5 p-1.5 lg:flex">
-            {[['Home','/#home'],['About','#/about'],['Services','#/services'],['Portfolio','#/portfolio'],['Pricing','#/pricing'],['Team','#/team'],['Contact','#/contact']].map(([label,href]) => <a key={label} href={href} aria-current={label === 'Portfolio' ? 'page' : undefined} className={`rounded-xl px-3 py-2.5 text-sm font-medium transition hover:bg-white/10 hover:text-[#FFAA45] ${label === 'Portfolio' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#E5E5E5]'}`}>{label}</a>)}
+            {[['Home','/'],['About','/about/'],['Services','/services/'],['Portfolio','/portfolio/'],['Pricing','/pricing/'],['Team','/team/'],['Contact','/contact/']].map(([label,href]) => <a key={label} href={href} aria-current={label === 'Portfolio' ? 'page' : undefined} className={`rounded-xl px-3 py-2.5 text-sm font-medium transition hover:bg-white/10 hover:text-[#FFAA45] ${label === 'Portfolio' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#E5E5E5]'}`}>{label}</a>)}
           </nav>
-          <a href="#/contact" className="group relative isolate inline-flex min-h-[44px] items-center justify-center gap-2 overflow-hidden rounded-xl border border-[#FFAA45]/80 bg-gradient-to-br from-[#FFB34D] via-[#FF8500] to-[#F57200] px-3 py-1.5 text-left text-[#121212] shadow-[0_4px_20px_rgba(255,133,0,0.3)] transition duration-300 hover:shadow-[0_6px_28px_rgba(255,133,0,0.55)] motion-safe:hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFAA45]"><span aria-hidden="true" className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:translate-x-full" />
+          <a href="/contact/" className="group relative isolate inline-flex min-h-[44px] items-center justify-center gap-2 overflow-hidden rounded-xl border border-[#FFAA45]/80 bg-gradient-to-br from-[#FFB34D] via-[#FF8500] to-[#F57200] px-3 py-1.5 text-left text-[#121212] shadow-[0_4px_20px_rgba(255,133,0,0.3)] transition duration-300 hover:shadow-[0_6px_28px_rgba(255,133,0,0.55)] motion-safe:hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFAA45]"><span aria-hidden="true" className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:translate-x-full" />
               <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#191919] text-[#FFAA45]"><Calculator className="h-4 w-4" aria-hidden="true" /></span>
               <span className="relative whitespace-nowrap"><span className="block text-[9px] font-bold tracking-wider">PROJECT ESTIMATE</span><span className="block text-sm font-extrabold leading-tight">Get a Quote</span></span>
               <ArrowUpRight aria-hidden="true" className="relative h-4 w-4 shrink-0 motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" /></a>
         </div>
         <nav aria-label="Mobile page navigation" className="flex gap-2 overflow-x-auto border-t border-white/10 px-4 py-2 lg:hidden">
-          {[['Home','/#home'],['About','#/about'],['Services','#/services'],['Portfolio','#/portfolio'],['Pricing','#/pricing'],['Team','#/team'],['Contact','#/contact']].map(([label,href]) => <a key={label} href={href} className={`whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold ${label === 'Portfolio' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#D4D4D4]'}`}>{label}</a>)}
+          {[['Home','/'],['About','/about/'],['Services','/services/'],['Portfolio','/portfolio/'],['Pricing','/pricing/'],['Team','/team/'],['Contact','/contact/']].map(([label,href]) => <a key={label} href={href} className={`whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold ${label === 'Portfolio' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#D4D4D4]'}`}>{label}</a>)}
         </nav>
       </header>
       <main id="main-content">
@@ -1243,14 +1243,14 @@ const PortfolioPage = () => {
           </div>
         </section>
         <div className="bg-[#121212] px-4 pb-16 text-center">
-          <a href="/#home" className="group inline-flex min-h-[56px] items-center gap-3 rounded-2xl border border-[#39332D] bg-gradient-to-r from-[#24201C] to-[#121212] px-7 py-3.5 text-sm font-bold text-white shadow-lg transition hover:-translate-y-1 hover:border-[#FF8500] hover:shadow-[0_14px_34px_rgba(255,133,0,0.22)] focus:outline-none focus:ring-2 focus:ring-[#FF8500]">
+          <a href="/" className="group inline-flex min-h-[56px] items-center gap-3 rounded-2xl border border-[#39332D] bg-gradient-to-r from-[#24201C] to-[#121212] px-7 py-3.5 text-sm font-bold text-white shadow-lg transition hover:-translate-y-1 hover:border-[#FF8500] hover:shadow-[0_14px_34px_rgba(255,133,0,0.22)] focus:outline-none focus:ring-2 focus:ring-[#FF8500]">
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FF8500] text-[#121212]"><ArrowRight className="h-4 w-4 rotate-180" /></span>
             Back to Learnify Home
           </a>
         </div>
       </main>
       <footer className="border-t border-[#FF8500]/25 bg-[#121212] py-8 text-center text-xs text-[#A3A3A3]"><p>© {new Date().getFullYear()} Learnify. All Rights Reserved.</p><p className="mt-2">Professional Video Production &amp; Editing Agency</p></footer>
-      <PortfolioModal project={selectedProject} onClose={() => setSelectedProject(null)} onSelectQuote={() => { window.location.href = '#/contact'; }} />
+      <PortfolioModal project={selectedProject} onClose={() => setSelectedProject(null)} onSelectQuote={() => { window.location.href = '/contact/'; }} />
     </div>
   );
 };
@@ -1274,20 +1274,20 @@ const ServicesPage = () => {
       `}</style>
       <header className="sticky top-0 z-40 border-b border-[#FF8500]/30 bg-[#121212]/95 text-white shadow-lg backdrop-blur-xl">
         <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:min-h-20 sm:px-6 lg:px-8">
-          <a href="/#home" aria-label="Learnify Home" className="inline-flex items-center gap-3 rounded-lg">
+          <a href="/" aria-label="Learnify Home" className="inline-flex items-center gap-3 rounded-lg">
             <span className="rounded-xl border border-white/10 bg-white px-3 py-2"><LearnifyLogo variant="light" className="h-7 w-auto sm:h-8" /></span>
             <span className="hidden border-l border-white/15 pl-3 text-[10px] font-semibold uppercase leading-tight tracking-widest text-[#D4D4D4] sm:block">Creative<br/>Production</span>
           </a>
           <nav aria-label="Services page navigation" className="hidden items-center gap-1 rounded-2xl border border-white/10 bg-white/5 p-1.5 lg:flex">
-            {[['Home','/#home'],['About','#/about'],['Services','#/services'],['Portfolio','#/portfolio'],['Pricing','#/pricing'],['Team','#/team'],['Contact','#/contact']].map(([label,href]) => <a key={label} href={href} aria-current={label === 'Services' ? 'page' : undefined} className={`rounded-xl px-3 py-2.5 text-sm font-medium transition hover:bg-white/10 hover:text-[#FFAA45] ${label === 'Services' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#E5E5E5]'}`}>{label}</a>)}
+            {[['Home','/'],['About','/about/'],['Services','/services/'],['Portfolio','/portfolio/'],['Pricing','/pricing/'],['Team','/team/'],['Contact','/contact/']].map(([label,href]) => <a key={label} href={href} aria-current={label === 'Services' ? 'page' : undefined} className={`rounded-xl px-3 py-2.5 text-sm font-medium transition hover:bg-white/10 hover:text-[#FFAA45] ${label === 'Services' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#E5E5E5]'}`}>{label}</a>)}
           </nav>
-          <a href="#/contact" className="group relative isolate inline-flex min-h-[44px] items-center justify-center gap-2 overflow-hidden rounded-xl border border-[#FFAA45]/80 bg-gradient-to-br from-[#FFB34D] via-[#FF8500] to-[#F57200] px-3 py-1.5 text-left text-[#121212] shadow-[0_4px_20px_rgba(255,133,0,0.3)] transition duration-300 hover:shadow-[0_6px_28px_rgba(255,133,0,0.55)] motion-safe:hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFAA45]"><span aria-hidden="true" className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:translate-x-full" />
+          <a href="/contact/" className="group relative isolate inline-flex min-h-[44px] items-center justify-center gap-2 overflow-hidden rounded-xl border border-[#FFAA45]/80 bg-gradient-to-br from-[#FFB34D] via-[#FF8500] to-[#F57200] px-3 py-1.5 text-left text-[#121212] shadow-[0_4px_20px_rgba(255,133,0,0.3)] transition duration-300 hover:shadow-[0_6px_28px_rgba(255,133,0,0.55)] motion-safe:hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFAA45]"><span aria-hidden="true" className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:translate-x-full" />
               <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#191919] text-[#FFAA45]"><Calculator className="h-4 w-4" aria-hidden="true" /></span>
               <span className="relative whitespace-nowrap"><span className="block text-[9px] font-bold tracking-wider">PROJECT ESTIMATE</span><span className="block text-sm font-extrabold leading-tight">Get a Quote</span></span>
               <ArrowUpRight aria-hidden="true" className="relative h-4 w-4 shrink-0 motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" /></a>
         </div>
         <nav aria-label="Mobile page navigation" className="flex gap-2 overflow-x-auto border-t border-white/10 px-4 py-2 lg:hidden">
-          {[['Home','/#home'],['About','#/about'],['Services','#/services'],['Portfolio','#/portfolio'],['Pricing','#/pricing'],['Team','#/team'],['Contact','#/contact']].map(([label,href]) => <a key={label} href={href} className={`whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold ${label === 'Services' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#D4D4D4]'}`}>{label}</a>)}
+          {[['Home','/'],['About','/about/'],['Services','/services/'],['Portfolio','/portfolio/'],['Pricing','/pricing/'],['Team','/team/'],['Contact','/contact/']].map(([label,href]) => <a key={label} href={href} className={`whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold ${label === 'Services' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#D4D4D4]'}`}>{label}</a>)}
         </nav>
       </header>
       <main id="main-content">
@@ -1383,7 +1383,7 @@ const ServicesPage = () => {
                   <div className="mt-8 flex flex-col gap-2.5 border-t border-[#E5E5E5] pt-6 xl:flex-row">
                     <button
                       type="button"
-                      onClick={() => { window.location.hash = '/pricing'; }}
+                      onClick={() => { window.location.assign('/pricing/'); }}
                       className={`group inline-flex min-h-[54px] flex-1 items-center justify-center gap-2 rounded-2xl border border-[#FF8500]/40 px-4 py-3 text-sm font-bold shadow-lg transition-all duration-300 motion-safe:hover:-translate-y-1 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#FF8500] ${
                         pkg.highlighted
                           ? 'bg-gradient-to-r from-[#FF8500] to-[#FFB347] text-[#121212] hover:shadow-orange-300/60'
@@ -1414,7 +1414,7 @@ const ServicesPage = () => {
           </div>
         </section>
         <div className="bg-[#F7F7F7] px-4 pb-16 text-center">
-          <a href="/#home" className="group inline-flex min-h-[56px] items-center gap-3 rounded-2xl border border-[#39332D] bg-gradient-to-r from-[#24201C] to-[#121212] px-7 py-3.5 text-sm font-bold text-white shadow-lg transition hover:-translate-y-1 hover:border-[#FF8500] hover:shadow-[0_14px_34px_rgba(255,133,0,0.22)] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"><span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FF8500] text-[#121212]"><ArrowRight className="h-4 w-4 rotate-180" /></span>Back to Learnify Home</a>
+          <a href="/" className="group inline-flex min-h-[56px] items-center gap-3 rounded-2xl border border-[#39332D] bg-gradient-to-r from-[#24201C] to-[#121212] px-7 py-3.5 text-sm font-bold text-white shadow-lg transition hover:-translate-y-1 hover:border-[#FF8500] hover:shadow-[0_14px_34px_rgba(255,133,0,0.22)] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"><span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FF8500] text-[#121212]"><ArrowRight className="h-4 w-4 rotate-180" /></span>Back to Learnify Home</a>
         </div>
       </main>
       <footer className="border-t border-[#FF8500]/25 bg-[#121212] py-8 text-center text-xs text-[#A3A3A3]"><p>© {new Date().getFullYear()} Learnify. All Rights Reserved.</p><p className="mt-2">Professional Video Production &amp; Editing Agency</p></footer>
@@ -1448,20 +1448,20 @@ const TeamPage = () => {
       `}</style>
       <header className="sticky top-0 z-40 border-b border-[#FF8500]/30 bg-[#121212]/95 text-white shadow-lg backdrop-blur-xl">
         <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:min-h-20 sm:px-6 lg:px-8">
-          <a href="/#home" aria-label="Learnify Home" className="inline-flex items-center gap-3 rounded-lg">
+          <a href="/" aria-label="Learnify Home" className="inline-flex items-center gap-3 rounded-lg">
             <span className="rounded-xl border border-white/10 bg-white px-3 py-2"><LearnifyLogo variant="light" className="h-7 w-auto sm:h-8" /></span>
             <span className="hidden border-l border-white/15 pl-3 text-[10px] font-semibold uppercase leading-tight tracking-widest text-[#D4D4D4] sm:block">Creative<br/>Production</span>
           </a>
           <nav aria-label="Team page navigation" className="hidden items-center gap-1 rounded-2xl border border-white/10 bg-white/5 p-1.5 lg:flex">
-            {[['Home','/#home'],['About','#/about'],['Services','#/services'],['Portfolio','#/portfolio'],['Pricing','#/pricing'],['Team','#/team'],['Contact','#/contact']].map(([label,href]) => <a key={label} href={href} aria-current={label === 'Team' ? 'page' : undefined} className={`rounded-xl px-3 py-2.5 text-sm font-medium transition hover:bg-white/10 hover:text-[#FFAA45] ${label === 'Team' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#E5E5E5]'}`}>{label}</a>)}
+            {[['Home','/'],['About','/about/'],['Services','/services/'],['Portfolio','/portfolio/'],['Pricing','/pricing/'],['Team','/team/'],['Contact','/contact/']].map(([label,href]) => <a key={label} href={href} aria-current={label === 'Team' ? 'page' : undefined} className={`rounded-xl px-3 py-2.5 text-sm font-medium transition hover:bg-white/10 hover:text-[#FFAA45] ${label === 'Team' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#E5E5E5]'}`}>{label}</a>)}
           </nav>
-          <a href="#/contact" className="group relative isolate inline-flex min-h-[44px] items-center justify-center gap-2 overflow-hidden rounded-xl border border-[#FFAA45]/80 bg-gradient-to-br from-[#FFB34D] via-[#FF8500] to-[#F57200] px-3 py-1.5 text-left text-[#121212] shadow-[0_4px_20px_rgba(255,133,0,0.3)] transition duration-300 hover:shadow-[0_6px_28px_rgba(255,133,0,0.55)] motion-safe:hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFAA45]"><span aria-hidden="true" className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:translate-x-full" />
+          <a href="/contact/" className="group relative isolate inline-flex min-h-[44px] items-center justify-center gap-2 overflow-hidden rounded-xl border border-[#FFAA45]/80 bg-gradient-to-br from-[#FFB34D] via-[#FF8500] to-[#F57200] px-3 py-1.5 text-left text-[#121212] shadow-[0_4px_20px_rgba(255,133,0,0.3)] transition duration-300 hover:shadow-[0_6px_28px_rgba(255,133,0,0.55)] motion-safe:hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFAA45]"><span aria-hidden="true" className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:translate-x-full" />
               <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#191919] text-[#FFAA45]"><Calculator className="h-4 w-4" aria-hidden="true" /></span>
               <span className="relative whitespace-nowrap"><span className="block text-[9px] font-bold tracking-wider">PROJECT ESTIMATE</span><span className="block text-sm font-extrabold leading-tight">Get a Quote</span></span>
               <ArrowUpRight aria-hidden="true" className="relative h-4 w-4 shrink-0 motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" /></a>
         </div>
         <nav aria-label="Mobile page navigation" className="flex gap-2 overflow-x-auto border-t border-white/10 px-4 py-2 lg:hidden">
-          {[['Home','/#home'],['About','#/about'],['Services','#/services'],['Portfolio','#/portfolio'],['Pricing','#/pricing'],['Team','#/team'],['Contact','#/contact']].map(([label,href]) => <a key={label} href={href} className={`whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold ${label === 'Team' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#D4D4D4]'}`}>{label}</a>)}
+          {[['Home','/'],['About','/about/'],['Services','/services/'],['Portfolio','/portfolio/'],['Pricing','/pricing/'],['Team','/team/'],['Contact','/contact/']].map(([label,href]) => <a key={label} href={href} className={`whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold ${label === 'Team' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#D4D4D4]'}`}>{label}</a>)}
         </nav>
       </header>
       <main id="main-content">
@@ -1534,7 +1534,7 @@ const TeamPage = () => {
 <div className="flex justify-center rounded-xl bg-[#202020] p-3 sm:p-5"><img key={teamId.initials + idSide} src={import.meta.env.BASE_URL + 'team/ids/' + TEAM_ID_FILES[teamId.initials].replace(/\.pdf$/i, '') + '-' + idSide + '.png'} alt={teamId.name + (idSide === 1 ? ' ID card front' : ' ID card back')} className="block max-h-[58dvh] max-w-full rounded-lg object-contain shadow-xl" /></div><p className="mt-3 text-center text-xs text-gray-400">Side {idSide} of 2 · Company identification</p></>}
 </dialog></section>
         <div className="bg-[#F7F7F7] px-4 pb-16 text-center">
-          <a href="/#home" className="group inline-flex min-h-[56px] items-center gap-3 rounded-2xl border border-[#39332D] bg-gradient-to-r from-[#24201C] to-[#121212] px-7 py-3.5 text-sm font-bold text-white shadow-lg transition hover:-translate-y-1 hover:border-[#FF8500] hover:shadow-[0_14px_34px_rgba(255,133,0,0.22)] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"><span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FF8500] text-[#121212]"><ArrowRight className="h-4 w-4 rotate-180" /></span>Back to Learnify Home</a>
+          <a href="/" className="group inline-flex min-h-[56px] items-center gap-3 rounded-2xl border border-[#39332D] bg-gradient-to-r from-[#24201C] to-[#121212] px-7 py-3.5 text-sm font-bold text-white shadow-lg transition hover:-translate-y-1 hover:border-[#FF8500] hover:shadow-[0_14px_34px_rgba(255,133,0,0.22)] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"><span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FF8500] text-[#121212]"><ArrowRight className="h-4 w-4 rotate-180" /></span>Back to Learnify Home</a>
         </div>
       </main>
       <footer className="border-t border-[#FF8500]/25 bg-[#121212] py-8 text-center text-xs text-[#A3A3A3]"><p>© {new Date().getFullYear()} Learnify. All Rights Reserved.</p><p className="mt-2">Professional Video Production &amp; Editing Agency</p></footer>
@@ -1568,17 +1568,17 @@ const InquiryPage = ({
       `}</style>
       <header className="sticky top-0 z-40 border-b border-[#FF8500]/30 bg-[#121212]/95 text-white shadow-lg backdrop-blur-xl">
         <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:min-h-20 sm:px-6 lg:px-8">
-          <a href="/#home" aria-label="Learnify Home" className="inline-flex items-center gap-3 rounded-lg">
+          <a href="/" aria-label="Learnify Home" className="inline-flex items-center gap-3 rounded-lg">
             <span className="rounded-xl border border-white/10 bg-white px-3 py-2"><LearnifyLogo variant="light" className="h-7 w-auto sm:h-8" /></span>
             <span className="hidden border-l border-white/15 pl-3 text-[10px] font-semibold uppercase leading-tight tracking-widest text-[#D4D4D4] sm:block">Creative<br/>Production</span>
           </a>
           <nav aria-label="Project inquiry navigation" className="hidden items-center gap-1 rounded-2xl border border-white/10 bg-white/5 p-1.5 lg:flex">
-            {[['Home','/#home'],['About','#/about'],['Services','#/services'],['Portfolio','#/portfolio'],['Pricing','#/pricing'],['Team','#/team'],['Contact','#/contact']].map(([label,href]) => <a key={label} href={href} aria-current={label === 'Contact' ? 'page' : undefined} className={`rounded-xl px-3 py-2.5 text-sm font-medium transition hover:bg-white/10 hover:text-[#FFAA45] ${label === 'Contact' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#E5E5E5]'}`}>{label}</a>)}
+            {[['Home','/'],['About','/about/'],['Services','/services/'],['Portfolio','/portfolio/'],['Pricing','/pricing/'],['Team','/team/'],['Contact','/contact/']].map(([label,href]) => <a key={label} href={href} aria-current={label === 'Contact' ? 'page' : undefined} className={`rounded-xl px-3 py-2.5 text-sm font-medium transition hover:bg-white/10 hover:text-[#FFAA45] ${label === 'Contact' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#E5E5E5]'}`}>{label}</a>)}
           </nav>
           <a href={defaultWhatsAppHref} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-[#FF8500] px-4 py-2.5 text-sm font-bold text-[#121212] transition hover:bg-[#ff9624]">WhatsApp Us <ExternalLink className="h-4 w-4" /></a>
         </div>
         <nav aria-label="Mobile page navigation" className="flex gap-2 overflow-x-auto border-t border-white/10 px-4 py-2 lg:hidden">
-          {[['Home','/#home'],['Services','#/services'],['Portfolio','#/portfolio'],['Pricing','#/pricing'],['Team','#/team'],['Contact','#/contact']].map(([label,href]) => <a key={label} href={href} className={`whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold ${label === 'Contact' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#D4D4D4]'}`}>{label}</a>)}
+          {[['Home','/'],['Services','/services/'],['Portfolio','/portfolio/'],['Pricing','/pricing/'],['Team','/team/'],['Contact','/contact/']].map(([label,href]) => <a key={label} href={href} className={`whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold ${label === 'Contact' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#D4D4D4]'}`}>{label}</a>)}
         </nav>
       </header>
       <main id="main-content">
@@ -1963,7 +1963,7 @@ const InquiryPage = ({
           </div>
         </section>
         <div className="bg-[#F7F7F7] px-4 pb-16 text-center">
-          <a href="/#home" className="group inline-flex min-h-[56px] items-center gap-3 rounded-2xl border border-[#39332D] bg-gradient-to-r from-[#24201C] to-[#121212] px-7 py-3.5 text-sm font-bold text-white shadow-lg transition hover:-translate-y-1 hover:border-[#FF8500] hover:shadow-[0_14px_34px_rgba(255,133,0,0.22)] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"><span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FF8500] text-[#121212]"><ArrowRight className="h-4 w-4 rotate-180" /></span>Back to Learnify Home</a>
+          <a href="/" className="group inline-flex min-h-[56px] items-center gap-3 rounded-2xl border border-[#39332D] bg-gradient-to-r from-[#24201C] to-[#121212] px-7 py-3.5 text-sm font-bold text-white shadow-lg transition hover:-translate-y-1 hover:border-[#FF8500] hover:shadow-[0_14px_34px_rgba(255,133,0,0.22)] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"><span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FF8500] text-[#121212]"><ArrowRight className="h-4 w-4 rotate-180" /></span>Back to Learnify Home</a>
         </div>
       </main>
       <footer className="border-t border-[#FF8500]/25 bg-[#121212] py-8 text-center text-xs text-[#A3A3A3]"><p>© {new Date().getFullYear()} Learnify. All Rights Reserved.</p><p className="mt-2">Professional Video Production &amp; Editing Agency</p></footer>
@@ -1977,14 +1977,14 @@ const AboutPage = () => {
     document.title = 'About Learnify | Creative Production Partner';
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, []);
-  const nav = [['Home','/#home'],['About','#/about'],['Services','#/services'],['Portfolio','#/portfolio'],['Pricing','#/pricing'],['Team','#/team'],['Contact','#/contact']];
+  const nav = [['Home','/'],['About','/about/'],['Services','/services/'],['Portfolio','/portfolio/'],['Pricing','/pricing/'],['Team','/team/'],['Contact','/contact/']];
   return (
     <div className="min-h-screen overflow-x-hidden bg-white text-[#121212] antialiased">
       <header className="sticky top-0 z-40 border-b border-[#FF8500]/30 bg-[#121212]/95 text-white shadow-lg backdrop-blur-xl">
         <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:min-h-20 sm:px-6 lg:px-8">
-          <a href="/#home" aria-label="Learnify Home" className="inline-flex items-center gap-3 rounded-lg"><span className="rounded-xl border border-white/10 bg-white px-3 py-2"><LearnifyLogo variant="light" className="h-7 w-auto sm:h-8" /></span><span className="hidden border-l border-white/15 pl-3 text-[10px] font-semibold uppercase leading-tight tracking-widest text-[#D4D4D4] sm:block">Creative<br/>Production</span></a>
+          <a href="/" aria-label="Learnify Home" className="inline-flex items-center gap-3 rounded-lg"><span className="rounded-xl border border-white/10 bg-white px-3 py-2"><LearnifyLogo variant="light" className="h-7 w-auto sm:h-8" /></span><span className="hidden border-l border-white/15 pl-3 text-[10px] font-semibold uppercase leading-tight tracking-widest text-[#D4D4D4] sm:block">Creative<br/>Production</span></a>
           <nav aria-label="About page navigation" className="hidden items-center gap-1 rounded-2xl border border-white/10 bg-white/5 p-1.5 lg:flex">{nav.map(([label,href]) => <a key={label} href={href} aria-current={label === 'About' ? 'page' : undefined} className={`rounded-xl px-3 py-2.5 text-sm font-medium transition hover:bg-white/10 hover:text-[#FFAA45] ${label === 'About' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#E5E5E5]'}`}>{label}</a>)}</nav>
-          <a href="#/pricing" className="group relative isolate inline-flex min-h-[44px] items-center justify-center gap-2 overflow-hidden rounded-xl border border-[#FFAA45]/80 bg-gradient-to-br from-[#FFB34D] via-[#FF8500] to-[#F57200] px-3 py-1.5 text-left text-[#121212] shadow-[0_4px_20px_rgba(255,133,0,0.3)] transition duration-300 hover:shadow-[0_6px_28px_rgba(255,133,0,0.55)] motion-safe:hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFAA45]"><span aria-hidden="true" className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:translate-x-full" />
+          <a href="/pricing/" className="group relative isolate inline-flex min-h-[44px] items-center justify-center gap-2 overflow-hidden rounded-xl border border-[#FFAA45]/80 bg-gradient-to-br from-[#FFB34D] via-[#FF8500] to-[#F57200] px-3 py-1.5 text-left text-[#121212] shadow-[0_4px_20px_rgba(255,133,0,0.3)] transition duration-300 hover:shadow-[0_6px_28px_rgba(255,133,0,0.55)] motion-safe:hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFAA45]"><span aria-hidden="true" className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:translate-x-full" />
               <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#191919] text-[#FFAA45]"><Calculator className="h-4 w-4" aria-hidden="true" /></span>
               <span className="relative whitespace-nowrap"><span className="block text-[9px] font-bold tracking-wider">PROJECT ESTIMATE</span><span className="block text-sm font-extrabold leading-tight">Get a Quote</span></span>
               <ArrowUpRight aria-hidden="true" className="relative h-4 w-4 shrink-0 motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" /></a>
@@ -2037,7 +2037,7 @@ const AboutPage = () => {
                 <div className="mt-8 flex flex-wrap items-center gap-3">
                   <button
                     type="button"
-                    onClick={() => { window.location.hash = '/services'; }}
+                    onClick={() => { window.location.assign('/services/'); }}
                     className="group inline-flex min-h-[50px] items-center justify-center gap-3 rounded-xl border border-[#39332D] bg-gradient-to-r from-[#24201C] to-[#121212] px-5 py-3 text-sm font-bold text-white shadow-md transition duration-300 hover:-translate-y-0.5 hover:border-[#FF8500] hover:shadow-[0_10px_26px_rgba(255,133,0,0.18)] focus:outline-none focus:ring-2 focus:ring-[#FF8500] sm:px-6"
                   >
                     <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#FF8500] text-[#121212] transition-transform duration-300 group-hover:scale-110"><Film className="h-4 w-4" /></span>
@@ -2046,7 +2046,7 @@ const AboutPage = () => {
                   </button>
                   <button
                     type="button"
-                    onClick={() => { window.location.hash = '/team'; }}
+                    onClick={() => { window.location.assign('/team/'); }}
                     className="group inline-flex min-h-[50px] items-center justify-center gap-3 rounded-xl border border-[#39332D] bg-gradient-to-r from-[#24201C] to-[#121212] px-5 py-3 text-sm font-bold text-white shadow-md transition duration-300 hover:-translate-y-0.5 hover:border-[#FF8500] hover:shadow-[0_10px_26px_rgba(255,133,0,0.18)] focus:outline-none focus:ring-2 focus:ring-[#FF8500] sm:px-6"
                   >
                     <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#FF8500] text-[#121212] transition-transform duration-300 group-hover:scale-110"><Users className="h-4 w-4" /></span>
@@ -2106,7 +2106,7 @@ const AboutPage = () => {
             </div>
           </div>
         </section>
-        <div className="bg-[#F7F7F7] px-4 pb-16 text-center"><a href="/#home" className="group inline-flex min-h-[56px] items-center gap-3 rounded-2xl border border-[#39332D] bg-gradient-to-r from-[#24201C] to-[#121212] px-7 py-3.5 text-sm font-bold text-white shadow-lg transition hover:-translate-y-1 hover:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"><span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FF8500] text-[#121212]"><ArrowRight className="h-4 w-4 rotate-180" /></span>Back to Learnify Home</a></div>
+        <div className="bg-[#F7F7F7] px-4 pb-16 text-center"><a href="/" className="group inline-flex min-h-[56px] items-center gap-3 rounded-2xl border border-[#39332D] bg-gradient-to-r from-[#24201C] to-[#121212] px-7 py-3.5 text-sm font-bold text-white shadow-lg transition hover:-translate-y-1 hover:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"><span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FF8500] text-[#121212]"><ArrowRight className="h-4 w-4 rotate-180" /></span>Back to Learnify Home</a></div>
       </main>
       <footer className="border-t border-[#FF8500]/25 bg-[#121212] py-8 text-center text-xs text-[#A3A3A3]"><p>© {new Date().getFullYear()} Learnify. All Rights Reserved.</p><p className="mt-2">Professional Video Production &amp; Editing Agency</p></footer>
     </div>
@@ -2122,20 +2122,20 @@ export default function App() {
   // Navigation & Active Section Tracking
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeNav, setActiveNav] = useState('home');
-  const [isPricingPage, setIsPricingPage] = useState(() => window.location.hash === '#/pricing');
-  const [isPortfolioPage, setIsPortfolioPage] = useState(() => window.location.hash === '#/portfolio');
-  const [isServicesPage, setIsServicesPage] = useState(() => window.location.hash === '#/services');
-  const [isTeamPage, setIsTeamPage] = useState(() => window.location.hash === '#/team');
-  const [isInquiryPage, setIsInquiryPage] = useState(() => window.location.hash === '#/contact');
-  const [isAboutPage, setIsAboutPage] = useState(() => window.location.hash === '#/about');
+  const [isPricingPage, setIsPricingPage] = useState(() => window.location.pathname.replace(/\/$/, '') === '/pricing');
+  const [isPortfolioPage, setIsPortfolioPage] = useState(() => window.location.pathname.replace(/\/$/, '') === '/portfolio');
+  const [isServicesPage, setIsServicesPage] = useState(() => window.location.pathname.replace(/\/$/, '') === '/services');
+  const [isTeamPage, setIsTeamPage] = useState(() => window.location.pathname.replace(/\/$/, '') === '/team');
+  const [isInquiryPage, setIsInquiryPage] = useState(() => window.location.pathname.replace(/\/$/, '') === '/contact');
+  const [isAboutPage, setIsAboutPage] = useState(() => window.location.pathname.replace(/\/$/, '') === '/about');
   useEffect(() => {
     const syncRoute = () => {
-      setIsPricingPage(window.location.hash === '#/pricing');
-      setIsPortfolioPage(window.location.hash === '#/portfolio');
-      setIsServicesPage(window.location.hash === '#/services');
-      setIsTeamPage(window.location.hash === '#/team');
-      setIsInquiryPage(window.location.hash === '#/contact');
-      setIsAboutPage(window.location.hash === '#/about');
+      setIsPricingPage(window.location.pathname.replace(/\/$/, '') === '/pricing');
+      setIsPortfolioPage(window.location.pathname.replace(/\/$/, '') === '/portfolio');
+      setIsServicesPage(window.location.pathname.replace(/\/$/, '') === '/services');
+      setIsTeamPage(window.location.pathname.replace(/\/$/, '') === '/team');
+      setIsInquiryPage(window.location.pathname.replace(/\/$/, '') === '/contact');
+      setIsAboutPage(window.location.pathname.replace(/\/$/, '') === '/about');
     };
     window.addEventListener('hashchange', syncRoute);
     return () => window.removeEventListener('hashchange', syncRoute);
@@ -2558,10 +2558,10 @@ export default function App() {
               return (
                 <a
                   key={link.id}
-                  href={`#${link.id}`}
+                  href={link.id === 'home' ? '/' : `/${link.id}/`}
                   onClick={(e) => {
                     e.preventDefault();
-                    window.location.hash = link.id === 'home' ? '/home' : `/${link.id}`;
+                    window.location.assign(link.id === 'home' ? '/' : `/${link.id}/`);
                   }}
                   aria-current={isActive ? 'page' : undefined}
                   className={`relative rounded-xl px-3 py-2.5 text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#FF8500] ${
@@ -2580,7 +2580,7 @@ export default function App() {
           <div className="flex items-center gap-2 sm:gap-3">
             <button
               type="button"
-              onClick={() => { window.location.hash = '/pricing'; }}
+              onClick={() => { window.location.assign('/pricing/'); }}
               className="group relative isolate hidden sm:inline-flex min-h-[44px] items-center justify-center gap-2 overflow-hidden rounded-xl border border-[#FFAA45]/80 bg-gradient-to-br from-[#FFB34D] via-[#FF8500] to-[#F57200] px-3 py-1.5 text-left text-[#121212] shadow-[0_4px_20px_rgba(255,133,0,0.3)] transition duration-300 hover:shadow-[0_6px_28px_rgba(255,133,0,0.55)] motion-safe:hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFAA45]"
             >
               <span aria-hidden="true" className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:translate-x-full" />
@@ -2614,10 +2614,10 @@ export default function App() {
                 return (
                   <a
                     key={link.id}
-                    href={`#${link.id}`}
+                    href={link.id === 'home' ? '/' : `/${link.id}/`}
                     onClick={(e) => {
                       e.preventDefault();
-                      window.location.hash = link.id === 'home' ? '/home' : `/${link.id}`;
+                      window.location.assign(link.id === 'home' ? '/' : `/${link.id}/`);
                     }}
                     className={`flex min-h-[44px] items-center justify-between rounded-xl px-4 py-2.5 text-base font-medium transition ${
                       isActive
@@ -2633,7 +2633,7 @@ export default function App() {
               <div className="pt-3">
                 <button
                   type="button"
-                  onClick={() => { window.location.hash = '/pricing'; }}
+                  onClick={() => { window.location.assign('/pricing/'); }}
                   className="group relative isolate inline-flex min-h-[44px] items-center justify-center gap-2 overflow-hidden rounded-xl border border-[#FFAA45]/80 bg-gradient-to-br from-[#FFB34D] via-[#FF8500] to-[#F57200] px-3 py-1.5 text-left text-[#121212] shadow-[0_4px_20px_rgba(255,133,0,0.3)] transition duration-300 hover:shadow-[0_6px_28px_rgba(255,133,0,0.55)] motion-safe:hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFAA45] w-full"
                 >
                   <span aria-hidden="true" className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:translate-x-full" />
@@ -2704,7 +2704,7 @@ export default function App() {
                     <span><span className="block text-[10px] font-bold tracking-wider text-[#FFAA45]">REGISTERED BUSINESS</span><span className="block text-sm font-bold">View Trade License</span></span>
                     <ArrowUpRight className="h-4 w-4 shrink-0 text-[#FF8500] transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" />
                   </button>
-                  <button type="button" onClick={() => { window.location.hash = '/portfolio'; }} className="group inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-[#FF8500]/70 bg-gradient-to-r from-[#302315] to-[#191919] px-3 py-2 text-left text-white shadow-[0_4px_18px_rgba(255,133,0,0.18)] transition hover:border-[#FF8500] hover:shadow-[0_4px_24px_rgba(255,133,0,0.4)] motion-safe:hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#FF8500]">
+                  <button type="button" onClick={() => { window.location.assign('/portfolio/'); }} className="group inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-[#FF8500]/70 bg-gradient-to-r from-[#302315] to-[#191919] px-3 py-2 text-left text-white shadow-[0_4px_18px_rgba(255,133,0,0.18)] transition hover:border-[#FF8500] hover:shadow-[0_4px_24px_rgba(255,133,0,0.4)] motion-safe:hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#FF8500]">
                     <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#FF8500] text-[#121212]"><Film className="h-4 w-4" /></span>
                     <span><span className="block text-[10px] font-bold tracking-wider text-[#FFAA45]">OUR PORTFOLIO</span><span className="block text-sm font-bold">Explore Our Work</span></span>
                     <ArrowUpRight className="h-4 w-4 shrink-0 text-[#FF8500] transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" />
@@ -2863,7 +2863,7 @@ export default function App() {
                 <div className="mt-8 flex flex-wrap items-center gap-3">
                   <button
                     type="button"
-                    onClick={() => { window.location.hash = '/services'; }}
+                    onClick={() => { window.location.assign('/services/'); }}
                     className="group inline-flex min-h-[50px] items-center justify-center gap-3 rounded-xl border border-[#39332D] bg-gradient-to-r from-[#24201C] to-[#121212] px-5 py-3 text-sm font-bold text-white shadow-md transition duration-300 hover:-translate-y-0.5 hover:border-[#FF8500] hover:shadow-[0_10px_26px_rgba(255,133,0,0.18)] focus:outline-none focus:ring-2 focus:ring-[#FF8500] sm:px-6"
                   >
                     <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#FF8500] text-[#121212] transition-transform duration-300 group-hover:scale-110"><Film className="h-4 w-4" /></span>
@@ -2872,7 +2872,7 @@ export default function App() {
                   </button>
                   <button
                     type="button"
-                    onClick={() => { window.location.hash = '/team'; }}
+                    onClick={() => { window.location.assign('/team/'); }}
                     className="group inline-flex min-h-[50px] items-center justify-center gap-3 rounded-xl border border-[#39332D] bg-gradient-to-r from-[#24201C] to-[#121212] px-5 py-3 text-sm font-bold text-white shadow-md transition duration-300 hover:-translate-y-0.5 hover:border-[#FF8500] hover:shadow-[0_10px_26px_rgba(255,133,0,0.18)] focus:outline-none focus:ring-2 focus:ring-[#FF8500] sm:px-6"
                   >
                     <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#FF8500] text-[#121212] transition-transform duration-300 group-hover:scale-110"><Users className="h-4 w-4" /></span>
@@ -3028,7 +3028,7 @@ export default function App() {
                   <div className="mt-8 flex flex-col gap-2.5 border-t border-[#E5E5E5] pt-6 xl:flex-row">
                     <button
                       type="button"
-                      onClick={() => { window.location.hash = '/pricing'; }}
+                      onClick={() => { window.location.assign('/pricing/'); }}
                       className={`group inline-flex min-h-[54px] flex-1 items-center justify-center gap-2 rounded-2xl border border-[#FF8500]/40 px-4 py-3 text-sm font-bold shadow-lg transition-all duration-300 motion-safe:hover:-translate-y-1 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#FF8500] ${
                         pkg.highlighted
                           ? 'bg-gradient-to-r from-[#FF8500] to-[#FFB347] text-[#121212] hover:shadow-orange-300/60'
@@ -3611,7 +3611,7 @@ export default function App() {
                 `}</style>
                 <button
                   type="button"
-                  onClick={() => { window.location.hash = '/contact'; }}
+                  onClick={() => { window.location.assign('/contact/'); }}
                   className="group relative isolate mt-6 inline-flex min-h-[58px] items-center justify-center gap-3 overflow-hidden rounded-2xl border border-[#FFD09A] bg-gradient-to-r from-[#FF7900] via-[#FFA126] to-[#FF8500] px-5 py-3 text-sm font-extrabold text-[#17100A] shadow-[0_8px_26px_rgba(255,133,0,0.28)] transition duration-300 hover:-translate-y-1 hover:scale-[1.025] hover:brightness-110 hover:shadow-[0_14px_34px_rgba(255,133,0,0.42)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:px-6"
                 >
                   <span aria-hidden="true" className="learnify-discuss-shine pointer-events-none absolute inset-y-[-35%] left-0 w-1/3 -translate-x-[160%] bg-gradient-to-r from-transparent via-white/75 to-transparent blur-sm" />
@@ -4239,14 +4239,14 @@ export default function App() {
             <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row sm:items-center">
               <button
                 type="button"
-                onClick={() => { window.location.hash = '/pricing'; }}
+                onClick={() => { window.location.assign('/pricing/'); }}
                 className="group relative inline-flex min-h-[64px] w-full items-center gap-3 overflow-hidden rounded-xl border px-4 py-3 text-left transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFAA45] motion-safe:hover:-translate-y-1 sm:w-auto sm:min-w-[220px] border-[#FFB347] bg-gradient-to-br from-[#FFB347] to-[#FF8500] text-[#121212] shadow-[0_8px_28px_rgba(255,133,0,0.28)] hover:shadow-[0_8px_36px_rgba(255,133,0,0.45)]">
                 <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-1/3 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:translate-x-[400%]" />
                 <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#171717] text-[#FFAA45]"><Calculator className="h-5 w-5" /></span>
                 <span className="relative"><span className="block text-[10px] font-bold tracking-wider">PROJECT ESTIMATE</span><span className="block text-sm font-bold sm:text-base">Start Your Project</span></span>
                 <ArrowUpRight aria-hidden="true" className="relative ml-auto h-5 w-5 shrink-0 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" />
               </button>
-              <button type="button" onClick={() => { window.location.hash = '/portfolio'; }} className="group relative inline-flex min-h-[64px] w-full items-center gap-3 overflow-hidden rounded-xl border px-4 py-3 text-left transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFAA45] motion-safe:hover:-translate-y-1 sm:w-auto sm:min-w-[220px] border-[#FF8500]/70 bg-gradient-to-r from-[#33200d] to-[#191919] text-white shadow-[0_0_20px_rgba(255,133,0,0.12)] hover:border-[#FFAA45] hover:shadow-[0_0_26px_rgba(255,133,0,0.30)]">
+              <button type="button" onClick={() => { window.location.assign('/portfolio/'); }} className="group relative inline-flex min-h-[64px] w-full items-center gap-3 overflow-hidden rounded-xl border px-4 py-3 text-left transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFAA45] motion-safe:hover:-translate-y-1 sm:w-auto sm:min-w-[220px] border-[#FF8500]/70 bg-gradient-to-r from-[#33200d] to-[#191919] text-white shadow-[0_0_20px_rgba(255,133,0,0.12)] hover:border-[#FFAA45] hover:shadow-[0_0_26px_rgba(255,133,0,0.30)]">
                 <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-1/3 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:translate-x-[400%]" />
                 <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#FFB347] to-[#FF8500] text-black"><Film className="h-5 w-5" /></span>
                 <span className="relative"><span className="block text-[10px] font-bold tracking-wider text-[#FFAA45]">OUR PORTFOLIO</span><span className="block text-sm font-bold sm:text-base">Explore Our Portfolio</span></span>
@@ -4310,10 +4310,10 @@ export default function App() {
                 ].map((link) => (
                   <li key={link.id}>
                     <a
-                      href={`#${link.id}`}
+                      href={link.id === 'home' ? '/' : `/${link.id}/`}
                       onClick={(e) => {
                         e.preventDefault();
-                        window.location.hash = link.id === 'home' ? '/home' : `/${link.id}`;
+                        window.location.assign(link.id === 'home' ? '/' : `/${link.id}/`);
                       }}
                       className="inline-flex items-center gap-2 transition hover:text-[#FF8500] focus-visible:outline focus-visible:outline-[#FF8500]"
                     >
