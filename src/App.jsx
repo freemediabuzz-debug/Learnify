@@ -3793,7 +3793,12 @@ export default function App() {
             </ol>
             <div className="mt-8 flex flex-col items-start justify-between gap-5 rounded-2xl border border-[#FF8500]/30 bg-[#FF8500]/5 p-6 sm:flex-row sm:items-center">
               <div><h3 className="text-lg font-bold">Ready to start your next video?</h3><p className="mt-1 text-sm text-[#BDBDBD]">Share your requirements with our creative team.</p></div>
-              <a href="#contact" className="inline-flex min-h-[48px] shrink-0 items-center justify-center rounded-xl bg-[#FF8500] px-6 py-3 text-sm font-bold text-[#121212] transition hover:bg-[#FFAA44] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Start Your Project <span aria-hidden="true" className="ml-2">↗</span></a>
+              <a href="#contact" className="group relative isolate inline-flex min-h-[60px] w-full shrink-0 items-center gap-3 overflow-hidden rounded-2xl border border-[#FFC078]/70 bg-gradient-to-br from-[#FFB34D] via-[#FF8500] to-[#ED7100] px-3 py-2.5 text-[#121212] shadow-[0_6px_24px_rgba(255,133,0,0.25)] transition-all duration-300 hover:shadow-[0_8px_30px_rgba(255,133,0,0.45)] motion-safe:hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:w-auto">
+                <span aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:translate-x-full" />
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#171717] text-[#FFAA44]"><ArrowRight aria-hidden="true" className="h-5 w-5" /></span>
+                <span className="flex flex-1 flex-col text-left"><span className="text-[9px] font-extrabold uppercase tracking-widest">Let's create together</span><span className="text-sm font-extrabold">Start Your Project</span></span>
+                <span aria-hidden="true" className="ml-2 flex h-8 w-8 items-center justify-center rounded-lg border border-black/15 bg-black/5 text-lg motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5">↗</span>
+              </a>
             </div>
           </div>
         </section>
