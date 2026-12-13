@@ -995,9 +995,9 @@ const PricingPage = () => {
             </div>
 
             <div className="mt-8 grid items-start gap-6 lg:grid-cols-2">
-              <div className="overflow-hidden rounded-3xl border border-[#E5E5E5] bg-white shadow-sm">
-                <div className="bg-[#121212] px-5 py-6 text-white sm:px-6"><h2 className="text-xl font-bold">Standard Duration Pricing Guide</h2><p className="mt-1 text-xs text-[#D4D4D4]">All prices in USD based on final delivered video duration</p></div>
-                <div className="overflow-x-auto"><table className="w-full border-collapse text-left text-sm"><thead><tr className="border-b border-[#E5E5E5] text-xs font-bold uppercase tracking-wider text-[#525252]"><th className="px-4 py-3.5 sm:px-6">Video Duration</th><th className="px-4 py-3.5 sm:px-6">Professional Editing</th><th className="px-4 py-3.5 text-[#A64B00] sm:px-6">Complete Production</th></tr></thead><tbody className="divide-y divide-[#E5E5E5]">{PRICING_TABLE_ROWS.map(row => <tr key={row.minutes} className="even:bg-[#FAFAFA]"><td className="px-4 py-3.5 font-semibold sm:px-6">{row.minutes} Minutes</td><td className="px-4 py-3.5 sm:px-6">${row.editing}</td><td className="px-4 py-3.5 font-bold sm:px-6">${row.production}</td></tr>)}</tbody></table></div>
+              <div className="overflow-hidden rounded-3xl border border-[#FF8500]/40 bg-white shadow-xl">
+                <div className="bg-gradient-to-br from-[#392719] via-[#202020] to-[#121212] px-5 py-6 text-white sm:px-6"><div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#FF8500]"><Calculator className="h-5 w-5"/> Transparent pricing • USD</div><h2 className="text-xl font-bold">Standard Duration Pricing Guide</h2><p className="mt-1 text-xs text-[#D4D4D4]">All prices in USD based on final delivered video duration</p></div>
+                <div className="overflow-x-auto"><table className="w-full border-collapse text-left text-sm"><thead><tr className="border-b border-[#E5E5E5] text-xs font-bold uppercase tracking-wider text-[#525252]"><th className="px-4 py-3.5 sm:px-6">Video Duration</th><th className="px-4 py-3.5 sm:px-6">Professional Editing<span className="mt-1 block text-sm text-[#303030]"></th> / min</span></th><th className="px-4 py-3.5 text-[#A64B00] sm:px-6">Complete Production<span className="mt-1 block text-sm text-[#A64B00]">$2 / min</span></th></tr></thead><tbody className="divide-y divide-[#E5E5E5]">{PRICING_TABLE_ROWS.map(row => <tr key={row.minutes} className="even:bg-[#FAFAFA] transition-colors hover:bg-orange-50"><td className="px-4 py-3.5 font-semibold sm:px-6"><span className="inline-flex items-center gap-2"><Clock className="h-4 w-4 shrink-0 text-[#A64B00]"/>{row.minutes} min</span></td><td className="px-4 py-3.5 sm:px-6">${row.editing}</td><td className="bg-orange-50 px-4 py-3.5 font-extrabold text-[#A64B00] sm:px-6">${row.production}</td></tr>)}</tbody></table></div>
                 <p className="border-t border-[#E5E5E5] bg-[#F7F7F7] px-5 py-4 text-xs leading-relaxed text-[#525252] sm:px-6">Final pricing is based on the delivered video&apos;s total duration. Additional requirements outside the package can be discussed separately before starting the project.</p>
               </div>
 
@@ -1008,7 +1008,7 @@ const PricingPage = () => {
                   <div className="grid gap-4 sm:grid-cols-2"><label className="text-xs font-semibold uppercase tracking-wider text-[#D4D4D4]">2. Video Duration (Minutes)<input type="number" min="0.5" max="600" step="0.5" value={duration} onChange={e => setDuration(e.target.value)} className="mt-2 min-h-[46px] w-full rounded-xl border border-[#333] bg-[#1E1E1E] px-4 py-2.5 text-sm text-white" />{!validDuration && <span className="mt-1 block text-amber-400">Enter 0.5–600 minutes.</span>}</label><label className="text-xs font-semibold uppercase tracking-wider text-[#D4D4D4]">3. Number of Videos<input type="number" min="1" max="100" step="1" value={quantity} onChange={e => setQuantity(e.target.value)} className="mt-2 min-h-[46px] w-full rounded-xl border border-[#333] bg-[#1E1E1E] px-4 py-2.5 text-sm text-white" />{!validQuantity && <span className="mt-1 block text-amber-400">Enter a whole number from 1–100.</span>}</label></div>
                   <label className="block text-xs font-semibold uppercase tracking-wider text-[#D4D4D4]">4. Optional Project Requirements<textarea rows="2" value={requirements} onChange={e => setRequirements(e.target.value)} placeholder="e.g., Documentary pacing, style references, or target schedule..." className="mt-2 w-full rounded-xl border border-[#333] bg-[#1E1E1E] px-4 py-2.5 text-sm text-white placeholder-[#737373]" /></label>
                   <div aria-live="polite" className="rounded-2xl border border-[#FF8500]/40 bg-[#121212] p-4 sm:p-5"><div className="flex justify-between gap-3 text-xs text-[#A3A3A3]"><span>Selected Package</span><strong className="text-right text-white">{service}</strong></div><div className="mt-2 flex justify-between text-xs text-[#A3A3A3]"><span>Rate Per Minute</span><strong className="text-white">${rate} USD / min</strong></div><div className="mt-2 flex justify-between text-xs text-[#A3A3A3]"><span>Price Per Video</span><strong className="text-white">{formatCurrency(rate * safeMinutes)} USD</strong></div><div className="mt-2 flex justify-between text-xs text-[#A3A3A3]"><span>Number of Videos</span><strong className="text-white">{safeVideos}</strong></div><div className="mt-4 flex flex-wrap items-baseline justify-between gap-3 border-t border-[#FF8500]/30 pt-5"><div><span className="block text-xs font-semibold uppercase tracking-wider text-[#FF8500]">Estimated Base Price</span><span className="text-[11px] text-[#A3A3A3]">Based on final video duration</span></div><strong className="text-3xl text-[#FF8500]">{formatCurrency(total)} <span className="text-sm">USD</span></strong></div></div>
-                  <a href={validDuration && validQuantity ? buildWhatsAppLink(quoteMessage) : undefined} aria-disabled={!validDuration || !validQuantity} onClick={e => { if (!validDuration || !validQuantity) e.preventDefault(); }} target="_blank" rel="noopener noreferrer" className="flex min-h-[50px] w-full items-center justify-center gap-2 rounded-xl bg-[#FF8500] px-6 py-3.5 text-sm font-bold text-[#121212] transition hover:bg-[#ff9624]">{validDuration && validQuantity ? 'Request This Quote' : 'Enter valid duration and quantity'} <ArrowUpRight className="h-4 w-4" /></a>
+                  <a href={validDuration && validQuantity ? buildWhatsAppLink(quoteMessage) : undefined} aria-disabled={!validDuration || !validQuantity} onClick={e => { if (!validDuration || !validQuantity) e.preventDefault(); }} target="_blank" rel="noopener noreferrer" className="group flex min-h-[64px] w-full items-center gap-3 rounded-2xl border border-[#FFB45E] bg-gradient-to-r from-[#FFB14A] to-[#FF8500] p-3 text-left text-[#121212] shadow-lg transition duration-300 motion-safe:hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(255,133,0,0.4)] focus-visible:ring-2 focus-visible:ring-white aria-disabled:opacity-50"><span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#121212] text-[#FF8500]"><Calculator className="h-5 w-5"/></span><span className="min-w-0 flex-1"><span className="block text-[10px] font-bold uppercase tracking-widest">Project estimate</span><span className="block text-sm font-extrabold">{validDuration && validQuantity ? 'Request This Quote' : 'Enter valid duration and quantity'}</span></span><ArrowUpRight className="h-5 w-5 shrink-0 transition-transform motion-safe:group-hover:-translate-y-1"/></a>
                 </div>
               </div>
             </div>
@@ -3361,9 +3361,9 @@ export default function App() {
             <div className="mt-8 grid items-start gap-6 lg:grid-cols-12">
               {/* Left: Responsive Pricing Reference Table */}
               <div className="lg:col-span-6">
-                <div className="overflow-hidden rounded-3xl border border-[#E5E5E5] bg-white shadow-sm">
-                  <div className="border-b border-[#E5E5E5] bg-[#121212] px-5 py-6 sm:px-6">
-                    <h3 className="text-xl font-bold text-white">
+                <div className="overflow-hidden rounded-3xl border border-[#FF8500]/40 bg-white shadow-xl">
+                  <div className="border-b border-[#E5E5E5] bg-gradient-to-br from-[#392719] via-[#202020] to-[#121212] px-5 py-6 sm:px-6">
+                    <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#FF8500]"><Calculator className="h-5 w-5"/> Transparent pricing • USD</div><h3 className="text-xl font-bold text-white">
                       Standard Duration Pricing Guide
                     </h3>
                     <p className="mt-1 text-xs text-[#D4D4D4]">
@@ -3379,10 +3379,11 @@ export default function App() {
                             Video Duration
                           </th>
                           <th scope="col" className="px-4 py-3.5 sm:px-6">
-                            Professional Editing
+                            Professional Editing<span className="mt-1 block text-sm text-[#303030]">
+                          </th> / min</span>
                           </th>
                           <th scope="col" className="px-4 py-3.5 text-[#A64B00] sm:px-6">
-                            Complete Production
+                            Complete Production<span className="mt-1 block text-sm text-[#A64B00]">$2 / min</span>
                           </th>
                         </tr>
                       </thead>
@@ -3390,12 +3391,12 @@ export default function App() {
                         {PRICING_TABLE_ROWS.map((row) => (
                           <tr key={row.minutes} className="even:bg-[#FAFAFA] transition-colors hover:bg-orange-50">
                             <td className="px-4 py-3.5 font-semibold text-[#121212] sm:px-6">
-                              {row.minutes} Minutes
+                              <span className="inline-flex items-center gap-2"><Clock className="h-4 w-4 shrink-0 text-[#A64B00]"/>{row.minutes} min</span>
                             </td>
                             <td className="px-4 py-3.5 font-medium text-[#303030] sm:px-6">
                               ${row.editing}
                             </td>
-                            <td className="px-4 py-3.5 font-bold text-[#121212] sm:px-6">
+                            <td className="bg-orange-50 px-4 py-3.5 font-extrabold text-[#A64B00] sm:px-6">
                               ${row.production}
                             </td>
                           </tr>
@@ -3599,11 +3600,7 @@ export default function App() {
                       onClick={(e) => { if (!isCalculatorValid) e.preventDefault(); }}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex min-h-[50px] w-full items-center justify-center gap-2 rounded-xl bg-[#FF8500] px-6 py-3.5 text-sm font-bold text-[#121212] shadow-lg transition hover:bg-[#ff9624] focus:outline-none focus:ring-2 focus:ring-white sm:text-base"
-                    >
-                      {isCalculatorValid ? 'Request This Quote' : 'Enter valid duration and quantity'}
-                      <ArrowUpRight className="h-4 w-4" />
-                    </a>
+                      className="group flex min-h-[64px] w-full items-center gap-3 rounded-2xl border border-[#FFB45E] bg-gradient-to-r from-[#FFB14A] to-[#FF8500] p-3 text-left text-[#121212] shadow-lg transition duration-300 motion-safe:hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(255,133,0,0.4)] focus-visible:ring-2 focus-visible:ring-white aria-disabled:opacity-50"><span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#121212] text-[#FF8500]"><Calculator className="h-5 w-5"/></span><span className="min-w-0 flex-1"><span className="block text-[10px] font-bold uppercase tracking-widest">Project estimate</span><span className="block text-sm font-extrabold">{isCalculatorValid ? 'Request This Quote' : 'Enter valid duration and quantity'}</span></span><ArrowUpRight className="h-5 w-5 shrink-0 transition-transform motion-safe:group-hover:-translate-y-1"/></a>
                   </div>
                 </div>
               </div>
