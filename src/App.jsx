@@ -50,7 +50,7 @@ const GA4_ID = 'G-MY9WDN4FBS'; // Set verified Google Analytics measurement ID h
 const trackEvent = (name, params = {}) => { if (typeof window.gtag === 'function' && localStorage.getItem('learnify_analytics') !== 'no') window.gtag('event', name, params); };
 const AnalyticsPreferences = () => {
   const [expanded,setExpanded] = useState(false);
-  const [choice,setChoice] = useState(()=>localStorage.getItem('learnify_analytics') || '');
+  const [choice,setChoice] = useState(()=>typeof window === 'undefined' ? '' : localStorage.getItem('learnify_analytics') || '');
   const pageViewSent = useRef(false);
   useEffect(()=>{
     if (!/^G-[A-Z0-9]+$/.test(GA4_ID)) return;
@@ -1077,9 +1077,9 @@ const PortfolioPage = () => {
                 <span className="inline-flex rounded-full border border-[#FF8500]/30 bg-[#FF8500]/10 px-4 py-2 text-xs font-bold uppercase tracking-widest text-[#FF8500]">
                   Portfolio &amp; Channel Showcase
                 </span>
-                <h2 className="mt-5 max-w-3xl text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
+                <h1 className="mt-5 max-w-3xl text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
                   Our Work <span className="text-[#FF8500]">Speaks for Itself</span>
-                </h2>
+                </h1>
                 <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#A3A3A3] sm:text-base">
                   Explore selected video editing and production projects across YouTube and
                   Facebook.
@@ -1300,9 +1300,9 @@ const ServicesPage = () => {
                 <span className="inline-flex items-center gap-2 rounded-full border border-[#FF8500]/35 bg-[#FFF3E5] px-4 py-2 text-[11px] font-extrabold uppercase tracking-widest text-[#9A4500]"><span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#FF8500] shadow-[0_0_8px_rgba(255,133,0,0.5)]" />What We Offer</span>
                 <span aria-hidden="true" className="h-px w-8 bg-gradient-to-l from-transparent to-[#FF8500] sm:w-16" />
               </div>
-              <h2 className="mt-5 text-3xl font-extrabold leading-[1.08] tracking-tight text-[#121212] sm:text-5xl lg:text-6xl">
+              <h1 className="mt-5 text-3xl font-extrabold leading-[1.08] tracking-tight text-[#121212] sm:text-5xl lg:text-6xl">
                 Professional Video<br className="hidden sm:block" /> <span className="bg-gradient-to-r from-[#994500] via-[#C45A00] to-[#A64B00] bg-clip-text text-transparent">Production Services</span>
-              </h2>
+              </h1>
               <div aria-hidden="true" className="mx-auto mt-5 flex items-center justify-center gap-1.5"><span className="h-1 w-8 rounded-full bg-[#FF8500]" /><span className="h-1 w-3 rounded-full bg-[#FF8500]/50" /><span className="h-1 w-1 rounded-full bg-[#FF8500]/30" /></div>
               <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#525252] sm:text-base">
                 From individual video editing to complete content production, choose the service that fits your creative needs.
@@ -2118,16 +2118,16 @@ const AboutPage = () => {
  * MAIN APPLICATION COMPONENT
  * ============================================================================
  */
-export default function App() {
+export default function App({ initialPath = typeof window === 'undefined' ? '/' : window.location.pathname } = {}) {
   // Navigation & Active Section Tracking
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeNav, setActiveNav] = useState('home');
-  const [isPricingPage, setIsPricingPage] = useState(() => window.location.pathname.replace(/\/$/, '') === '/pricing');
-  const [isPortfolioPage, setIsPortfolioPage] = useState(() => window.location.pathname.replace(/\/$/, '') === '/portfolio');
-  const [isServicesPage, setIsServicesPage] = useState(() => window.location.pathname.replace(/\/$/, '') === '/services');
-  const [isTeamPage, setIsTeamPage] = useState(() => window.location.pathname.replace(/\/$/, '') === '/team');
-  const [isInquiryPage, setIsInquiryPage] = useState(() => window.location.pathname.replace(/\/$/, '') === '/contact');
-  const [isAboutPage, setIsAboutPage] = useState(() => window.location.pathname.replace(/\/$/, '') === '/about');
+  const [isPricingPage, setIsPricingPage] = useState(() => initialPath.replace(/\/$/, '') === '/pricing');
+  const [isPortfolioPage, setIsPortfolioPage] = useState(() => initialPath.replace(/\/$/, '') === '/portfolio');
+  const [isServicesPage, setIsServicesPage] = useState(() => initialPath.replace(/\/$/, '') === '/services');
+  const [isTeamPage, setIsTeamPage] = useState(() => initialPath.replace(/\/$/, '') === '/team');
+  const [isInquiryPage, setIsInquiryPage] = useState(() => initialPath.replace(/\/$/, '') === '/contact');
+  const [isAboutPage, setIsAboutPage] = useState(() => initialPath.replace(/\/$/, '') === '/about');
   useEffect(() => {
     const syncRoute = () => {
       setIsPricingPage(window.location.pathname.replace(/\/$/, '') === '/pricing');
