@@ -44,6 +44,8 @@ jobs:
           sudo apt-get install -y imagemagick
           convert -background "#0b0c0f" public/social-preview.svg -resize 1200x630! -strip public/social-preview.png
           convert -background none public/favicon.svg -resize 512x512! -strip public/icon-512.png
+          convert -background none public/favicon.svg -resize 96x96! -strip public/favicon-96.png
+          test -s public/favicon-96.png
           convert public/favicon.svg -resize 180x180! -strip public/apple-touch-icon.png
           test -s public/social-preview.png
           test -s public/apple-touch-icon.png
