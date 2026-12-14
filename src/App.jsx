@@ -1035,8 +1035,7 @@ const PricingPage = () => {
   return (
     <div className="min-h-screen bg-[#F7F7F7] text-[#121212] antialiased">
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap');
-        :root { --font-heading: 'Poppins', sans-serif; --font-body: 'Inter', sans-serif; }
+        :root { --font-heading: Poppins, sans-serif; --font-body: Inter, sans-serif; }
         html { font-family: var(--font-body); }
         h1,h2,h3,h4 { font-family: var(--font-heading); }
       `}</style>
@@ -1398,8 +1397,7 @@ const ServicesPage = () => {
   return (
     <div className="min-h-screen overflow-x-hidden bg-white text-[#121212] antialiased">
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap');
-        :root { --font-heading: 'Poppins', sans-serif; --font-body: 'Inter', sans-serif; }
+        :root { --font-heading: Poppins, sans-serif; --font-body: Inter, sans-serif; }
         html { font-family: var(--font-body); }
         h1,h2,h3,h4 { font-family: var(--font-heading); }
       `}</style>
@@ -1589,8 +1587,7 @@ const TeamPage = () => {
   return (
     <div className="min-h-screen overflow-x-hidden bg-white text-[#121212] antialiased">
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap');
-        :root { --font-heading: 'Poppins', sans-serif; --font-body: 'Inter', sans-serif; }
+        :root { --font-heading: Poppins, sans-serif; --font-body: Inter, sans-serif; }
         html { font-family: var(--font-body); }
         h1,h2,h3,h4 { font-family: var(--font-heading); }
       `}</style>
@@ -1720,8 +1717,7 @@ const InquiryPage = ({
   return (
     <div className="min-h-screen overflow-x-hidden bg-[#F7F7F7] text-[#121212] antialiased">
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap');
-        :root { --font-heading: 'Poppins', sans-serif; --font-body: 'Inter', sans-serif; }
+        :root { --font-heading: Poppins, sans-serif; --font-body: Inter, sans-serif; }
         html { font-family: var(--font-body); }
         h1,h2,h3,h4 { font-family: var(--font-heading); }
       `}</style>
@@ -2649,11 +2645,10 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
     <div className="min-h-screen overflow-x-hidden bg-white text-[#121212] antialiased selection:bg-[#FF8500] selection:text-[#121212]">
       {/* Google Fonts Import for Poppins (Headings) & Inter (Body) */}
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap');
         
         :root {
-          --font-heading: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-          --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+          --font-heading: Poppins, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif;
+          --font-body: Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif;
         }
         
         html {
