@@ -52,8 +52,8 @@ export const guides = {
 
 const primaryPages = {
   '/': {
-    title: 'Learnify | YouTube Video Editing & Production Agency',
-    description: 'Learnify edits long-form YouTube videos and produces finished videos from a topic. Explore portfolio samples and compare packages from $1 per finished minute.',
+    title: 'Video Editing Agency for YouTube Creators | Learnify',
+    description: 'Learnify is a Bangladesh-based video editing agency for YouTube creators. Explore long-form editing, documentary samples and complete production in USD.',
   },
   '/about/': {
     title: 'About Learnify | YouTube Editing Agency in Bangladesh',
@@ -65,7 +65,7 @@ const primaryPages = {
   },
   '/portfolio/': {
     title: 'YouTube & Documentary Editing Portfolio | Learnify',
-    description: 'Watch selected YouTube documentary, explainer and archive-led editing samples. Explore channel showcases and share a reference when requesting a quote.',
+    description: 'Watch three selected YouTube editing samples covering documentary, faceless storytelling and episodic editing. Share a sample when requesting a quote.',
   },
   '/pricing/': {
     title: 'YouTube Video Editing Pricing per Minute | Learnify',

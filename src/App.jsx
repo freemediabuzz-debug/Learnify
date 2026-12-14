@@ -1057,7 +1057,9 @@ const PortfolioPage = () => {
   }, [portfolioFilter]);
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (target) target.scrollIntoView();
+    else window.scrollTo({ top: 0, behavior: 'instant' });
   }, []);
 
   return (
@@ -1253,14 +1255,25 @@ const PortfolioPage = () => {
             </div>
           </div>
         </section>
-        <EditorialSection heading="Documentary and explainer editing samples" id="documentary-samples" links={[
-          ['https://www.youtube.com/watch?v=sTq0ylHy6jQ', 'Watch the Beyond Discovery automotive example'],
-          ['https://www.youtube.com/watch?v=xKUCyTu4za8', 'Watch the Vintage Discovery royal history example'],
+        <EditorialSection heading="Three YouTube editing samples" id="documentary-samples" links={[
           ['/documentary-video-editing/', 'Explore documentary editing'],
           ['/contact/?service=editing', 'Request a quote for a similar edit'],
         ]}>
-          <p>Beyond Discovery is previous client work. Watch the automotive example for how narration and visual cuts introduce a technical topic. The Vintage Discovery sample shows how imagery and music shape the tone of a royal history story.</p>
-          <p>If you want a similar edit, include the example and a timestamp that shows the style you want us to use.</p>
+          <ul className="space-y-4">
+            <li>
+              <a className="font-bold text-[#994500] underline underline-offset-4" href="https://www.youtube.com/watch?v=sTq0ylHy6jQ">Beyond Discovery · Automotive documentary</a>
+              <p>Previous client work. See how narration, pacing and automotive footage introduce a technical topic.</p>
+            </li>
+            <li>
+              <a className="font-bold text-[#994500] underline underline-offset-4" href="https://www.youtube.com/watch?v=xKUCyTu4za8">Vintage Discovery · Faceless royal storytelling</a>
+              <p>See how narration, images and music carry the story across scenes.</p>
+            </li>
+            <li>
+              <a className="font-bold text-[#994500] underline underline-offset-4" href="https://www.youtube.com/watch?v=kXxUOTy2jFo">Vintage Expose · Episodic entertainment editing</a>
+              <p>Watch an episode from the channel showcase for an example of organising several stories into one video.</p>
+            </li>
+          </ul>
+          <p>Include the sample and a timestamp in your brief so we can see the editing style you want.</p>
         </EditorialSection>
         <div className="bg-[#121212] px-4 pb-16 text-center">
           <a href="/" className="group inline-flex min-h-[56px] items-center gap-3 rounded-2xl border border-[#39332D] bg-gradient-to-r from-[#24201C] to-[#121212] px-7 py-3.5 text-sm font-bold text-white shadow-lg transition hover:-translate-y-1 hover:border-[#FF8500] hover:shadow-[0_14px_34px_rgba(255,133,0,0.22)] focus:outline-none focus:ring-2 focus:ring-[#FF8500]">
@@ -2727,9 +2740,9 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
                 </div>
 
                 <h1 className="mt-5 text-[2.5rem] font-extrabold leading-[1.04] tracking-tight text-white sm:text-6xl lg:text-[4.25rem]">
-                  YouTube Video Editing
+                  Video Editing Agency
                   <br className="hidden sm:block" />
-                  <span className="text-[#FF8500]"> &amp; Production</span>
+                  <span className="text-[#FF8500]"> for YouTube Creators</span>
                 </h1>
 
                 <p className="mt-4 text-base font-semibold text-[#E5E5E5] sm:text-lg">
@@ -2737,14 +2750,18 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
                 </p>
 
                 <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#A3A3A3] sm:text-base">
-                  Work with a five-member team in Bangladesh for long-form YouTube edits, documentaries
-                  and faceless videos. Send your script and narration for editing, or share a topic for
-                  complete production.
+                  Our five-member team in Bangladesh edits long-form YouTube videos, documentaries and
+                  faceless episodes. Send your script and voice-over for editing, or share a topic for
+                  complete production with research, scripting and AI narration.
                 </p>
                 <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#A3A3A3] sm:text-base">
-                  <a href="/youtube-video-editing/" className="font-semibold text-[#FFAA45] underline">Editing starts at $1 per finished minute</a>.
-                  {' '}<a href="/complete-video-production/" className="font-semibold text-[#FFAA45] underline">Complete production starts at $2</a>.
+                  <a href="/youtube-video-editing/" className="font-semibold text-[#FFAA45] underline">Editing starts at US$1 per finished minute</a>.
+                  {' '}<a href="/complete-video-production/" className="font-semibold text-[#FFAA45] underline">Complete production starts at US$2 per finished minute</a>.
                 </p>
+                <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-[#FFAA45]">
+                  <a href="/portfolio/#documentary-samples" className="underline underline-offset-4">Watch editing samples</a>
+                  <a href="/contact/?service=editing" className="underline underline-offset-4">Request an editing quote</a>
+                </div>
 
                 {/* Primary & Secondary CTAs */}
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">

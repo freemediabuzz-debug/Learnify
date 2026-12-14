@@ -13,7 +13,7 @@ export const EditorialLinks = ({ links }) => (
 );
 
 export const EditorialSection = ({ heading, children, links, id }) => (
-  <section id={id} className="bg-[#F7F7F7] px-5 py-10 text-[#121212]">
+  <section id={id} className="scroll-mt-32 bg-[#F7F7F7] px-5 py-10 text-[#121212]">
     <div className="mx-auto max-w-4xl">
       <h2 className="font-heading text-2xl font-bold">{heading}</h2>
       <div className="mt-3 max-w-3xl space-y-3 leading-relaxed text-[#404040]">{children}</div>
