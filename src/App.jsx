@@ -98,6 +98,60 @@ const localToday = () => {
 };
 const prefersEditingPackage = () => typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('service') === 'editing';
 const QUOTE_LIMITS = { fullName: 100, email: 254, channelName: 150, channelUrl: 500, projectDescription: 3000 };
+
+const QUOTE_PATH = '/contact/#quote-request';
+const QUOTE_NOTES_KEY = 'learnify_quote_calculator_notes';
+
+const validQuoteDuration = minutes => Number.isFinite(minutes) && minutes >= 0.5 && minutes <= 600;
+const validQuoteQuantity = videos => Number.isSafeInteger(videos) && videos >= 1 && videos <= 100;
+
+const buildQuotePath = (params) => {
+  const query = new URLSearchParams(params).toString();
+  return query ? `/contact/?${query}#quote-request` : QUOTE_PATH;
+};
+
+const portfolioQuotePath = project => buildQuotePath({
+  service: 'editing',
+  ...(project && { sample: project.id })
+});
+
+const createQuoteFields = (fromContact = false) => {
+  const query = fromContact && typeof window !== 'undefined'
+    ? new URLSearchParams(window.location.search)
+    : new URLSearchParams();
+  const duration = Number(query.get('minutes'));
+  const quantity = Number(query.get('videos'));
+  const sample = PORTFOLIO_PROJECTS.find(project => project.id === query.get('sample'));
+  let projectDescription = sample ? `Editing reference: ${sample.title} (${sample.url})\n\n` : '';
+  if (validQuoteDuration(duration) && validQuoteQuantity(quantity)) {
+    // Keep free-text requirements out of URLs and analytics.
+    try {
+      const draft = JSON.parse(sessionStorage.getItem(QUOTE_NOTES_KEY));
+      if (draft?.search === window.location.search) projectDescription = draft.notes;
+    } catch {
+      // The calculator can still pass its package and estimate if storage is unavailable.
+    }
+  }
+  return {
+    fullName: '',
+    email: '',
+    channelName: '',
+    channelUrl: '',
+    servicePackage: query.get('service') === 'editing' ? 'Professional Video Editing' : 'Complete Video Production',
+    duration: validQuoteDuration(duration) ? String(duration) : '20',
+    numberOfVideos: validQuoteQuantity(quantity) ? String(quantity) : '1',
+    projectDescription,
+    preferredDeliveryDate: ''
+  };
+};
+
+const QuoteTrustLinks = () => (
+  <nav aria-label="Learnify credentials" className="flex flex-wrap justify-center gap-x-5 gap-y-1 text-sm font-semibold">
+    <a className="inline-flex min-h-[44px] items-center underline underline-offset-4" href="/team/">Meet the team</a>
+    <a className="inline-flex min-h-[44px] items-center underline underline-offset-4" href="/#credentials">Trade license</a>
+    <a className="inline-flex min-h-[44px] items-center underline underline-offset-4" href="/portfolio/#documentary-samples">View work samples</a>
+  </nav>
+);
 const SITE_CONFIG = {
   brandName: 'Learnify',
   registeredName: 'Learnify Computer Center',
@@ -323,7 +377,7 @@ const SERVICE_PACKAGES = [
       'Unlimited Free Revisions',
       'One-Day Delivery for 10–20 Minute Videos'
     ],
-    ctaText: 'Choose Video Editing'
+    ctaText: 'Estimate Editing Cost'
   },
   {
     id: 'production',
@@ -354,7 +408,7 @@ const SERVICE_PACKAGES = [
       'Unlimited Free Revisions',
       'One-Day Delivery for 10–20 Minute Videos'
     ],
-    ctaText: 'Choose Complete Production'
+    ctaText: 'Estimate Production Cost'
   }
 ];
 
@@ -782,7 +836,7 @@ const FounderCVButton = () => {
   );
 };
 
-const PortfolioModal = ({ project, onClose, onSelectQuote }) => {
+const PortfolioModal = ({ project, onClose }) => {
   const closeButtonRef = useRef(null);
 
   useEffect(() => {
@@ -895,17 +949,13 @@ const PortfolioModal = ({ project, onClose, onSelectQuote }) => {
             Watch on Original Platform
             <ExternalLink className="h-4 w-4" />
           </a>
-          <button
-            type="button"
-            onClick={() => {
-              onClose();
-              onSelectQuote();
-            }}
+          <a
+            href={portfolioQuotePath(project)}
             className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#FF8500] px-5 py-2.5 text-sm font-semibold text-[#121212] transition hover:bg-[#ff9624]"
           >
             Request Similar Editing
             <ArrowRight className="h-4 w-4" />
-          </button>
+          </a>
         </div>
       </div>
     </div>
@@ -917,6 +967,46 @@ const PortfolioModal = ({ project, onClose, onSelectQuote }) => {
  * Dedicated pricing route. Uses a hash route so the page works on GitHub Pages
  * and custom-domain hosting without requiring server-side rewrite rules.
  */
+const CalculatorQuoteActions = ({ service, minutes, videos, total, requirements, valid }) => {
+  const query = { service: service === 'Professional Video Editing' ? 'editing' : 'production', minutes, videos };
+  const href = buildQuotePath(query);
+
+  const saveEstimate = () => {
+    try {
+      sessionStorage.setItem(QUOTE_NOTES_KEY, JSON.stringify({
+        search: `?${new URLSearchParams(query)}`,
+        notes: requirements.trim()
+      }));
+    } catch {
+      // The quote link still carries the package, duration and quantity.
+    }
+    trackEvent('calculator_quote_request', {
+      service_package: service, value: total, currency: 'USD', number_of_videos: videos
+    });
+  };
+
+  const whatsappUrl = valid ? buildWhatsAppLink([
+    'Hello Learnify! I would like to request a quote.',
+    `Service: ${service}`,
+    `Video duration: ${minutes} minutes`,
+    `Number of videos: ${videos}`,
+    `Estimated base price: ${formatCurrency(total)} USD`
+  ].join('\n')) : undefined;
+
+  return (
+    <div className="grid gap-2">
+      {valid ? (
+        <a href={href} onClick={saveEstimate} className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-[#FF8500] px-4 py-3 text-center text-sm font-bold text-[#121212] hover:bg-[#FFAA45] focus-visible:ring-2 focus-visible:ring-white">
+          Request a Quote with This Estimate <ArrowRight className="h-4 w-4 shrink-0" />
+        </a>
+      ) : (
+        <button type="button" disabled className="min-h-[52px] rounded-xl bg-[#FF8500]/50 px-4 py-3 text-sm font-bold text-black">Enter a valid duration and quantity</button>
+      )}
+      {valid && <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-white/30 px-4 py-2 text-sm font-semibold text-white hover:border-[#FF8500] focus-visible:ring-2 focus-visible:ring-white">Ask on WhatsApp <ArrowUpRight className="h-4 w-4" /></a>}
+    </div>
+  );
+};
+
 const PricingPage = () => {
   const [service, setService] = useState(() => prefersEditingPackage() ? 'Professional Video Editing' : 'Complete Video Production');
   const [duration, setDuration] = useState('20');
@@ -925,19 +1015,11 @@ const PricingPage = () => {
   const rate = service === 'Complete Video Production' ? 2 : 1;
   const minutes = Number(duration);
   const videos = Number(quantity);
-  const validDuration = Number.isFinite(minutes) && minutes >= 0.5 && minutes <= 600;
-  const validQuantity = Number.isSafeInteger(videos) && videos >= 1 && videos <= 100;
+  const validDuration = validQuoteDuration(minutes);
+  const validQuantity = validQuoteQuantity(videos);
   const safeMinutes = validDuration ? minutes : 0;
   const safeVideos = validQuantity ? videos : 0;
   const total = rate * safeMinutes * safeVideos;
-  const quoteMessage = [
-    'Hello Learnify! I would like to request a quote.',
-    'Service: ' + service,
-    'Video duration: ' + safeMinutes + ' minutes',
-    'Number of videos: ' + (safeVideos || 1),
-    'Estimated base price: ' + formatCurrency(total) + ' USD',
-    'Additional requirements: ' + (requirements.trim() || 'Not specified')
-  ].join('\n');
   const navItems = [
     ['Home', '/'], ['About', '/about/'], ['Services', '/services/'],
     ['Portfolio', '/portfolio/'], ['Pricing', '/pricing/'],
@@ -945,7 +1027,9 @@ const PricingPage = () => {
   ];
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (target) target.scrollIntoView({ behavior: 'instant' });
+    else window.scrollTo({ top: 0, behavior: 'instant' });
   }, []);
 
   return (
@@ -965,7 +1049,7 @@ const PricingPage = () => {
           <nav aria-label="Pricing page navigation" className="hidden items-center gap-1 rounded-2xl border border-white/10 bg-white/5 p-1.5 lg:flex">
             {navItems.map(([label, href]) => <a key={label} href={href} aria-current={label === 'Pricing' ? 'page' : undefined} className={`rounded-xl px-3 py-2.5 text-sm font-medium transition hover:bg-white/10 hover:text-[#FFAA45] ${label === 'Pricing' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#E5E5E5]'}`}>{label}</a>)}
           </nav>
-          <a href="/contact/" className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-[#FF8500] px-4 py-2.5 text-sm font-bold text-[#121212] transition hover:bg-[#ff9624]">Contact Us <ArrowRight className="h-4 w-4" /></a>
+          <a href={QUOTE_PATH} className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#FF8500] px-4 py-2.5 text-sm font-bold text-[#121212] transition hover:bg-[#ff9624]">Get a Quote <ArrowRight className="h-4 w-4" /></a>
         </div>
         <nav aria-label="Mobile page navigation" className="flex gap-2 overflow-x-auto border-t border-white/10 px-4 py-2 lg:hidden">
           {navItems.map(([label, href]) => <a key={label} href={href} className={`whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold ${label === 'Pricing' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#D4D4D4]'}`}>{label}</a>)}
@@ -1005,18 +1089,19 @@ const PricingPage = () => {
                 <p className="border-t border-[#E5E5E5] bg-[#F7F7F7] px-5 py-4 text-xs leading-relaxed text-[#525252] sm:px-6">Final pricing is based on the delivered video&apos;s total duration. Additional requirements outside the package can be discussed separately before starting the project.</p>
               </div>
 
-              <div className="rounded-3xl border border-[#FF8500]/40 bg-gradient-to-br from-[#25211C] via-[#171717] to-[#121212] p-5 text-white shadow-xl sm:p-8">
+              <div id="estimate" className="order-first scroll-mt-32 rounded-3xl border border-[#FF8500]/40 bg-gradient-to-br from-[#25211C] via-[#171717] to-[#121212] p-5 text-white shadow-xl sm:p-8 lg:order-none">
                 <div className="flex items-center gap-3"><div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FF8500] text-[#121212]"><Calculator className="h-5 w-5" /></div><div><h2 className="text-lg font-bold sm:text-xl">Instant Project Price Calculator</h2><p className="text-xs text-[#A3A3A3]">Calculate your estimated base price in real time</p></div></div>
                 <div className="mt-6 space-y-5">
                   <div><p className="text-xs font-semibold uppercase tracking-wider text-[#D4D4D4]">1. Service Package</p><div className="mt-2 grid gap-2 sm:grid-cols-2">{[['Professional Video Editing','$1 / minute'],['Complete Video Production','$2 / minute']].map(([name,sub]) => <button key={name} type="button" onClick={() => setService(name)} aria-pressed={service === name} className={`rounded-xl border p-3.5 text-left transition ${service === name ? 'border-[#FF8500] bg-[#FF8500]/15 text-white' : 'border-[#333] bg-[#1E1E1E] text-[#D4D4D4]'}`}><span className="block text-xs font-bold">{name}</span><span className="mt-1 block text-[11px] font-semibold text-[#FF8500]">{sub}</span></button>)}</div></div>
                   <div className="grid gap-4 sm:grid-cols-2"><label className="text-xs font-semibold uppercase tracking-wider text-[#D4D4D4]">2. Video Duration (Minutes)<input type="number" min="0.5" max="600" step="0.5" value={duration} onChange={e => setDuration(e.target.value)} className="mt-2 min-h-[46px] w-full rounded-xl border border-[#333] bg-[#1E1E1E] px-4 py-2.5 text-sm text-white" />{!validDuration && <span className="mt-1 block text-amber-400">Enter 0.5–600 minutes.</span>}</label><label className="text-xs font-semibold uppercase tracking-wider text-[#D4D4D4]">3. Number of Videos<input type="number" min="1" max="100" step="1" value={quantity} onChange={e => setQuantity(e.target.value)} className="mt-2 min-h-[46px] w-full rounded-xl border border-[#333] bg-[#1E1E1E] px-4 py-2.5 text-sm text-white" />{!validQuantity && <span className="mt-1 block text-amber-400">Enter a whole number from 1–100.</span>}</label></div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#D4D4D4]">4. Optional Project Requirements<textarea rows="2" value={requirements} onChange={e => setRequirements(e.target.value)} placeholder="e.g., Documentary pacing, style references, or target schedule..." className="mt-2 w-full rounded-xl border border-[#333] bg-[#1E1E1E] px-4 py-2.5 text-sm text-white placeholder-[#737373]" /></label>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#D4D4D4]">4. Optional Project Requirements<textarea rows="2" maxLength={QUOTE_LIMITS.projectDescription} value={requirements} onChange={e => setRequirements(e.target.value)} placeholder="e.g., Documentary pacing, style references, or target schedule..." className="mt-2 w-full rounded-xl border border-[#333] bg-[#1E1E1E] px-4 py-2.5 text-sm text-white placeholder-[#737373]" /></label>
                   <div aria-live="polite" className="rounded-2xl border border-[#FF8500]/40 bg-[#121212] p-4 sm:p-5"><div className="flex justify-between gap-3 text-xs text-[#A3A3A3]"><span>Selected Package</span><strong className="text-right text-white">{service}</strong></div><div className="mt-2 flex justify-between text-xs text-[#A3A3A3]"><span>Rate Per Minute</span><strong className="text-white">${rate} USD / min</strong></div><div className="mt-2 flex justify-between text-xs text-[#A3A3A3]"><span>Price Per Video</span><strong className="text-white">{formatCurrency(rate * safeMinutes)} USD</strong></div><div className="mt-2 flex justify-between text-xs text-[#A3A3A3]"><span>Number of Videos</span><strong className="text-white">{safeVideos}</strong></div><div className="mt-4 flex flex-wrap items-baseline justify-between gap-3 border-t border-[#FF8500]/30 pt-5"><div><span className="block text-xs font-semibold uppercase tracking-wider text-[#FF8500]">Estimated Base Price</span><span className="text-[11px] text-[#A3A3A3]">Based on final video duration</span></div><strong className="text-3xl text-[#FF8500]">{formatCurrency(total)} <span className="text-sm">USD</span></strong></div></div>
-                  <a href={validDuration && validQuantity ? buildWhatsAppLink(quoteMessage) : undefined} aria-disabled={!validDuration || !validQuantity} onClick={e => { if (!validDuration || !validQuantity) e.preventDefault(); }} target="_blank" rel="noopener noreferrer" className="group flex min-h-[64px] w-full items-center gap-3 rounded-2xl border border-[#FFB45E] bg-gradient-to-r from-[#FFB14A] to-[#FF8500] p-3 text-left text-[#121212] shadow-lg transition duration-300 motion-safe:hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(255,133,0,0.4)] focus-visible:ring-2 focus-visible:ring-white aria-disabled:opacity-50"><span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#121212] text-[#FF8500]"><Calculator className="h-5 w-5"/></span><span className="min-w-0 flex-1"><span className="block text-[10px] font-bold uppercase tracking-widest">Project estimate</span><span className="block text-sm font-extrabold">{validDuration && validQuantity ? 'Request This Quote' : 'Enter valid duration and quantity'}</span></span><ArrowUpRight className="h-5 w-5 shrink-0 transition-transform motion-safe:group-hover:-translate-y-1"/></a>
+                  <CalculatorQuoteActions service={service} minutes={safeMinutes} videos={safeVideos} total={total} requirements={requirements} valid={validDuration && validQuantity} />
                 </div>
               </div>
             </div>
             <div className="mt-8 grid gap-4 rounded-3xl border border-[#E5E5E5] bg-white p-6 sm:grid-cols-3 sm:p-8"><div><strong className="block text-sm">One-Day Delivery</strong><span className="mt-1 block text-xs text-[#525252]">For 10–20 minute videos.</span></div><div><strong className="block text-sm">Unlimited Free Revisions</strong><span className="mt-1 block text-xs text-[#525252]">Included with every video.</span></div><div><strong className="block text-sm">Five-Member Creative Team</strong><span className="mt-1 block text-xs text-[#525252]">Dedicated editing and production support.</span></div></div>
+            <div className="mt-5"><QuoteTrustLinks /></div>
             <div className="mt-12 flex flex-col items-center text-center">
               <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-[#737373]">Want to explore more?</p>
               <a
@@ -1073,9 +1158,9 @@ const PortfolioPage = () => {
           <nav aria-label="Portfolio page navigation" className="hidden items-center gap-1 rounded-2xl border border-white/10 bg-white/5 p-1.5 lg:flex">
             {[['Home','/'],['About','/about/'],['Services','/services/'],['Portfolio','/portfolio/'],['Pricing','/pricing/'],['Team','/team/'],['Contact','/contact/']].map(([label,href]) => <a key={label} href={href} aria-current={label === 'Portfolio' ? 'page' : undefined} className={`rounded-xl px-3 py-2.5 text-sm font-medium transition hover:bg-white/10 hover:text-[#FFAA45] ${label === 'Portfolio' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#E5E5E5]'}`}>{label}</a>)}
           </nav>
-          <a href="/contact/" className="group relative isolate inline-flex min-h-[44px] items-center justify-center gap-2 overflow-hidden rounded-xl border border-[#FFAA45]/80 bg-gradient-to-br from-[#FFB34D] via-[#FF8500] to-[#F57200] px-3 py-1.5 text-left text-[#121212] shadow-[0_4px_20px_rgba(255,133,0,0.3)] transition duration-300 hover:shadow-[0_6px_28px_rgba(255,133,0,0.55)] motion-safe:hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFAA45]"><span aria-hidden="true" className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:translate-x-full" />
+          <a href={QUOTE_PATH} className="group relative isolate inline-flex min-h-[44px] items-center justify-center gap-2 overflow-hidden rounded-xl border border-[#FFAA45]/80 bg-gradient-to-br from-[#FFB34D] via-[#FF8500] to-[#F57200] px-3 py-1.5 text-left text-[#121212] shadow-[0_4px_20px_rgba(255,133,0,0.3)] transition duration-300 hover:shadow-[0_6px_28px_rgba(255,133,0,0.55)] motion-safe:hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFAA45]"><span aria-hidden="true" className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:translate-x-full" />
               <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#191919] text-[#FFAA45]"><Calculator className="h-4 w-4" aria-hidden="true" /></span>
-              <span className="relative whitespace-nowrap"><span className="block text-[9px] font-bold tracking-wider">PROJECT ESTIMATE</span><span className="block text-sm font-extrabold leading-tight">Get a Quote</span></span>
+              <span className="relative whitespace-nowrap"><span className="block text-sm font-extrabold leading-tight">Get a Quote</span></span>
               <ArrowUpRight aria-hidden="true" className="relative h-4 w-4 shrink-0 motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" /></a>
         </div>
         <nav aria-label="Mobile page navigation" className="flex gap-2 overflow-x-auto border-t border-white/10 px-4 py-2 lg:hidden">
@@ -1257,20 +1342,32 @@ const PortfolioPage = () => {
         </section>
         <EditorialSection heading="Three YouTube editing samples" id="documentary-samples" links={[
           ['/documentary-video-editing/', 'Explore documentary editing'],
-          ['/contact/?service=editing', 'Request a quote for a similar edit'],
+          [buildQuotePath({ service: 'editing' }), 'Request a quote for a similar edit'],
         ]}>
           <ul className="space-y-4">
             <li>
               <a className="font-bold text-[#994500] underline underline-offset-4" href="https://www.youtube.com/watch?v=sTq0ylHy6jQ">Beyond Discovery · Automotive documentary</a>
               <p>Previous client work. See how narration, pacing and automotive footage introduce a technical topic.</p>
+              <EditorialLinks links={[
+                ['/documentary-video-editing/', 'Documentary editing'],
+                [portfolioQuotePath(PORTFOLIO_PROJECTS.find(project => project.url === 'https://www.youtube.com/watch?v=sTq0ylHy6jQ')), 'Request a quote using this sample']
+              ]} />
             </li>
             <li>
               <a className="font-bold text-[#994500] underline underline-offset-4" href="https://www.youtube.com/watch?v=xKUCyTu4za8">Vintage Discovery · Faceless royal storytelling</a>
               <p>See how narration, images and music carry the story across scenes.</p>
+              <EditorialLinks links={[
+                ['/youtube-video-editing/', 'YouTube editing'],
+                [portfolioQuotePath(PORTFOLIO_PROJECTS.find(project => project.url === 'https://www.youtube.com/watch?v=xKUCyTu4za8')), 'Request a quote using this sample']
+              ]} />
             </li>
             <li>
               <a className="font-bold text-[#994500] underline underline-offset-4" href="https://www.youtube.com/watch?v=kXxUOTy2jFo">Vintage Expose · Episodic entertainment editing</a>
               <p>Watch an episode from the channel showcase for an example of organising several stories into one video.</p>
+              <EditorialLinks links={[
+                ['/video-editing-outsourcing/', 'Recurring YouTube editing'],
+                [portfolioQuotePath(PORTFOLIO_PROJECTS.find(project => project.url === 'https://www.youtube.com/watch?v=kXxUOTy2jFo')), 'Request a quote using this sample']
+              ]} />
             </li>
           </ul>
           <p>Include the sample and a timestamp in your brief so we can see the editing style you want.</p>
@@ -1283,7 +1380,7 @@ const PortfolioPage = () => {
         </div>
       </main>
       <footer className="border-t border-[#FF8500]/25 bg-[#121212] py-8 text-center text-xs text-[#A3A3A3]"><p>© {new Date().getFullYear()} Learnify. All Rights Reserved.</p><p className="mt-2">Professional Video Production &amp; Editing Agency</p><AnalyticsPreferences /></footer>
-      <PortfolioModal project={selectedProject} onClose={() => setSelectedProject(null)} onSelectQuote={() => { window.location.href = '/contact/'; }} />
+      <PortfolioModal project={selectedProject} onClose={() => setSelectedProject(null)} />
     </div>
   );
 };
@@ -1293,7 +1390,9 @@ const PortfolioPage = () => {
 
 const ServicesPage = () => {
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (target) target.scrollIntoView({ behavior: 'instant' });
+    else window.scrollTo({ top: 0, behavior: 'instant' });
   }, []);
 
   return (
@@ -1313,9 +1412,9 @@ const ServicesPage = () => {
           <nav aria-label="Services page navigation" className="hidden items-center gap-1 rounded-2xl border border-white/10 bg-white/5 p-1.5 lg:flex">
             {[['Home','/'],['About','/about/'],['Services','/services/'],['Portfolio','/portfolio/'],['Pricing','/pricing/'],['Team','/team/'],['Contact','/contact/']].map(([label,href]) => <a key={label} href={href} aria-current={label === 'Services' ? 'page' : undefined} className={`rounded-xl px-3 py-2.5 text-sm font-medium transition hover:bg-white/10 hover:text-[#FFAA45] ${label === 'Services' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#E5E5E5]'}`}>{label}</a>)}
           </nav>
-          <a href="/contact/" className="group relative isolate inline-flex min-h-[44px] items-center justify-center gap-2 overflow-hidden rounded-xl border border-[#FFAA45]/80 bg-gradient-to-br from-[#FFB34D] via-[#FF8500] to-[#F57200] px-3 py-1.5 text-left text-[#121212] shadow-[0_4px_20px_rgba(255,133,0,0.3)] transition duration-300 hover:shadow-[0_6px_28px_rgba(255,133,0,0.55)] motion-safe:hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFAA45]"><span aria-hidden="true" className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:translate-x-full" />
+          <a href={QUOTE_PATH} className="group relative isolate inline-flex min-h-[44px] items-center justify-center gap-2 overflow-hidden rounded-xl border border-[#FFAA45]/80 bg-gradient-to-br from-[#FFB34D] via-[#FF8500] to-[#F57200] px-3 py-1.5 text-left text-[#121212] shadow-[0_4px_20px_rgba(255,133,0,0.3)] transition duration-300 hover:shadow-[0_6px_28px_rgba(255,133,0,0.55)] motion-safe:hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFAA45]"><span aria-hidden="true" className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:translate-x-full" />
               <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#191919] text-[#FFAA45]"><Calculator className="h-4 w-4" aria-hidden="true" /></span>
-              <span className="relative whitespace-nowrap"><span className="block text-[9px] font-bold tracking-wider">PROJECT ESTIMATE</span><span className="block text-sm font-extrabold leading-tight">Get a Quote</span></span>
+              <span className="relative whitespace-nowrap"><span className="block text-sm font-extrabold leading-tight">Get a Quote</span></span>
               <ArrowUpRight aria-hidden="true" className="relative h-4 w-4 shrink-0 motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" /></a>
         </div>
         <nav aria-label="Mobile page navigation" className="flex gap-2 overflow-x-auto border-t border-white/10 px-4 py-2 lg:hidden">
@@ -1338,6 +1437,10 @@ const ServicesPage = () => {
               <div aria-hidden="true" className="mx-auto mt-5 flex items-center justify-center gap-1.5"><span className="h-1 w-8 rounded-full bg-[#FF8500]" /><span className="h-1 w-3 rounded-full bg-[#FF8500]/50" /><span className="h-1 w-1 rounded-full bg-[#FF8500]/30" /></div>
               <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#525252] sm:text-base">
                 From individual video editing to complete content production, choose the service that fits your creative needs.
+              </p>
+              <p className="mt-5 flex flex-wrap justify-center gap-x-5 text-sm font-semibold">
+                <a href="/portfolio/#documentary-samples" className="inline-flex min-h-[44px] items-center underline underline-offset-4">View Portfolio</a>
+                <a href="/pricing/#estimate" className="inline-flex min-h-[44px] items-center underline underline-offset-4">Calculate Pricing</a>
               </p>
               <div className="mt-5 flex flex-wrap items-center justify-center gap-2 text-xs font-semibold text-[#303030]">
                 <span className="rounded-full border border-black/10 bg-white px-3 py-2"><span aria-hidden="true" className="mr-1.5 text-[#A64B00]">01</span>Professional Editing</span>
@@ -1414,7 +1517,7 @@ const ServicesPage = () => {
                   {/* Package CTA Actions */}
                   <div className="mt-8 flex flex-col gap-2.5 border-t border-[#E5E5E5] pt-6 xl:flex-row">
                     <a
-                      href={pkg.id === 'editing' ? '/pricing/?service=editing' : '/pricing/'}
+                      href={pkg.id === 'editing' ? '/pricing/?service=editing#estimate' : '/pricing/#estimate'}
                       className={`group inline-flex min-h-[54px] flex-1 items-center justify-center gap-2 rounded-2xl border border-[#FF8500]/40 px-4 py-3 text-sm font-bold shadow-lg transition-all duration-300 motion-safe:hover:-translate-y-1 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#FF8500] ${
                         pkg.highlighted
                           ? 'bg-gradient-to-r from-[#FF8500] to-[#FFB347] text-[#121212] hover:shadow-orange-300/60'
@@ -1500,9 +1603,9 @@ const TeamPage = () => {
           <nav aria-label="Team page navigation" className="hidden items-center gap-1 rounded-2xl border border-white/10 bg-white/5 p-1.5 lg:flex">
             {[['Home','/'],['About','/about/'],['Services','/services/'],['Portfolio','/portfolio/'],['Pricing','/pricing/'],['Team','/team/'],['Contact','/contact/']].map(([label,href]) => <a key={label} href={href} aria-current={label === 'Team' ? 'page' : undefined} className={`rounded-xl px-3 py-2.5 text-sm font-medium transition hover:bg-white/10 hover:text-[#FFAA45] ${label === 'Team' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#E5E5E5]'}`}>{label}</a>)}
           </nav>
-          <a href="/contact/" className="group relative isolate inline-flex min-h-[44px] items-center justify-center gap-2 overflow-hidden rounded-xl border border-[#FFAA45]/80 bg-gradient-to-br from-[#FFB34D] via-[#FF8500] to-[#F57200] px-3 py-1.5 text-left text-[#121212] shadow-[0_4px_20px_rgba(255,133,0,0.3)] transition duration-300 hover:shadow-[0_6px_28px_rgba(255,133,0,0.55)] motion-safe:hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFAA45]"><span aria-hidden="true" className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:translate-x-full" />
+          <a href={QUOTE_PATH} className="group relative isolate inline-flex min-h-[44px] items-center justify-center gap-2 overflow-hidden rounded-xl border border-[#FFAA45]/80 bg-gradient-to-br from-[#FFB34D] via-[#FF8500] to-[#F57200] px-3 py-1.5 text-left text-[#121212] shadow-[0_4px_20px_rgba(255,133,0,0.3)] transition duration-300 hover:shadow-[0_6px_28px_rgba(255,133,0,0.55)] motion-safe:hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFAA45]"><span aria-hidden="true" className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:translate-x-full" />
               <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#191919] text-[#FFAA45]"><Calculator className="h-4 w-4" aria-hidden="true" /></span>
-              <span className="relative whitespace-nowrap"><span className="block text-[9px] font-bold tracking-wider">PROJECT ESTIMATE</span><span className="block text-sm font-extrabold leading-tight">Get a Quote</span></span>
+              <span className="relative whitespace-nowrap"><span className="block text-sm font-extrabold leading-tight">Get a Quote</span></span>
               <ArrowUpRight aria-hidden="true" className="relative h-4 w-4 shrink-0 motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" /></a>
         </div>
         <nav aria-label="Mobile page navigation" className="flex gap-2 overflow-x-auto border-t border-white/10 px-4 py-2 lg:hidden">
@@ -1607,7 +1710,11 @@ const InquiryPage = ({
   defaultWhatsAppHref
 }) => {
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    if (window.location.hash === '#quote-request') {
+      document.getElementById('quote-request')?.scrollIntoView({ behavior: 'instant' });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
   }, []);
 
   return (
@@ -1627,7 +1734,7 @@ const InquiryPage = ({
           <nav aria-label="Project inquiry navigation" className="hidden items-center gap-1 rounded-2xl border border-white/10 bg-white/5 p-1.5 lg:flex">
             {[['Home','/'],['About','/about/'],['Services','/services/'],['Portfolio','/portfolio/'],['Pricing','/pricing/'],['Team','/team/'],['Contact','/contact/']].map(([label,href]) => <a key={label} href={href} aria-current={label === 'Contact' ? 'page' : undefined} className={`rounded-xl px-3 py-2.5 text-sm font-medium transition hover:bg-white/10 hover:text-[#FFAA45] ${label === 'Contact' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#E5E5E5]'}`}>{label}</a>)}
           </nav>
-          <a href={defaultWhatsAppHref} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-[#FF8500] px-4 py-2.5 text-sm font-bold text-[#121212] transition hover:bg-[#ff9624]">WhatsApp Us <ExternalLink className="h-4 w-4" /></a>
+          <a href={defaultWhatsAppHref} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#FF8500] px-4 py-2.5 text-sm font-bold text-[#121212] transition hover:bg-[#ff9624]">WhatsApp Us <ExternalLink className="h-4 w-4" /></a>
         </div>
         <nav aria-label="Mobile page navigation" className="flex gap-2 overflow-x-auto border-t border-white/10 px-4 py-2 lg:hidden">
           {[['Home','/'],['Services','/services/'],['Portfolio','/portfolio/'],['Pricing','/pricing/'],['Team','/team/'],['Contact','/contact/']].map(([label,href]) => <a key={label} href={href} className={`whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold ${label === 'Contact' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#D4D4D4]'}`}>{label}</a>)}
@@ -1638,6 +1745,7 @@ const InquiryPage = ({
           <span className="inline-flex rounded-full border border-[#FF8500]/30 bg-[#FF8500]/10 px-4 py-2 text-xs font-bold uppercase tracking-widest text-[#FF8500]">Start a Conversation</span>
           <h1 className="mt-5 text-4xl font-extrabold tracking-tight sm:text-6xl">Request a Video Editing <span className="text-[#FF8500]">Quote</span></h1>
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#D4D4D4] sm:text-base">Request editing or complete YouTube production. Share your target runtime, project format and delivery date so we can quote the scope.</p>
+          <div className="mt-4"><QuoteTrustLinks /></div>
         </div>
         <section id="contact" className="relative overflow-hidden bg-gradient-to-br from-[#F7F7F7] via-white to-[#FFF3E5] py-16 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -1735,21 +1843,26 @@ const InquiryPage = ({
               </div>
 
               {/* Right Column: Validated Quote Request Form */}
-              <div className="lg:col-span-7">
+              <div className="order-first lg:order-none lg:col-span-7">
                 <form
+                  id="quote-request"
+                  aria-labelledby="quote-heading"
+                  aria-busy={isOpeningChannel}
                   onSubmit={handleQuoteSubmit}
                   noValidate
-                  className="rounded-3xl border border-[#E5E5E5] border-t-4 border-t-[#FF8500] bg-white p-6 shadow-xl sm:p-9"
+                  className="scroll-mt-32 rounded-3xl border border-[#E5E5E5] border-t-4 border-t-[#FF8500] bg-white p-5 shadow-xl sm:p-9"
                 >
-                  <div className="mb-4 flex items-center gap-3"><span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FFF0DD] text-[#B85A00]"><Mail className="h-5 w-5" /></span><div><p className="text-xs font-bold uppercase tracking-widest text-[#B85A00]">Project inquiry</p><h3 className="text-2xl font-extrabold tracking-tight text-[#121212]">Quote Request Form</h3></div></div>
+                  <div className="mb-4 flex items-center gap-3"><span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FFF0DD] text-[#B85A00]"><Mail className="h-5 w-5" /></span><div><p className="text-xs font-bold uppercase tracking-widest text-[#B85A00]">Project inquiry</p><h3 id="quote-heading" className="text-2xl font-extrabold tracking-tight text-[#121212]">Quote Request Form</h3></div></div>
                   <p className="mt-1 text-xs text-[#525252] sm:text-sm">
                     Complete the project details below and submit your quote request directly to Learnify. Our team will respond by email.
                   </p>
 
                   {formFeedback && (
                     <div
+                      id="quote-feedback"
                       role="status"
-                      className={`mt-5 flex items-start gap-2.5 rounded-xl border p-4 text-xs sm:text-sm ${
+                      tabIndex={-1}
+                      className={`mt-5 scroll-mt-32 flex items-start gap-2.5 rounded-xl border p-4 text-xs sm:text-sm ${
                         formFeedback.type === 'error'
                           ? 'border-red-300 bg-red-50 text-red-900'
                           : formFeedback.type === 'success'
@@ -1773,17 +1886,19 @@ const InquiryPage = ({
                       </label>
                       <input
                         id="quote-fullName"
+                        autoComplete="name"
                         maxLength={100}
                         type="text"
                         required
                         value={formData.fullName}
                         onChange={(e) => handleFormChange('fullName', e.target.value)}
                         aria-invalid={Boolean(formErrors.fullName)}
+                        aria-describedby={formErrors.fullName ? "quote-error-fullName" : undefined}
                         placeholder="Your full name"
-                        className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#D4D4D4] bg-[#FAFAFA] px-4 py-2.5 text-sm text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
+                        className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#D4D4D4] bg-[#FAFAFA] px-4 py-2.5 text-base sm:text-sm text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
                       />
                       {formErrors.fullName && (
-                        <p className="mt-1 text-xs font-medium text-red-600" role="alert">
+                        <p id="quote-error-fullName" className="mt-1 text-xs font-medium text-red-600" role="alert">
                           {formErrors.fullName}
                         </p>
                       )}
@@ -1799,17 +1914,19 @@ const InquiryPage = ({
                       </label>
                       <input
                         id="quote-email"
+                        autoComplete="email"
                         maxLength={254}
                         type="email"
                         required
                         value={formData.email}
                         onChange={(e) => handleFormChange('email', e.target.value)}
                         aria-invalid={Boolean(formErrors.email)}
+                        aria-describedby={formErrors.email ? "quote-error-email" : undefined}
                         placeholder="you@example.com"
-                        className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#D4D4D4] bg-[#FAFAFA] px-4 py-2.5 text-sm text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
+                        className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#D4D4D4] bg-[#FAFAFA] px-4 py-2.5 text-base sm:text-sm text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
                       />
                       {formErrors.email && (
-                        <p className="mt-1 text-xs font-medium text-red-600" role="alert">
+                        <p id="quote-error-email" className="mt-1 text-xs font-medium text-red-600" role="alert">
                           {formErrors.email}
                         </p>
                       )}
@@ -1831,11 +1948,12 @@ const InquiryPage = ({
                         value={formData.channelName}
                         onChange={(e) => handleFormChange('channelName', e.target.value)}
                         aria-invalid={Boolean(formErrors.channelName)}
+                        aria-describedby={formErrors.channelName ? "quote-error-channelName" : undefined}
                         placeholder="Channel or brand name"
-                        className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#D4D4D4] bg-[#FAFAFA] px-4 py-2.5 text-sm text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
+                        className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#D4D4D4] bg-[#FAFAFA] px-4 py-2.5 text-base sm:text-sm text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
                       />
                       {formErrors.channelName && (
-                        <p className="mt-1 text-xs font-medium text-red-600" role="alert">
+                        <p id="quote-error-channelName" className="mt-1 text-xs font-medium text-red-600" role="alert">
                           {formErrors.channelName}
                         </p>
                       )}
@@ -1847,17 +1965,20 @@ const InquiryPage = ({
                         htmlFor="quote-channelUrl"
                         className="block text-xs font-bold uppercase tracking-wider text-[#242424]"
                       >
-                        Channel or Website URL
+                        Channel or Website URL (optional)
                       </label>
                       <input
                         id="quote-channelUrl"
+                        aria-invalid={Boolean(formErrors.channelUrl)}
+                        aria-describedby={formErrors.channelUrl ? "quote-error-channelUrl" : undefined}
                         maxLength={500}
                         type="url"
                         value={formData.channelUrl}
                         onChange={(e) => handleFormChange('channelUrl', e.target.value)}
                         placeholder="https://youtube.com/@yourchannel"
-                        className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#D4D4D4] bg-[#FAFAFA] px-4 py-2.5 text-sm text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
+                        className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#D4D4D4] bg-[#FAFAFA] px-4 py-2.5 text-base sm:text-sm text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
                       />
+                      {formErrors.channelUrl && <p id="quote-error-channelUrl" className="mt-1 text-xs font-medium text-red-600">{formErrors.channelUrl}</p>}
                     </div>
 
                     {/* Service Package */}
@@ -1872,7 +1993,7 @@ const InquiryPage = ({
                         id="quote-servicePackage"
                         value={formData.servicePackage}
                         onChange={(e) => handleFormChange('servicePackage', e.target.value)}
-                        className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#D4D4D4] bg-[#FAFAFA] px-4 py-2.5 text-sm font-medium text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
+                        className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#D4D4D4] bg-[#FAFAFA] px-4 py-2.5 text-base sm:text-sm font-medium text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
                       >
                         <option value="Professional Video Editing">
                           Professional Video Editing (Starting at $1/minute)
@@ -1893,6 +2014,7 @@ const InquiryPage = ({
                       </label>
                       <input
                         id="quote-duration"
+                        inputMode="decimal"
                         max="600"
                         type="number"
                         min="0.5"
@@ -1901,10 +2023,11 @@ const InquiryPage = ({
                         value={formData.duration}
                         onChange={(e) => handleFormChange('duration', e.target.value)}
                         aria-invalid={Boolean(formErrors.duration)}
-                        className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#D4D4D4] bg-[#FAFAFA] px-4 py-2.5 text-sm text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
+                        aria-describedby={formErrors.duration ? "quote-error-duration" : undefined}
+                        className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#D4D4D4] bg-[#FAFAFA] px-4 py-2.5 text-base sm:text-sm text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
                       />
                       {formErrors.duration && (
-                        <p className="mt-1 text-xs font-medium text-red-600" role="alert">
+                        <p id="quote-error-duration" className="mt-1 text-xs font-medium text-red-600" role="alert">
                           {formErrors.duration}
                         </p>
                       )}
@@ -1920,6 +2043,7 @@ const InquiryPage = ({
                       </label>
                       <input
                         id="quote-numberOfVideos"
+                        inputMode="numeric"
                         max="100"
                         type="number"
                         min="1"
@@ -1928,10 +2052,11 @@ const InquiryPage = ({
                         value={formData.numberOfVideos}
                         onChange={(e) => handleFormChange('numberOfVideos', e.target.value)}
                         aria-invalid={Boolean(formErrors.numberOfVideos)}
-                        className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#D4D4D4] bg-[#FAFAFA] px-4 py-2.5 text-sm text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
+                        aria-describedby={formErrors.numberOfVideos ? "quote-error-numberOfVideos" : undefined}
+                        className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#D4D4D4] bg-[#FAFAFA] px-4 py-2.5 text-base sm:text-sm text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
                       />
                       {formErrors.numberOfVideos && (
-                        <p className="mt-1 text-xs font-medium text-red-600" role="alert">
+                        <p id="quote-error-numberOfVideos" className="mt-1 text-xs font-medium text-red-600" role="alert">
                           {formErrors.numberOfVideos}
                         </p>
                       )}
@@ -1949,14 +2074,15 @@ const InquiryPage = ({
                         id="quote-deliveryDate"
                         min={localToday()}
                         aria-invalid={Boolean(formErrors.preferredDeliveryDate)}
+                        aria-describedby={formErrors.preferredDeliveryDate ? "quote-error-preferredDeliveryDate" : undefined}
                         type="date"
                         value={formData.preferredDeliveryDate}
                         onChange={(e) => handleFormChange('preferredDeliveryDate', e.target.value)}
-                        className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#D4D4D4] bg-[#FAFAFA] px-4 py-2.5 text-sm text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
+                        className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#D4D4D4] bg-[#FAFAFA] px-4 py-2.5 text-base sm:text-sm text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
                       />
                     </div>
 
-                    {formErrors.preferredDeliveryDate && <p role="alert" className="text-xs text-red-600">{formErrors.preferredDeliveryDate}</p>}
+                    {formErrors.preferredDeliveryDate && <p id="quote-error-preferredDeliveryDate" role="alert" className="text-xs text-red-600">{formErrors.preferredDeliveryDate}</p>}
                     {/* Project Description */}
                     <div className="sm:col-span-2">
                       <label
@@ -1973,11 +2099,12 @@ const InquiryPage = ({
                         value={formData.projectDescription}
                         onChange={(e) => handleFormChange('projectDescription', e.target.value)}
                         aria-invalid={Boolean(formErrors.projectDescription)}
+                        aria-describedby={formErrors.projectDescription ? "quote-error-projectDescription" : undefined}
                         placeholder="Example: 15-minute history documentary, script and narration ready. Reference episode and target delivery date included."
-                        className="mt-1.5 w-full rounded-xl border border-[#D4D4D4] bg-[#FAFAFA] px-4 py-2.5 text-sm text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
+                        className="mt-1.5 w-full rounded-xl border border-[#D4D4D4] bg-[#FAFAFA] px-4 py-2.5 text-base sm:text-sm text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
                       />
                       {formErrors.projectDescription && (
-                        <p className="mt-1 text-xs font-medium text-red-600" role="alert">
+                        <p id="quote-error-projectDescription" className="mt-1 text-xs font-medium text-red-600" role="alert">
                           {formErrors.projectDescription}
                         </p>
                       )}
@@ -2043,9 +2170,9 @@ const AboutPage = () => {
         <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:min-h-20 sm:px-6 lg:px-8">
           <a href="/" aria-label="Learnify Home" className="inline-flex items-center gap-3 rounded-lg"><span className="rounded-xl border border-white/10 bg-white px-3 py-2"><LearnifyLogo variant="light" className="h-7 w-auto sm:h-8" /></span><span className="hidden border-l border-white/15 pl-3 text-[10px] font-semibold uppercase leading-tight tracking-widest text-[#D4D4D4] sm:block">Creative<br/>Production</span></a>
           <nav aria-label="About page navigation" className="hidden items-center gap-1 rounded-2xl border border-white/10 bg-white/5 p-1.5 lg:flex">{nav.map(([label,href]) => <a key={label} href={href} aria-current={label === 'About' ? 'page' : undefined} className={`rounded-xl px-3 py-2.5 text-sm font-medium transition hover:bg-white/10 hover:text-[#FFAA45] ${label === 'About' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#E5E5E5]'}`}>{label}</a>)}</nav>
-          <a href="/pricing/" className="group relative isolate inline-flex min-h-[44px] items-center justify-center gap-2 overflow-hidden rounded-xl border border-[#FFAA45]/80 bg-gradient-to-br from-[#FFB34D] via-[#FF8500] to-[#F57200] px-3 py-1.5 text-left text-[#121212] shadow-[0_4px_20px_rgba(255,133,0,0.3)] transition duration-300 hover:shadow-[0_6px_28px_rgba(255,133,0,0.55)] motion-safe:hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFAA45]"><span aria-hidden="true" className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:translate-x-full" />
+          <a href={QUOTE_PATH} className="group relative isolate inline-flex min-h-[44px] items-center justify-center gap-2 overflow-hidden rounded-xl border border-[#FFAA45]/80 bg-gradient-to-br from-[#FFB34D] via-[#FF8500] to-[#F57200] px-3 py-1.5 text-left text-[#121212] shadow-[0_4px_20px_rgba(255,133,0,0.3)] transition duration-300 hover:shadow-[0_6px_28px_rgba(255,133,0,0.55)] motion-safe:hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFAA45]"><span aria-hidden="true" className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:translate-x-full" />
               <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#191919] text-[#FFAA45]"><Calculator className="h-4 w-4" aria-hidden="true" /></span>
-              <span className="relative whitespace-nowrap"><span className="block text-[9px] font-bold tracking-wider">PROJECT ESTIMATE</span><span className="block text-sm font-extrabold leading-tight">Get a Quote</span></span>
+              <span className="relative whitespace-nowrap"><span className="block text-sm font-extrabold leading-tight">Get a Quote</span></span>
               <ArrowUpRight aria-hidden="true" className="relative h-4 w-4 shrink-0 motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" /></a>
         </div>
         <nav aria-label="Mobile page navigation" className="flex gap-2 overflow-x-auto border-t border-white/10 px-4 py-2 lg:hidden">{nav.map(([label,href]) => <a key={label} href={href} className={`whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold ${label === 'About' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#D4D4D4]'}`}>{label}</a>)}</nav>
@@ -2230,32 +2357,29 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
   const [calcRequirements, setCalcRequirements] = useState('');
 
   // Quote Request Form State
-  const [formData, setFormData] = useState(() => ({
-    fullName: '',
-    email: '',
-    channelName: '',
-    channelUrl: '',
-    servicePackage: isInquiryPage && prefersEditingPackage()
-      ? 'Professional Video Editing'
-      : 'Complete Video Production',
-    duration: '20',
-    numberOfVideos: '1',
-    projectDescription: '',
-    preferredDeliveryDate: ''
-  }));
+  const [formData, setFormData] = useState(() => createQuoteFields(isInquiryPage));
   const [formErrors, setFormErrors] = useState({});
   const [formFeedback, setFormFeedback] = useState(null);
   const [isOpeningChannel, setIsOpeningChannel] = useState(false);
+  const quoteInFlight = useRef(false);
+
+  useEffect(() => {
+    if (!formFeedback) return;
+    const target = document.querySelector('#quote-request [aria-invalid="true"]')
+      || document.getElementById('quote-feedback');
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView({ block: 'center', behavior: 'instant' });
+  }, [formFeedback]);
 
   useEffect(() => {
     let quoteFormStarted = false;
     const click = e => {
       const href = e.target.closest?.('a[href]')?.getAttribute('href') || '';
-      if (href.startsWith('https://wa.me/')) trackEvent('contact_click',{method:'whatsapp'});
-      else if (href.startsWith('mailto:')) trackEvent('contact_click',{method:'email'});
+      if (href.startsWith('https://wa.me/')) trackEvent('contact_click',{method:'whatsapp',source:window.location.pathname});
+      else if (href.startsWith('mailto:')) trackEvent('contact_click',{method:'email',source:window.location.pathname});
     };
     const focus = e => {
-      if (!quoteFormStarted && e.target.closest?.('form')) {
+      if (!quoteFormStarted && e.target.closest?.('#quote-request')) {
         quoteFormStarted = true;
         trackEvent('quote_form_start',{form_name:'quote_request'});
       }
@@ -2314,6 +2438,12 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
     }
   };
 
+  useEffect(() => {
+    if (initialPath === '/' && window.location.hash === '#credentials') {
+      document.getElementById('credentials')?.scrollIntoView({ behavior: 'instant' });
+    }
+  }, [initialPath]);
+
   // Filtered Portfolio Projects
   const filteredProjects = useMemo(() => {
     if (portfolioFilter === 'All Projects') return PORTFOLIO_PROJECTS;
@@ -2326,9 +2456,8 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
     const parsedDuration = Number(calcDuration);
     const parsedVideos = Number(calcVideos);
 
-    const isDurationValid = Number.isFinite(parsedDuration) && parsedDuration >= 0.5 && parsedDuration <= 600;
-    const isVideosValid =
-      Number.isSafeInteger(parsedVideos) && parsedVideos >= 1 && parsedVideos <= 100;
+    const isDurationValid = validQuoteDuration(parsedDuration);
+    const isVideosValid = validQuoteQuantity(parsedVideos);
 
     const safeDuration = isDurationValid ? parsedDuration : 0;
     const safeVideos = isVideosValid ? parsedVideos : 0;
@@ -2345,51 +2474,6 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
       estimatedTotal
     };
   }, [calcPackage, calcDuration, calcVideos]);
-
-  // Pre-fill Quote Form from Service Cards & Navigate to Contact
-  const handleSelectPackageForQuote = (packageName) => {
-    trackEvent('select_service_package',{service_package:packageName});
-    setFormData((prev) => ({
-      ...prev,
-      servicePackage: packageName
-    }));
-    scrollToSection('contact');
-  };
-
-  // Sync Calculator Values directly into the Quote Request Form
-  const handleTransferCalculatorToForm = () => {
-    trackEvent('calculator_quote_request',{
-      service_package:calcPackage,
-      value:calculatorSummary.estimatedTotal,
-      currency:'USD',
-      number_of_videos:calculatorSummary.safeVideos
-    });
-    setFormData((prev) => ({
-      ...prev,
-      servicePackage: calcPackage,
-      duration: calculatorSummary.isDurationValid ? String(calculatorSummary.safeDuration) : '20',
-      numberOfVideos: calculatorSummary.isVideosValid ? String(calculatorSummary.safeVideos) : '1',
-      projectDescription: calcRequirements.trim()
-        ? calcRequirements.trim()
-        : prev.projectDescription
-    }));
-    scrollToSection('contact');
-  };
-
-  // Generate Calculator WhatsApp URL
-  const calculatorWhatsAppUrl = useMemo(() => {
-    const reqText = calcRequirements.trim() ? calcRequirements.trim() : 'Not specified';
-    const message = [
-      'Hello Learnify! I am interested in your video production services.',
-      `Service: ${calcPackage}`,
-      `Video Duration: ${calculatorSummary.safeDuration || 0} minutes`,
-      `Number of Videos: ${calculatorSummary.safeVideos || 1}`,
-      `Estimated Budget: ${formatCurrency(calculatorSummary.estimatedTotal)} USD`,
-      `Project Requirements: ${reqText}`,
-      'Please let me know how we can get started.'
-    ].join('\n');
-    return buildWhatsAppLink(message);
-  }, [calcPackage, calcRequirements, calculatorSummary]);
 
   const isCalculatorValid =
     calculatorSummary.isDurationValid && calculatorSummary.isVideosValid;
@@ -2427,15 +2511,24 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
     if (!formData.channelName.trim()) {
       errors.channelName = 'Please enter your company or YouTube channel name.';
     }
+    const channelUrl = formData.channelUrl.trim();
+    if (channelUrl) {
+      try {
+        const url = new URL(channelUrl);
+        if (!['http:', 'https:'].includes(url.protocol) || !url.hostname) throw new Error();
+      } catch {
+        errors.channelUrl = 'Please enter a link starting with https:// or http://.';
+      }
+    }
     const dur = Number(formData.duration);
-    if (!Number.isFinite(dur) || dur < 0.5 || dur > 600) {
+    if (!validQuoteDuration(dur)) {
       errors.duration = 'Please enter a duration between 0.5 and 600 minutes.';
     }
     const qty = Number(formData.numberOfVideos);
-    if (!Number.isSafeInteger(qty) || qty < 1 || qty > 100) {
+    if (!validQuoteQuantity(qty)) {
       errors.numberOfVideos = 'Please enter between 1 and 100 videos.';
     }
-    if (!formData.projectDescription.trim()) {
+    if (!formData.projectDescription.replace(/^Editing reference: [^\n]*\n\n/, '').trim()) {
       errors.projectDescription = 'Please briefly describe your video project requirements.';
     }
     setFormErrors(errors);
@@ -2471,11 +2564,12 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
   // Direct quote submission via Formspree
   const handleQuoteSubmit = async (e) => {
     e.preventDefault();
-    if (isOpeningChannel) return;
+    if (quoteInFlight.current) return;
     if (!validateQuoteForm()) {
       setFormFeedback({type:'error',text:'Please review the highlighted fields before submitting.'});
       return;
     }
+    quoteInFlight.current = true;
     setIsOpeningChannel(true);
     setFormFeedback(null);
     try {
@@ -2486,17 +2580,8 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
       });
       const result = await response.json();
       if (!response.ok || result.ok === false || result.errors?.length) throw new Error('Submission failed');
-      setFormData({
-    fullName: '',
-    email: '',
-    channelName: '',
-    channelUrl: '',
-    servicePackage: 'Complete Video Production',
-    duration: '20',
-    numberOfVideos: '1',
-    projectDescription: '',
-    preferredDeliveryDate: ''
-  });
+      setFormData(createQuoteFields());
+      try { sessionStorage.removeItem(QUOTE_NOTES_KEY); } catch { /* Storage is optional. */ }
       setFormErrors({});
       setFormFeedback({type:'success',text:'Your quote request has been submitted successfully. Thank you! Our team will contact you by email.'});
       const rate = formData.servicePackage === 'Complete Video Production' ? 2 : 1;
@@ -2510,7 +2595,10 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
       });
     } catch {
       setFormFeedback({type:'error',text:'We could not confirm your submission. Please try again or contact us via WhatsApp or email.'});
-    } finally { setIsOpeningChannel(false); }
+    } finally {
+      quoteInFlight.current = false;
+      setIsOpeningChannel(false);
+    }
   };
 
   // Secondary Form Action: Open Pre-Formatted Email Client (Mailto)
@@ -2642,16 +2730,14 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
 
           {/* Desktop Primary Header CTA + Mobile Menu Toggle */}
           <div className="flex items-center gap-2 sm:gap-3">
-            <button
-              type="button"
-              onClick={() => { window.location.assign('/pricing/'); }}
+            <a href={QUOTE_PATH}
               className="group relative isolate hidden sm:inline-flex min-h-[44px] items-center justify-center gap-2 overflow-hidden rounded-xl border border-[#FFAA45]/80 bg-gradient-to-br from-[#FFB34D] via-[#FF8500] to-[#F57200] px-3 py-1.5 text-left text-[#121212] shadow-[0_4px_20px_rgba(255,133,0,0.3)] transition duration-300 hover:shadow-[0_6px_28px_rgba(255,133,0,0.55)] motion-safe:hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFAA45]"
             >
               <span aria-hidden="true" className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:translate-x-full" />
               <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#191919] text-[#FFAA45]"><Calculator className="h-4 w-4" aria-hidden="true" /></span>
-              <span className="relative whitespace-nowrap"><span className="block text-[9px] font-bold tracking-wider">PROJECT ESTIMATE</span><span className="block text-sm font-extrabold leading-tight">Get a Quote</span></span>
+              <span className="relative whitespace-nowrap"><span className="block text-sm font-extrabold leading-tight">Get a Quote</span></span>
               <ArrowUpRight aria-hidden="true" className="relative h-4 w-4 shrink-0 motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" />
-            </button>
+            </a>
 
             <button
               type="button"
@@ -2695,16 +2781,14 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
                 );
               })}
               <div className="pt-3">
-                <button
-                  type="button"
-                  onClick={() => { window.location.assign('/pricing/'); }}
+                <a href={QUOTE_PATH}
                   className="group relative isolate inline-flex min-h-[44px] items-center justify-center gap-2 overflow-hidden rounded-xl border border-[#FFAA45]/80 bg-gradient-to-br from-[#FFB34D] via-[#FF8500] to-[#F57200] px-3 py-1.5 text-left text-[#121212] shadow-[0_4px_20px_rgba(255,133,0,0.3)] transition duration-300 hover:shadow-[0_6px_28px_rgba(255,133,0,0.55)] motion-safe:hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFAA45] w-full"
                 >
                   <span aria-hidden="true" className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:translate-x-full" />
               <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#191919] text-[#FFAA45]"><Calculator className="h-4 w-4" aria-hidden="true" /></span>
-              <span className="relative whitespace-nowrap"><span className="block text-[9px] font-bold tracking-wider">PROJECT ESTIMATE</span><span className="block text-sm font-extrabold leading-tight">Get a Quote</span></span>
+              <span className="relative whitespace-nowrap"><span className="block text-sm font-extrabold leading-tight">Get a Quote</span></span>
               <ArrowUpRight aria-hidden="true" className="relative h-4 w-4 shrink-0 motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" />
-                </button>
+                </a>
               </div>
             </nav>
           </div>
@@ -3018,6 +3102,10 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
               <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#525252] sm:text-base">
                 From individual video editing to complete content production, choose the service that fits your creative needs.
               </p>
+              <p className="mt-5 flex flex-wrap justify-center gap-x-5 text-sm font-semibold">
+                <a href="/portfolio/#documentary-samples" className="inline-flex min-h-[44px] items-center underline underline-offset-4">View Portfolio</a>
+                <a href="/pricing/#estimate" className="inline-flex min-h-[44px] items-center underline underline-offset-4">Calculate Pricing</a>
+              </p>
               <div className="mt-5 flex flex-wrap items-center justify-center gap-2 text-xs font-semibold text-[#303030]">
                 <span className="rounded-full border border-black/10 bg-white px-3 py-2"><span aria-hidden="true" className="mr-1.5 text-[#A64B00]">01</span>Professional Editing</span>
                 <span className="rounded-full border border-[#FF8500]/30 bg-white px-3 py-2"><span aria-hidden="true" className="mr-1.5 text-[#A64B00]">02</span>Complete Production</span>
@@ -3093,7 +3181,7 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
                   {/* Package CTA Actions */}
                   <div className="mt-8 flex flex-col gap-2.5 border-t border-[#E5E5E5] pt-6 xl:flex-row">
                     <a
-                      href={pkg.id === 'editing' ? '/pricing/?service=editing' : '/pricing/'}
+                      href={pkg.id === 'editing' ? '/pricing/?service=editing#estimate' : '/pricing/#estimate'}
                       className={`group inline-flex min-h-[54px] flex-1 items-center justify-center gap-2 rounded-2xl border border-[#FF8500]/40 px-4 py-3 text-sm font-bold shadow-lg transition-all duration-300 motion-safe:hover:-translate-y-1 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#FF8500] ${
                         pkg.highlighted
                           ? 'bg-gradient-to-r from-[#FF8500] to-[#FFB347] text-[#121212] hover:shadow-orange-300/60'
@@ -3549,6 +3637,7 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
                       <textarea
                         id="calc-requirements"
                         rows={2}
+                        maxLength={QUOTE_LIMITS.projectDescription}
                         value={calcRequirements}
                         onChange={(e) => setCalcRequirements(e.target.value)}
                         placeholder="e.g., Documentary pacing, specific style references, or target schedule..."
@@ -3600,15 +3689,7 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
                       </div>
                     </div>
 
-                    {/* Request This Quote CTA -> Pre-encoded WhatsApp Message */}
-                    <a
-                      href={isCalculatorValid ? calculatorWhatsAppUrl : undefined}
-                      aria-disabled={!isCalculatorValid}
-                      tabIndex={isCalculatorValid ? 0 : -1}
-                      onClick={(e) => { if (!isCalculatorValid) e.preventDefault(); }}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group flex min-h-[64px] w-full items-center gap-3 rounded-2xl border border-[#FFB45E] bg-gradient-to-r from-[#FFB14A] to-[#FF8500] p-3 text-left text-[#121212] shadow-lg transition duration-300 motion-safe:hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(255,133,0,0.4)] focus-visible:ring-2 focus-visible:ring-white aria-disabled:opacity-50"><span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#121212] text-[#FF8500]"><Calculator className="h-5 w-5"/></span><span className="min-w-0 flex-1"><span className="block text-[10px] font-bold uppercase tracking-widest">Project estimate</span><span className="block text-sm font-extrabold">{isCalculatorValid ? 'Request This Quote' : 'Enter valid duration and quantity'}</span></span><ArrowUpRight className="h-5 w-5 shrink-0 transition-transform motion-safe:group-hover:-translate-y-1"/></a>
+                    <CalculatorQuoteActions service={calcPackage} minutes={calculatorSummary.safeDuration} videos={calculatorSummary.safeVideos} total={calculatorSummary.estimatedTotal} requirements={calcRequirements} valid={isCalculatorValid} />
                   </div>
                 </div>
               </div>
@@ -3808,7 +3889,7 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
         {/* ===================================================================
             18. BUSINESS CREDENTIALS SECTION (PRIVACY-SAFE VERIFICATION)
            =================================================================== */}
-        <section id="credentials" className="border-b border-[#E5E5E5] bg-gradient-to-br from-white via-[#F7F7F7] to-[#FFF0DF] py-16 sm:py-24">
+        <section id="credentials" className="scroll-mt-24 border-b border-[#E5E5E5] bg-gradient-to-br from-white via-[#F7F7F7] to-[#FFF0DF] py-16 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="relative isolate overflow-hidden rounded-[2rem] border border-[#FF8500]/40 bg-gradient-to-br from-[#302012] via-[#151515] to-[#101010] text-white shadow-2xl">
               <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FFAA45] to-transparent" /><div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-32 h-96 w-96 rounded-full border border-[#FF8500]/20 bg-[#FF8500]/5" /><div className="relative grid items-center gap-8 p-6 sm:p-10 lg:grid-cols-2 lg:p-12">
@@ -3979,19 +4060,24 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
               {/* Right Column: Validated Quote Request Form */}
               <div className="lg:col-span-7">
                 <form
+                  id="quote-request"
+                  aria-labelledby="quote-heading"
+                  aria-busy={isOpeningChannel}
                   onSubmit={handleQuoteSubmit}
                   noValidate
-                  className="rounded-3xl border border-[#E5E5E5] border-t-4 border-t-[#FF8500] bg-white p-6 shadow-xl sm:p-9"
+                  className="scroll-mt-32 rounded-3xl border border-[#E5E5E5] border-t-4 border-t-[#FF8500] bg-white p-5 shadow-xl sm:p-9"
                 >
-                  <div className="mb-4 flex items-center gap-3"><span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FFF0DD] text-[#B85A00]"><Mail className="h-5 w-5" /></span><div><p className="text-xs font-bold uppercase tracking-widest text-[#B85A00]">Project inquiry</p><h3 className="text-2xl font-extrabold tracking-tight text-[#121212]">Quote Request Form</h3></div></div>
+                  <div className="mb-4 flex items-center gap-3"><span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FFF0DD] text-[#B85A00]"><Mail className="h-5 w-5" /></span><div><p className="text-xs font-bold uppercase tracking-widest text-[#B85A00]">Project inquiry</p><h3 id="quote-heading" className="text-2xl font-extrabold tracking-tight text-[#121212]">Quote Request Form</h3></div></div>
                   <p className="mt-1 text-xs text-[#525252] sm:text-sm">
                     Complete the project details below and submit your quote request directly to Learnify. Our team will respond by email.
                   </p>
 
                   {formFeedback && (
                     <div
+                      id="quote-feedback"
                       role="status"
-                      className={`mt-5 flex items-start gap-2.5 rounded-xl border p-4 text-xs sm:text-sm ${
+                      tabIndex={-1}
+                      className={`mt-5 scroll-mt-32 flex items-start gap-2.5 rounded-xl border p-4 text-xs sm:text-sm ${
                         formFeedback.type === 'error'
                           ? 'border-red-300 bg-red-50 text-red-900'
                           : formFeedback.type === 'success'
@@ -4015,17 +4101,19 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
                       </label>
                       <input
                         id="quote-fullName"
+                        autoComplete="name"
                         maxLength={100}
                         type="text"
                         required
                         value={formData.fullName}
                         onChange={(e) => handleFormChange('fullName', e.target.value)}
                         aria-invalid={Boolean(formErrors.fullName)}
+                        aria-describedby={formErrors.fullName ? "quote-error-fullName" : undefined}
                         placeholder="Your full name"
-                        className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#D4D4D4] bg-[#FAFAFA] px-4 py-2.5 text-sm text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
+                        className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#D4D4D4] bg-[#FAFAFA] px-4 py-2.5 text-base sm:text-sm text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
                       />
                       {formErrors.fullName && (
-                        <p className="mt-1 text-xs font-medium text-red-600" role="alert">
+                        <p id="quote-error-fullName" className="mt-1 text-xs font-medium text-red-600" role="alert">
                           {formErrors.fullName}
                         </p>
                       )}
@@ -4041,17 +4129,19 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
                       </label>
                       <input
                         id="quote-email"
+                        autoComplete="email"
                         maxLength={254}
                         type="email"
                         required
                         value={formData.email}
                         onChange={(e) => handleFormChange('email', e.target.value)}
                         aria-invalid={Boolean(formErrors.email)}
+                        aria-describedby={formErrors.email ? "quote-error-email" : undefined}
                         placeholder="you@example.com"
-                        className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#D4D4D4] bg-[#FAFAFA] px-4 py-2.5 text-sm text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
+                        className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#D4D4D4] bg-[#FAFAFA] px-4 py-2.5 text-base sm:text-sm text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
                       />
                       {formErrors.email && (
-                        <p className="mt-1 text-xs font-medium text-red-600" role="alert">
+                        <p id="quote-error-email" className="mt-1 text-xs font-medium text-red-600" role="alert">
                           {formErrors.email}
                         </p>
                       )}
@@ -4073,11 +4163,12 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
                         value={formData.channelName}
                         onChange={(e) => handleFormChange('channelName', e.target.value)}
                         aria-invalid={Boolean(formErrors.channelName)}
+                        aria-describedby={formErrors.channelName ? "quote-error-channelName" : undefined}
                         placeholder="Channel or brand name"
-                        className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#D4D4D4] bg-[#FAFAFA] px-4 py-2.5 text-sm text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
+                        className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#D4D4D4] bg-[#FAFAFA] px-4 py-2.5 text-base sm:text-sm text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
                       />
                       {formErrors.channelName && (
-                        <p className="mt-1 text-xs font-medium text-red-600" role="alert">
+                        <p id="quote-error-channelName" className="mt-1 text-xs font-medium text-red-600" role="alert">
                           {formErrors.channelName}
                         </p>
                       )}
@@ -4089,17 +4180,20 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
                         htmlFor="quote-channelUrl"
                         className="block text-xs font-bold uppercase tracking-wider text-[#242424]"
                       >
-                        Channel or Website URL
+                        Channel or Website URL (optional)
                       </label>
                       <input
                         id="quote-channelUrl"
+                        aria-invalid={Boolean(formErrors.channelUrl)}
+                        aria-describedby={formErrors.channelUrl ? "quote-error-channelUrl" : undefined}
                         maxLength={500}
                         type="url"
                         value={formData.channelUrl}
                         onChange={(e) => handleFormChange('channelUrl', e.target.value)}
                         placeholder="https://youtube.com/@yourchannel"
-                        className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#D4D4D4] bg-[#FAFAFA] px-4 py-2.5 text-sm text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
+                        className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#D4D4D4] bg-[#FAFAFA] px-4 py-2.5 text-base sm:text-sm text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
                       />
+                      {formErrors.channelUrl && <p id="quote-error-channelUrl" className="mt-1 text-xs font-medium text-red-600">{formErrors.channelUrl}</p>}
                     </div>
 
                     {/* Service Package */}
@@ -4114,7 +4208,7 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
                         id="quote-servicePackage"
                         value={formData.servicePackage}
                         onChange={(e) => handleFormChange('servicePackage', e.target.value)}
-                        className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#D4D4D4] bg-[#FAFAFA] px-4 py-2.5 text-sm font-medium text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
+                        className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#D4D4D4] bg-[#FAFAFA] px-4 py-2.5 text-base sm:text-sm font-medium text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
                       >
                         <option value="Professional Video Editing">
                           Professional Video Editing (Starting at $1/minute)
@@ -4135,6 +4229,7 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
                       </label>
                       <input
                         id="quote-duration"
+                        inputMode="decimal"
                         max="600"
                         type="number"
                         min="0.5"
@@ -4143,10 +4238,11 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
                         value={formData.duration}
                         onChange={(e) => handleFormChange('duration', e.target.value)}
                         aria-invalid={Boolean(formErrors.duration)}
-                        className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#D4D4D4] bg-[#FAFAFA] px-4 py-2.5 text-sm text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
+                        aria-describedby={formErrors.duration ? "quote-error-duration" : undefined}
+                        className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#D4D4D4] bg-[#FAFAFA] px-4 py-2.5 text-base sm:text-sm text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
                       />
                       {formErrors.duration && (
-                        <p className="mt-1 text-xs font-medium text-red-600" role="alert">
+                        <p id="quote-error-duration" className="mt-1 text-xs font-medium text-red-600" role="alert">
                           {formErrors.duration}
                         </p>
                       )}
@@ -4162,6 +4258,7 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
                       </label>
                       <input
                         id="quote-numberOfVideos"
+                        inputMode="numeric"
                         max="100"
                         type="number"
                         min="1"
@@ -4170,10 +4267,11 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
                         value={formData.numberOfVideos}
                         onChange={(e) => handleFormChange('numberOfVideos', e.target.value)}
                         aria-invalid={Boolean(formErrors.numberOfVideos)}
-                        className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#D4D4D4] bg-[#FAFAFA] px-4 py-2.5 text-sm text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
+                        aria-describedby={formErrors.numberOfVideos ? "quote-error-numberOfVideos" : undefined}
+                        className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#D4D4D4] bg-[#FAFAFA] px-4 py-2.5 text-base sm:text-sm text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
                       />
                       {formErrors.numberOfVideos && (
-                        <p className="mt-1 text-xs font-medium text-red-600" role="alert">
+                        <p id="quote-error-numberOfVideos" className="mt-1 text-xs font-medium text-red-600" role="alert">
                           {formErrors.numberOfVideos}
                         </p>
                       )}
@@ -4191,14 +4289,15 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
                         id="quote-deliveryDate"
                         min={localToday()}
                         aria-invalid={Boolean(formErrors.preferredDeliveryDate)}
+                        aria-describedby={formErrors.preferredDeliveryDate ? "quote-error-preferredDeliveryDate" : undefined}
                         type="date"
                         value={formData.preferredDeliveryDate}
                         onChange={(e) => handleFormChange('preferredDeliveryDate', e.target.value)}
-                        className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#D4D4D4] bg-[#FAFAFA] px-4 py-2.5 text-sm text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
+                        className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#D4D4D4] bg-[#FAFAFA] px-4 py-2.5 text-base sm:text-sm text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
                       />
                     </div>
 
-                    {formErrors.preferredDeliveryDate && <p role="alert" className="text-xs text-red-600">{formErrors.preferredDeliveryDate}</p>}
+                    {formErrors.preferredDeliveryDate && <p id="quote-error-preferredDeliveryDate" role="alert" className="text-xs text-red-600">{formErrors.preferredDeliveryDate}</p>}
                     {/* Project Description */}
                     <div className="sm:col-span-2">
                       <label
@@ -4215,11 +4314,12 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
                         value={formData.projectDescription}
                         onChange={(e) => handleFormChange('projectDescription', e.target.value)}
                         aria-invalid={Boolean(formErrors.projectDescription)}
+                        aria-describedby={formErrors.projectDescription ? "quote-error-projectDescription" : undefined}
                         placeholder="Example: 15-minute history documentary, script and narration ready. Reference episode and target delivery date included."
-                        className="mt-1.5 w-full rounded-xl border border-[#D4D4D4] bg-[#FAFAFA] px-4 py-2.5 text-sm text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
+                        className="mt-1.5 w-full rounded-xl border border-[#D4D4D4] bg-[#FAFAFA] px-4 py-2.5 text-base sm:text-sm text-[#121212] focus:border-[#FF8500] focus:outline-none focus:ring-2 focus:ring-[#FF8500]"
                       />
                       {formErrors.projectDescription && (
-                        <p className="mt-1 text-xs font-medium text-red-600" role="alert">
+                        <p id="quote-error-projectDescription" className="mt-1 text-xs font-medium text-red-600" role="alert">
                           {formErrors.projectDescription}
                         </p>
                       )}
@@ -4280,7 +4380,7 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
             <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row sm:items-center">
               <button
                 type="button"
-                onClick={() => { window.location.assign('/pricing/'); }}
+                onClick={() => { window.location.assign('/pricing/#estimate'); }}
                 className="group relative inline-flex min-h-[64px] w-full items-center gap-3 overflow-hidden rounded-xl border px-4 py-3 text-left transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFAA45] motion-safe:hover:-translate-y-1 sm:w-auto sm:min-w-[220px] border-[#FFB347] bg-gradient-to-br from-[#FFB347] to-[#FF8500] text-[#121212] shadow-[0_8px_28px_rgba(255,133,0,0.28)] hover:shadow-[0_8px_36px_rgba(255,133,0,0.45)]">
                 <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-1/3 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:translate-x-[400%]" />
                 <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#171717] text-[#FFAA45]"><Calculator className="h-5 w-5" /></span>
@@ -4505,7 +4605,6 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
       <PortfolioModal
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
-        onSelectQuote={() => scrollToSection('contact')}
       />
       <LegalModal activeLegal={activeLegal} onClose={() => setActiveLegal(null)} />
     </div>

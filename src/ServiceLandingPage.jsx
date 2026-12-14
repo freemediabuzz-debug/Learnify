@@ -1,5 +1,5 @@
 import React from 'react';
-import { servicePagePath, servicePages } from './service-pages.js';
+import { serviceEstimatePath, servicePagePath, servicePages } from './service-pages.js';
 import { EditorialLinks } from './EditorialContent.jsx';
 
 export const ServiceLinks = ({ slugs = Object.keys(servicePages) }) => (
@@ -15,6 +15,7 @@ export const ServiceLinks = ({ slugs = Object.keys(servicePages) }) => (
 );
 
 export default function ServiceLandingPage({ page, logo, analytics }) {
+  const pricingPath = serviceEstimatePath(page);
   return (
     <div className="min-h-screen bg-white text-[#121212] antialiased">
       <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-white focus:p-3">Skip to main content</a>
@@ -37,7 +38,8 @@ export default function ServiceLandingPage({ page, logo, analytics }) {
             <p className="mt-4 font-bold text-[#994500]">{page.rate}</p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a href={page.quotePath} className="rounded-xl bg-[#FF8500] px-5 py-3 font-bold hover:bg-[#FFAA45]">Request a project quote</a>
-              <a href="/portfolio/" className="rounded-xl border border-[#994500] px-5 py-3 font-bold text-[#994500] hover:bg-white">View editing samples</a>
+              <a href="/portfolio/#documentary-samples" className="rounded-xl border border-[#994500] px-5 py-3 font-bold text-[#994500] hover:bg-white">View Portfolio</a>
+              <a href={pricingPath} className="inline-flex min-h-[44px] items-center px-2 font-semibold text-[#994500] underline underline-offset-4">Calculate Pricing</a>
             </div>
           </div>
         </section>
@@ -50,7 +52,7 @@ export default function ServiceLandingPage({ page, logo, analytics }) {
           ))}
           <section aria-labelledby="service-resources">
             <h2 id="service-resources" className="font-heading text-xl font-bold">Prepare for your project</h2>
-            <EditorialLinks links={[...page.resources, ['/pricing/', 'Compare packages and calculate your estimate']]} />
+            <EditorialLinks links={[...page.resources, [pricingPath, 'Compare packages and calculate your estimate']]} />
           </section>
           <section aria-labelledby="related-services" className="border-t border-[#DDD] pt-7">
             <h2 id="related-services" className="font-heading text-xl font-bold">Related services</h2>

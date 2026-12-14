@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { renderPage } from '../.seo-ssr/entry-server.js';
 import { guides, pageMetadata, routePath } from '../src/page-content.js';
-import { servicePages } from '../src/service-pages.js';
+import { serviceEstimatePath, servicePages } from '../src/service-pages.js';
 
 const base = 'https://learnify.dpdns.org';
 const template = readFileSync('dist/index.html', 'utf8');
@@ -73,7 +73,7 @@ for (const [slug, page] of Object.entries(servicePages)) {
   const path = routePath(slug);
   const html = rendered.get(path);
   if (!hub.includes('href="' + path + '"')) throw Error('Service page missing from hub: ' + path);
-  const links = [page.quotePath, '/pricing/', '/portfolio/', ...page.related.map(routePath), ...page.resources.map(([href]) => href)];
+  const links = [page.quotePath, serviceEstimatePath(page), '/portfolio/#documentary-samples', ...page.related.map(routePath), ...page.resources.map(([href]) => href)];
   for (const href of links) {
     if (!html.includes('href="' + href + '"')) throw Error('Missing contextual service link: ' + path + ' → ' + href);
   }
