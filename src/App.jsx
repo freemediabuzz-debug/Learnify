@@ -1041,9 +1041,9 @@ const PricingPage = () => {
       `}</style>
       <header className="sticky top-0 z-40 border-b border-[#FF8500]/30 bg-[#121212]/95 text-white shadow-lg backdrop-blur-xl">
         <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:min-h-20 sm:px-6 lg:px-8">
-          <a href="/" aria-label="Learnify Home" className="inline-flex items-center gap-3 rounded-lg">
+          <a href="/" aria-label="Learnify Home — Creative Production" className="inline-flex items-center gap-3 rounded-lg">
             <span className="rounded-xl border border-white/10 bg-white px-3 py-2"><LearnifyLogo variant="light" className="h-7 w-auto sm:h-8" /></span>
-            <span className="hidden border-l border-white/15 pl-3 text-[10px] font-semibold uppercase leading-tight tracking-widest text-[#D4D4D4] sm:block">Creative<br/>Production</span>
+            <span className="hidden border-l border-white/15 pl-3 text-[10px] font-semibold uppercase leading-tight tracking-widest text-[#D4D4D4] sm:block">Creative <br/>Production</span>
           </a>
           <nav aria-label="Pricing page navigation" className="hidden items-center gap-1 rounded-2xl border border-white/10 bg-white/5 p-1.5 lg:flex">
             {navItems.map(([label, href]) => <a key={label} href={href} aria-current={label === 'Pricing' ? 'page' : undefined} className={`rounded-xl px-3 py-2.5 text-sm font-medium transition hover:bg-white/10 hover:text-[#FFAA45] ${label === 'Pricing' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#E5E5E5]'}`}>{label}</a>)}
@@ -1102,7 +1102,7 @@ const PricingPage = () => {
             <div className="mt-8 grid gap-4 rounded-3xl border border-[#E5E5E5] bg-white p-6 sm:grid-cols-3 sm:p-8"><div><strong className="block text-sm">One-Day Delivery</strong><span className="mt-1 block text-xs text-[#525252]">For 10–20 minute videos.</span></div><div><strong className="block text-sm">Unlimited Free Revisions</strong><span className="mt-1 block text-xs text-[#525252]">Included with every video.</span></div><div><strong className="block text-sm">Five-Member Creative Team</strong><span className="mt-1 block text-xs text-[#525252]">Dedicated editing and production support.</span></div></div>
             <div className="mt-5"><QuoteTrustLinks /></div>
             <div className="mt-12 flex flex-col items-center text-center">
-              <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-[#737373]">Want to explore more?</p>
+              <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-[#525252]">Want to explore more?</p>
               <a
                 href="/"
                 className="group inline-flex min-h-[58px] items-center justify-center gap-3 rounded-2xl border border-[#39332D] bg-gradient-to-r from-[#24201C] to-[#121212] px-6 py-3.5 text-sm font-bold text-white shadow-[0_10px_30px_rgba(18,18,18,0.16)] transition duration-300 hover:-translate-y-1 hover:border-[#FF8500] hover:shadow-[0_14px_34px_rgba(255,133,0,0.22)] focus:outline-none focus:ring-2 focus:ring-[#FF8500] focus:ring-offset-2 sm:px-8 sm:text-base"
@@ -1113,7 +1113,7 @@ const PricingPage = () => {
                 <span>Back to Learnify Home</span>
                 <span aria-hidden="true" className="ml-1 text-lg text-[#FF8500] transition-transform duration-300 group-hover:-translate-x-1">←</span>
               </a>
-              <p className="mt-3 text-xs text-[#737373]">Discover our services, portfolio and creative team.</p>
+              <p className="mt-3 text-xs text-[#525252]">Discover our services, portfolio and creative team.</p>
             </div>
           </div>
         </section>
@@ -1150,9 +1150,9 @@ const PortfolioPage = () => {
     <div className="min-h-screen overflow-x-hidden bg-[#121212] text-white antialiased">
       <header className="sticky top-0 z-40 border-b border-[#FF8500]/30 bg-[#121212]/95 text-white shadow-lg backdrop-blur-xl">
         <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:min-h-20 sm:px-6 lg:px-8">
-          <a href="/" aria-label="Learnify Home" className="inline-flex items-center gap-3 rounded-lg">
+          <a href="/" aria-label="Learnify Home — Creative Production" className="inline-flex items-center gap-3 rounded-lg">
             <span className="rounded-xl border border-white/10 bg-white px-3 py-2"><LearnifyLogo variant="light" className="h-7 w-auto sm:h-8" /></span>
-            <span className="hidden border-l border-white/15 pl-3 text-[10px] font-semibold uppercase leading-tight tracking-widest text-[#D4D4D4] sm:block">Creative<br/>Production</span>
+            <span className="hidden border-l border-white/15 pl-3 text-[10px] font-semibold uppercase leading-tight tracking-widest text-[#D4D4D4] sm:block">Creative <br/>Production</span>
           </a>
           <nav aria-label="Portfolio page navigation" className="hidden items-center gap-1 rounded-2xl border border-white/10 bg-white/5 p-1.5 lg:flex">
             {[['Home','/'],['About','/about/'],['Services','/services/'],['Portfolio','/portfolio/'],['Pricing','/pricing/'],['Team','/team/'],['Contact','/contact/']].map(([label,href]) => <a key={label} href={href} aria-current={label === 'Portfolio' ? 'page' : undefined} className={`rounded-xl px-3 py-2.5 text-sm font-medium transition hover:bg-white/10 hover:text-[#FFAA45] ${label === 'Portfolio' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#E5E5E5]'}`}>{label}</a>)}
@@ -1239,10 +1239,10 @@ const PortfolioPage = () => {
                   className="group flex min-w-0 flex-col justify-between overflow-hidden rounded-3xl border border-[#383838] bg-gradient-to-b from-[#242424] to-[#191919] transition hover:border-[#FF8500]/70 motion-safe:hover:-translate-y-1 hover:shadow-xl"
                 >
                   <div>
-                    <button type="button" onClick={() => { trackEvent('portfolio_preview'); setSelectedProject(project); }} aria-label={`Preview ${project.title}`} className="relative block aspect-video w-full overflow-hidden border-b border-[#333333] bg-[#242424] text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#FF8500] focus-visible:outline-offset-[-3px]">
-                      <span className="absolute inset-0 flex items-center justify-center text-sm text-[#D4D4D4]">Video preview</span>
+                    <button type="button" onClick={() => { trackEvent('portfolio_preview'); setSelectedProject(project); }} aria-label={`Video preview ${project.category} ${project.platform} — ${project.title}`} className="relative block aspect-video w-full overflow-hidden border-b border-[#333333] bg-[#242424] text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#FF8500] focus-visible:outline-offset-[-3px]">
+                      <span className="absolute inset-0 flex items-center justify-center text-sm text-[#D4D4D4]">Video preview</span>{' '}
                       {project.thumbnail && <img src={project.thumbnail} alt={project.title || "Video project preview"} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={e => { e.currentTarget.hidden = true; }} className="absolute inset-0 h-full w-full object-cover opacity-0 transition duration-300 motion-safe:group-hover:scale-105" onLoad={e => { e.currentTarget.classList.remove('opacity-0'); }} />}
-                      <span className="absolute left-3 top-3 rounded-full bg-[#121212]/90 px-3 py-1 text-xs font-semibold text-white">{project.category}</span>
+                      <span className="absolute left-3 top-3 rounded-full bg-[#121212]/90 px-3 py-1 text-xs font-semibold text-white">{project.category}</span>{' '}
                       <span className="absolute right-3 top-3 rounded-full bg-[#121212]/90 px-3 py-1 text-xs font-medium text-white">{project.platform}</span>
                       <span className="absolute inset-0 flex items-center justify-center"><span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#FF8500] text-[#121212] shadow-lg transition group-hover:bg-[#ff9624]"><Play className="ml-0.5 h-6 w-6 fill-current" /></span></span>
                     </button>
@@ -1321,7 +1321,7 @@ const PortfolioPage = () => {
                 href={SITE_CONFIG.drivePortfolioUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Explore Learnify's full project library on Google Drive (opens in a new tab)"
+                aria-label="Browse our work Explore Our Full Project Library on Google Drive (opens in a new tab)"
                 className="learnify-library-cta group relative isolate inline-flex min-h-[66px] shrink-0 items-center justify-center gap-3 overflow-hidden rounded-2xl border border-[#FFD09A] bg-gradient-to-r from-[#FF7900] via-[#FFA126] to-[#FF8500] px-5 py-3 text-left text-[#17100A] transition duration-300 hover:-translate-y-1 hover:scale-[1.025] hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-[#171717] sm:px-6"
               >
                 <span aria-hidden="true" className="learnify-library-shimmer pointer-events-none absolute inset-y-[-40%] left-0 w-1/3 -translate-x-[170%] bg-gradient-to-r from-transparent via-white/80 to-transparent blur-[2px]" />
@@ -1329,7 +1329,7 @@ const PortfolioPage = () => {
                   <FolderOpen className="h-5 w-5" />
                 </span>
                 <span className="relative flex flex-col gap-0.5">
-                  <span className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#3A210B]">Browse our work</span>
+                  <span className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#3A210B]">Browse our work</span>{' '}
                   <span className="text-sm font-extrabold leading-tight sm:text-[15px]">Explore Our Full Project Library</span>
                 </span>
                 <span className="relative ml-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#171717] text-[#FF9A1F] shadow-md transition duration-300 group-hover:translate-x-1 group-hover:rotate-[-8deg]">
@@ -1403,9 +1403,9 @@ const ServicesPage = () => {
       `}</style>
       <header className="sticky top-0 z-40 border-b border-[#FF8500]/30 bg-[#121212]/95 text-white shadow-lg backdrop-blur-xl">
         <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:min-h-20 sm:px-6 lg:px-8">
-          <a href="/" aria-label="Learnify Home" className="inline-flex items-center gap-3 rounded-lg">
+          <a href="/" aria-label="Learnify Home — Creative Production" className="inline-flex items-center gap-3 rounded-lg">
             <span className="rounded-xl border border-white/10 bg-white px-3 py-2"><LearnifyLogo variant="light" className="h-7 w-auto sm:h-8" /></span>
-            <span className="hidden border-l border-white/15 pl-3 text-[10px] font-semibold uppercase leading-tight tracking-widest text-[#D4D4D4] sm:block">Creative<br/>Production</span>
+            <span className="hidden border-l border-white/15 pl-3 text-[10px] font-semibold uppercase leading-tight tracking-widest text-[#D4D4D4] sm:block">Creative <br/>Production</span>
           </a>
           <nav aria-label="Services page navigation" className="hidden items-center gap-1 rounded-2xl border border-white/10 bg-white/5 p-1.5 lg:flex">
             {[['Home','/'],['About','/about/'],['Services','/services/'],['Portfolio','/portfolio/'],['Pricing','/pricing/'],['Team','/team/'],['Contact','/contact/']].map(([label,href]) => <a key={label} href={href} aria-current={label === 'Services' ? 'page' : undefined} className={`rounded-xl px-3 py-2.5 text-sm font-medium transition hover:bg-white/10 hover:text-[#FFAA45] ${label === 'Services' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#E5E5E5]'}`}>{label}</a>)}
@@ -1593,9 +1593,9 @@ const TeamPage = () => {
       `}</style>
       <header className="sticky top-0 z-40 border-b border-[#FF8500]/30 bg-[#121212]/95 text-white shadow-lg backdrop-blur-xl">
         <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:min-h-20 sm:px-6 lg:px-8">
-          <a href="/" aria-label="Learnify Home" className="inline-flex items-center gap-3 rounded-lg">
+          <a href="/" aria-label="Learnify Home — Creative Production" className="inline-flex items-center gap-3 rounded-lg">
             <span className="rounded-xl border border-white/10 bg-white px-3 py-2"><LearnifyLogo variant="light" className="h-7 w-auto sm:h-8" /></span>
-            <span className="hidden border-l border-white/15 pl-3 text-[10px] font-semibold uppercase leading-tight tracking-widest text-[#D4D4D4] sm:block">Creative<br/>Production</span>
+            <span className="hidden border-l border-white/15 pl-3 text-[10px] font-semibold uppercase leading-tight tracking-widest text-[#D4D4D4] sm:block">Creative <br/>Production</span>
           </a>
           <nav aria-label="Team page navigation" className="hidden items-center gap-1 rounded-2xl border border-white/10 bg-white/5 p-1.5 lg:flex">
             {[['Home','/'],['About','/about/'],['Services','/services/'],['Portfolio','/portfolio/'],['Pricing','/pricing/'],['Team','/team/'],['Contact','/contact/']].map(([label,href]) => <a key={label} href={href} aria-current={label === 'Team' ? 'page' : undefined} className={`rounded-xl px-3 py-2.5 text-sm font-medium transition hover:bg-white/10 hover:text-[#FFAA45] ${label === 'Team' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#E5E5E5]'}`}>{label}</a>)}
@@ -1659,16 +1659,16 @@ const TeamPage = () => {
               {TEAM_MEMBERS.filter((m) => !m.isFounder).map((member) => (
                 <div
                   key={member.name}
-                role="button" tabIndex={0} aria-label={'View company ID card for ' + member.name} onClick={() => openTeamId(member)} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openTeamId(member); } }}
+                role="button" tabIndex={0} aria-label={`${member.initials} ${member.name} ${member.role} View Company ID Card`} onClick={() => openTeamId(member)} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openTeamId(member); } }}
                   className="group cursor-pointer focus-visible:ring-2 focus-visible:ring-orange-500 flex min-w-0 flex-col items-center overflow-hidden rounded-3xl border border-[#E5E5E5] bg-white p-3 text-center shadow-sm transition duration-300 motion-safe:hover:-translate-y-1 hover:border-[#FF8500] hover:shadow-xl"
                 >
                   <div
                     className="relative flex aspect-[4/5] w-full items-center justify-center overflow-hidden rounded-2xl bg-[#E5E5E5] font-heading text-lg font-bold text-[#121212]"
                   >
-                    <span>{member.initials}</span><img src={member.photo} alt={member.name} loading="lazy" className="absolute inset-0 h-full w-full rounded-2xl object-cover object-center transition duration-500 motion-safe:group-hover:scale-105" onError={e => { e.currentTarget.style.display = 'none'; }} />
+                    <span>{member.initials}</span>{' '}<img src={member.photo} alt={member.name} loading="lazy" className="absolute inset-0 h-full w-full rounded-2xl object-cover object-center transition duration-500 motion-safe:group-hover:scale-105" onError={e => { e.currentTarget.style.display = 'none'; }} />
                   </div>
-                  <h3 className="mt-5 px-2 text-lg font-extrabold text-[#121212]">{member.name}</h3>
-                  <p className="mt-2 rounded-full bg-orange-50 px-3 py-1 text-xs font-bold text-[#A64B00]">{member.role}</p><span className="mb-2 mt-5 w-full rounded-xl border border-[#E5E5E5] px-2 py-3 text-xs font-bold text-[#121212] transition group-hover:border-[#FF8500] group-hover:bg-[#121212] group-hover:text-white">View Company ID Card</span>
+                  <h3 className="mt-5 px-2 text-lg font-extrabold text-[#121212]">{member.name}</h3>{' '}
+                  <p className="mt-2 rounded-full bg-orange-50 px-3 py-1 text-xs font-bold text-[#A64B00]">{member.role}</p>{' '}<span className="mb-2 mt-5 w-full rounded-xl border border-[#E5E5E5] px-2 py-3 text-xs font-bold text-[#121212] transition group-hover:border-[#FF8500] group-hover:bg-[#121212] group-hover:text-white">View Company ID Card</span>
                 </div>
               ))}
             </div>
@@ -1723,9 +1723,9 @@ const InquiryPage = ({
       `}</style>
       <header className="sticky top-0 z-40 border-b border-[#FF8500]/30 bg-[#121212]/95 text-white shadow-lg backdrop-blur-xl">
         <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:min-h-20 sm:px-6 lg:px-8">
-          <a href="/" aria-label="Learnify Home" className="inline-flex items-center gap-3 rounded-lg">
+          <a href="/" aria-label="Learnify Home — Creative Production" className="inline-flex items-center gap-3 rounded-lg">
             <span className="rounded-xl border border-white/10 bg-white px-3 py-2"><LearnifyLogo variant="light" className="h-7 w-auto sm:h-8" /></span>
-            <span className="hidden border-l border-white/15 pl-3 text-[10px] font-semibold uppercase leading-tight tracking-widest text-[#D4D4D4] sm:block">Creative<br/>Production</span>
+            <span className="hidden border-l border-white/15 pl-3 text-[10px] font-semibold uppercase leading-tight tracking-widest text-[#D4D4D4] sm:block">Creative <br/>Production</span>
           </a>
           <nav aria-label="Project inquiry navigation" className="hidden items-center gap-1 rounded-2xl border border-white/10 bg-white/5 p-1.5 lg:flex">
             {[['Home','/'],['About','/about/'],['Services','/services/'],['Portfolio','/portfolio/'],['Pricing','/pricing/'],['Team','/team/'],['Contact','/contact/']].map(([label,href]) => <a key={label} href={href} aria-current={label === 'Contact' ? 'page' : undefined} className={`rounded-xl px-3 py-2.5 text-sm font-medium transition hover:bg-white/10 hover:text-[#FFAA45] ${label === 'Contact' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#E5E5E5]'}`}>{label}</a>)}
@@ -2164,7 +2164,7 @@ const AboutPage = () => {
     <div className="min-h-screen overflow-x-hidden bg-white text-[#121212] antialiased">
       <header className="sticky top-0 z-40 border-b border-[#FF8500]/30 bg-[#121212]/95 text-white shadow-lg backdrop-blur-xl">
         <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:min-h-20 sm:px-6 lg:px-8">
-          <a href="/" aria-label="Learnify Home" className="inline-flex items-center gap-3 rounded-lg"><span className="rounded-xl border border-white/10 bg-white px-3 py-2"><LearnifyLogo variant="light" className="h-7 w-auto sm:h-8" /></span><span className="hidden border-l border-white/15 pl-3 text-[10px] font-semibold uppercase leading-tight tracking-widest text-[#D4D4D4] sm:block">Creative<br/>Production</span></a>
+          <a href="/" aria-label="Learnify Home — Creative Production" className="inline-flex items-center gap-3 rounded-lg"><span className="rounded-xl border border-white/10 bg-white px-3 py-2"><LearnifyLogo variant="light" className="h-7 w-auto sm:h-8" /></span><span className="hidden border-l border-white/15 pl-3 text-[10px] font-semibold uppercase leading-tight tracking-widest text-[#D4D4D4] sm:block">Creative <br/>Production</span></a>
           <nav aria-label="About page navigation" className="hidden items-center gap-1 rounded-2xl border border-white/10 bg-white/5 p-1.5 lg:flex">{nav.map(([label,href]) => <a key={label} href={href} aria-current={label === 'About' ? 'page' : undefined} className={`rounded-xl px-3 py-2.5 text-sm font-medium transition hover:bg-white/10 hover:text-[#FFAA45] ${label === 'About' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#E5E5E5]'}`}>{label}</a>)}</nav>
           <a href={QUOTE_PATH} className="group relative isolate inline-flex min-h-[44px] items-center justify-center gap-2 overflow-hidden rounded-xl border border-[#FFAA45]/80 bg-gradient-to-br from-[#FFB34D] via-[#FF8500] to-[#F57200] px-3 py-1.5 text-left text-[#121212] shadow-[0_4px_20px_rgba(255,133,0,0.3)] transition duration-300 hover:shadow-[0_6px_28px_rgba(255,133,0,0.55)] motion-safe:hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFAA45]"><span aria-hidden="true" className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:translate-x-full" />
               <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#191919] text-[#FFAA45]"><Calculator className="h-4 w-4" aria-hidden="true" /></span>
@@ -2693,9 +2693,9 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
               scrollToSection('home');
             }}
             className="group inline-flex items-center gap-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#FF8500] focus:ring-offset-2 focus:ring-offset-[#121212]"
-            aria-label="Learnify Home"
+            aria-label="Learnify Home — Creative Production"
           >
-            <span className="rounded-xl border border-white/10 bg-white px-3 py-2"><LearnifyLogo variant="light" className="h-7 w-auto sm:h-8" /></span><span className="hidden border-l border-white/15 pl-3 text-[10px] font-semibold uppercase leading-tight tracking-widest text-[#D4D4D4] xl:block">Creative<br/>Production</span>
+            <span className="rounded-xl border border-white/10 bg-white px-3 py-2"><LearnifyLogo variant="light" className="h-7 w-auto sm:h-8" /></span><span className="hidden border-l border-white/15 pl-3 text-[10px] font-semibold uppercase leading-tight tracking-widest text-[#D4D4D4] xl:block">Creative <br/>Production</span>
           </a>
 
           {/* Desktop Navigation Links */}
@@ -2883,7 +2883,7 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
               {/* Right Column: Cinematic Post-Production Studio Preview Card */}
               <div className="min-w-0 lg:col-span-5">
                 <style>{`
-                  @keyframes lfStudioScan { 0% { left: 2%; } 100% { left: 98%; } }
+                  @keyframes lfStudioScan { 0% { transform: translateX(2%); } 100% { transform: translateX(98%); } }
                   @keyframes lfStudioGlow { 0%,100% { opacity: .45; } 50% { opacity: .85; } }
                   .lf-studio-playhead { animation: lfStudioScan 9s linear infinite; }
                   .lf-studio-glow { animation: lfStudioGlow 4s ease-in-out infinite; }
@@ -2910,7 +2910,7 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
                     <div className="mt-2 flex justify-between pl-7 font-mono text-[9px] text-[#999]"><span>00:00</span><span>00:10</span><span>00:20</span></div>
                     <div className="relative mt-1 space-y-1.5">
                       {[['V2','#FF8500',[35,24,35]],['V1','#397BD8',[25,40,29]],['A1','#159D77',[96]],['SFX','#9A72D8',[18,34,22]]].map(([label,color,widths])=><div key={label} className="flex items-center gap-1.5"><span className="w-6 shrink-0 font-mono text-[9px] text-[#B5B5B5]">{label}</span><div className="flex h-4 flex-1 gap-1 overflow-hidden rounded bg-white/5">{widths.map((w,i)=><span key={i} style={{width:w+'%',backgroundColor:color,backgroundImage:label==='A1'?'repeating-linear-gradient(90deg, transparent 0 3px, #ffffff55 3px 4px)':'repeating-linear-gradient(90deg, transparent 0 14px, #ffffff18 14px 15px)'}} className="rounded-sm border border-white/10" />)}</div></div>)}
-                      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-7 right-0"><div className="lf-studio-playhead absolute inset-y-0 w-px bg-white shadow-[0_0_8px_#FF8500]" style={{left:'35%'}}><span className="absolute -top-1 -left-1 h-2 w-2 rounded-sm bg-[#FF8500]" /></div></div>
+                      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-7 right-0 overflow-clip"><div className="lf-studio-playhead absolute inset-0" style={{transform:'translateX(35%)'}}><span className="absolute inset-y-0 left-0 w-px bg-white shadow-[0_0_8px_#FF8500]" /><span className="absolute -top-1 -left-1 h-2 w-2 rounded-sm bg-[#FF8500]" /></div></div>
                     </div>
                   </div>
                   <div className="mt-3 grid grid-cols-2 gap-2">
@@ -3282,10 +3282,10 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
                   className="group flex min-w-0 flex-col justify-between overflow-hidden rounded-3xl border border-[#383838] bg-gradient-to-b from-[#242424] to-[#191919] transition hover:border-[#FF8500]/70 motion-safe:hover:-translate-y-1 hover:shadow-xl"
                 >
                   <div>
-                    <button type="button" onClick={() => { trackEvent('portfolio_preview'); setSelectedProject(project); }} aria-label={`Preview ${project.title}`} className="relative block aspect-video w-full overflow-hidden border-b border-[#333333] bg-[#242424] text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#FF8500] focus-visible:outline-offset-[-3px]">
-                      <span className="absolute inset-0 flex items-center justify-center text-sm text-[#D4D4D4]">Video preview</span>
+                    <button type="button" onClick={() => { trackEvent('portfolio_preview'); setSelectedProject(project); }} aria-label={`Video preview ${project.category} ${project.platform} — ${project.title}`} className="relative block aspect-video w-full overflow-hidden border-b border-[#333333] bg-[#242424] text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#FF8500] focus-visible:outline-offset-[-3px]">
+                      <span className="absolute inset-0 flex items-center justify-center text-sm text-[#D4D4D4]">Video preview</span>{' '}
                       {project.thumbnail && <img src={project.thumbnail} alt={project.title || "Video project preview"} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={e => { e.currentTarget.hidden = true; }} className="absolute inset-0 h-full w-full object-cover opacity-0 transition duration-300 motion-safe:group-hover:scale-105" onLoad={e => { e.currentTarget.classList.remove('opacity-0'); }} />}
-                      <span className="absolute left-3 top-3 rounded-full bg-[#121212]/90 px-3 py-1 text-xs font-semibold text-white">{project.category}</span>
+                      <span className="absolute left-3 top-3 rounded-full bg-[#121212]/90 px-3 py-1 text-xs font-semibold text-white">{project.category}</span>{' '}
                       <span className="absolute right-3 top-3 rounded-full bg-[#121212]/90 px-3 py-1 text-xs font-medium text-white">{project.platform}</span>
                       <span className="absolute inset-0 flex items-center justify-center"><span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#FF8500] text-[#121212] shadow-lg transition group-hover:bg-[#ff9624]"><Play className="ml-0.5 h-6 w-6 fill-current" /></span></span>
                     </button>
@@ -3364,7 +3364,7 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
                 href={SITE_CONFIG.drivePortfolioUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Explore Learnify's full project library on Google Drive (opens in a new tab)"
+                aria-label="Browse our work Explore Our Full Project Library on Google Drive (opens in a new tab)"
                 className="learnify-library-cta-home group relative isolate inline-flex min-h-[66px] shrink-0 items-center justify-center gap-3 overflow-hidden rounded-2xl border border-[#FFD09A] bg-gradient-to-r from-[#FF7900] via-[#FFA126] to-[#FF8500] px-5 py-3 text-left text-[#17100A] transition duration-300 hover:-translate-y-1 hover:scale-[1.025] hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-[#171717] sm:px-6"
               >
                 <span aria-hidden="true" className="learnify-library-shimmer-home pointer-events-none absolute inset-y-[-40%] left-0 w-1/3 -translate-x-[170%] bg-gradient-to-r from-transparent via-white/80 to-transparent blur-[2px]" />
@@ -3372,7 +3372,7 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
                   <FolderOpen className="h-5 w-5" />
                 </span>
                 <span className="relative flex flex-col gap-0.5">
-                  <span className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#3A210B]">Browse our work</span>
+                  <span className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#3A210B]">Browse our work</span>{' '}
                   <span className="text-sm font-extrabold leading-tight sm:text-[15px]">Explore Our Full Project Library</span>
                 </span>
                 <span className="relative ml-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#171717] text-[#FF9A1F] shadow-md transition duration-300 group-hover:translate-x-1 group-hover:rotate-[-8deg]">
@@ -3823,16 +3823,16 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
               {TEAM_MEMBERS.filter((m) => !m.isFounder).map((member) => (
                 <div
                   key={member.name}
-                role="button" tabIndex={0} aria-label={'View company ID card for ' + member.name} onClick={() => openTeamId(member)} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openTeamId(member); } }}
+                role="button" tabIndex={0} aria-label={`${member.initials} ${member.name} ${member.role} View Company ID Card`} onClick={() => openTeamId(member)} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openTeamId(member); } }}
                   className="group cursor-pointer focus-visible:ring-2 focus-visible:ring-orange-500 flex min-w-0 flex-col items-center overflow-hidden rounded-3xl border border-[#E5E5E5] bg-white p-3 text-center shadow-sm transition duration-300 motion-safe:hover:-translate-y-1 hover:border-[#FF8500] hover:shadow-xl"
                 >
                   <div
                     className="relative flex aspect-[4/5] w-full items-center justify-center overflow-hidden rounded-2xl bg-[#E5E5E5] font-heading text-lg font-bold text-[#121212]"
                   >
-                    <span>{member.initials}</span><img src={member.photo} alt={member.name} loading="lazy" className="absolute inset-0 h-full w-full rounded-2xl object-cover object-center transition duration-500 motion-safe:group-hover:scale-105" onError={e => { e.currentTarget.style.display = 'none'; }} />
+                    <span>{member.initials}</span>{' '}<img src={member.photo} alt={member.name} loading="lazy" className="absolute inset-0 h-full w-full rounded-2xl object-cover object-center transition duration-500 motion-safe:group-hover:scale-105" onError={e => { e.currentTarget.style.display = 'none'; }} />
                   </div>
-                  <h3 className="mt-5 px-2 text-lg font-extrabold text-[#121212]">{member.name}</h3>
-                  <p className="mt-2 rounded-full bg-orange-50 px-3 py-1 text-xs font-bold text-[#A64B00]">{member.role}</p><span className="mb-2 mt-5 w-full rounded-xl border border-[#E5E5E5] px-2 py-3 text-xs font-bold text-[#121212] transition group-hover:border-[#FF8500] group-hover:bg-[#121212] group-hover:text-white">View Company ID Card</span>
+                  <h3 className="mt-5 px-2 text-lg font-extrabold text-[#121212]">{member.name}</h3>{' '}
+                  <p className="mt-2 rounded-full bg-orange-50 px-3 py-1 text-xs font-bold text-[#A64B00]">{member.role}</p>{' '}<span className="mb-2 mt-5 w-full rounded-xl border border-[#E5E5E5] px-2 py-3 text-xs font-bold text-[#121212] transition group-hover:border-[#FF8500] group-hover:bg-[#121212] group-hover:text-white">View Company ID Card</span>
                 </div>
               ))}
             </div>
@@ -4583,7 +4583,7 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
         href={defaultWhatsAppHref}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Chat with Learnify on WhatsApp"
+        aria-label="WhatsApp Us — Chat with Learnify"
         style={{
           bottom: 'max(1.25rem, env(safe-area-inset-bottom))',
           right: 'max(1.25rem, env(safe-area-inset-right))'

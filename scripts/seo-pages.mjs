@@ -5,7 +5,10 @@ import { guides, pageMetadata, routePath } from '../src/page-content.js';
 import { serviceEstimatePath, servicePages } from '../src/service-pages.js';
 
 const base = 'https://learnify.dpdns.org';
-const template = readFileSync('dist/index.html', 'utf8');
+// GitHub Pages serves static HTML. Only policies supported by meta belong here.
+const template = readFileSync('dist/index.html', 'utf8').replace('<head>', `<head>
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self' https://formspree.io; upgrade-insecure-requests">`);
 const pages = Object.entries(pageMetadata);
 const escapeHtml = text => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
