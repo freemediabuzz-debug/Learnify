@@ -1,3 +1,4 @@
+import { parseFragment } from 'parse5';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { renderPage } from '../.seo-ssr/entry-server.js';
 import { guides, pageMetadata, routePath } from '../src/page-content.js';
@@ -33,7 +34,39 @@ for (const [path, metadata] of pages) {
   if ((markup.match(/<h1\b/g) ?? []).length !== 1) throw Error('Expected one H1: ' + path);
   if (!markup.includes('href="/services/"')) throw Error('Missing services link: ' + path);
   const url = base + path;
-  const html = setMetadata(template, metadata, url).replace('<div id="root"></div>', () => '<div id="root">' + markup + '</div>');
+  // Use the rendered FAQ as the single source of truth.
+  const questions = [];
+  if (path === '/') {
+    const textOf = node => node.nodeName === '#text' ? node.value :
+      (node.childNodes || []).map(textOf).join('');
+    const walk = node => {
+      if (node.tagName === 'details' && node.attrs.some(a => a.name === 'name' && a.value === 'learnify-faq')) {
+        const summary = node.childNodes.find(n => n.tagName === 'summary');
+        const answer = node.childNodes.find(n => n.tagName === 'div')?.childNodes.find(n => n.tagName === 'p');
+        if (!summary || !answer) throw Error('Review FAQ markup before publishing');
+        questions.push({question: textOf(summary).trim(), answer: textOf(answer).trim()});
+      }
+      node.childNodes?.forEach(walk);
+    };
+    walk(parseFragment(markup));
+    if (!questions.length) throw Error('FAQ markup missing');
+  }
+  const pageSchema = path === '/' ? {
+    '@type': 'FAQPage', '@id': url + '#faq', url,
+    mainEntity: questions.map(({question, answer}) => ({
+      '@type': 'Question', name: question,
+      acceptedAnswer: { '@type': 'Answer', text: answer }
+    }))
+  } : {
+    '@type': 'BreadcrumbList', '@id': url + '#breadcrumb',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: base + '/' },
+      { '@type': 'ListItem', position: 2, name: metadata.title.split(' | ')[0], item: url }
+    ]
+  };
+  const graph = { ...schema, '@graph': [...schema['@graph'], pageSchema] };
+  const source = template.replace(schemaMatch[1], () => JSON.stringify(graph).replaceAll('<', '\\u003c'));
+  const html = setMetadata(source, metadata, url).replace('<div id="root"></div>', () => '<div id="root">' + markup + '</div>');
   if (!html.includes('<title>' + escapeHtml(metadata.title) + '</title>') || !html.includes('name="description" content="' + escapeHtml(metadata.description) + '"') || !html.includes('rel="canonical" href="' + url + '"') || !html.includes('property="og:url" content="' + url + '"')) {
     throw Error('Missing or inconsistent page metadata: ' + path);
   }

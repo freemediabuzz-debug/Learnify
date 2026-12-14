@@ -16,3 +16,12 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+
+/* Stable line wrapping in the hero even when the web fonts arrive late. */
+#home, #home h1, #home .font-heading {
+  font-family: system-ui, sans-serif;
+}
+/* Large step numerals on pale cards and on the featured dark card. */
+span[aria-hidden="true"].font-heading.text-5xl.absolute,
+span[aria-hidden="true"].font-heading.text-3xl { color: #707070; }
+span[aria-hidden="true"].font-heading.text-3xl[class*="#525252"] { color: #ababab; }
