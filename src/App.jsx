@@ -48,7 +48,7 @@ import {
  * Centralized configuration so agency details, domain settings, and optional
  * approved sample video URLs can be updated cleanly in one place.
  */
-// Optional analytics: no tracking until visitor opts in.
+// Analytics uses cookieless measurement until the visitor allows cookies or disables analytics.
 const GA4_ID = 'G-MY9WDN4FBS'; // Set verified Google Analytics measurement ID here.
 const trackEvent = (name, params = {}) => { if (typeof window.gtag === 'function' && localStorage.getItem('learnify_analytics') !== 'no') window.gtag('event', name, params); };
 const AnalyticsPreferences = () => {
@@ -1042,7 +1042,7 @@ const PricingPage = () => {
           <p>All prices are in USD. Include any animation, source footage or deadline requirements when requesting your final quote.</p>
         </EditorialSection>
       </main>
-      <footer className="border-t border-[#FF8500]/25 bg-[#121212] py-8 text-center text-xs text-[#A3A3A3]"><p>© {new Date().getFullYear()} Learnify. All Rights Reserved.</p><p className="mt-2">Professional Video Production &amp; Editing Agency</p></footer>
+      <footer className="border-t border-[#FF8500]/25 bg-[#121212] py-8 text-center text-xs text-[#A3A3A3]"><p>© {new Date().getFullYear()} Learnify. All Rights Reserved.</p><p className="mt-2">Professional Video Production &amp; Editing Agency</p><AnalyticsPreferences /></footer>
     </div>
   );
 };
@@ -1282,7 +1282,7 @@ const PortfolioPage = () => {
           </a>
         </div>
       </main>
-      <footer className="border-t border-[#FF8500]/25 bg-[#121212] py-8 text-center text-xs text-[#A3A3A3]"><p>© {new Date().getFullYear()} Learnify. All Rights Reserved.</p><p className="mt-2">Professional Video Production &amp; Editing Agency</p></footer>
+      <footer className="border-t border-[#FF8500]/25 bg-[#121212] py-8 text-center text-xs text-[#A3A3A3]"><p>© {new Date().getFullYear()} Learnify. All Rights Reserved.</p><p className="mt-2">Professional Video Production &amp; Editing Agency</p><AnalyticsPreferences /></footer>
       <PortfolioModal project={selectedProject} onClose={() => setSelectedProject(null)} onSelectQuote={() => { window.location.href = '/contact/'; }} />
     </div>
   );
@@ -2026,7 +2026,7 @@ const InquiryPage = ({
           <GuideLinks />
         </EditorialSection>
       </main>
-      <footer className="border-t border-[#FF8500]/25 bg-[#121212] py-8 text-center text-xs text-[#A3A3A3]"><p>© {new Date().getFullYear()} Learnify. All Rights Reserved.</p><p className="mt-2">Professional Video Production &amp; Editing Agency</p></footer>
+      <footer className="border-t border-[#FF8500]/25 bg-[#121212] py-8 text-center text-xs text-[#A3A3A3]"><p>© {new Date().getFullYear()} Learnify. All Rights Reserved.</p><p className="mt-2">Professional Video Production &amp; Editing Agency</p><AnalyticsPreferences /></footer>
     </div>
   );
 };
