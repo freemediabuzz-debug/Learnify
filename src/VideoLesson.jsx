@@ -1,13 +1,23 @@
 import { portfolioMedia } from './portfolio-media.js';
-import { useState } from 'react';
+import { useState,useEffect } from 'react';
 import { PlayCircle, Clipboard, Check, ArrowUpRight } from 'lucide-react';
 
-export function ChapterMenu({guide}) {
-  return <nav aria-label="In this guide" className="self-start lg:sticky lg:top-8">
+const chapters=['watch','example','guide','brief','checklist','estimate'];
+export function ChapterMenu() {
+  const [current,setCurrent]=useState('watch');
+  useEffect(()=>{
+    const sections=chapters.map(id=>document.getElementById(id));
+    const update=()=>setCurrent(sections.filter(el=>el && el.getBoundingClientRect().top<window.innerHeight*.28).pop()?.id||'watch');
+    update();
+    window.addEventListener('scroll',update,{passive:true});
+    window.addEventListener('resize',update);
+    return ()=>{window.removeEventListener('scroll',update);window.removeEventListener('resize',update)};
+  },[]);
+  return <nav aria-label="In this guide" className="self-start lg:sticky lg:top-6">
     <p className="mb-4 text-xs font-bold uppercase tracking-widest text-[#925011]">In this guide</p>
-    <ol className="flex flex-wrap gap-2 text-sm font-semibold lg:block lg:space-y-1">
+    <ol className="grid grid-cols-2 gap-2 text-sm font-semibold sm:grid-cols-3 lg:grid-cols-1">
       {['Video','Worked example','Editing guide','Project brief','Checklist','Estimate'].map((name,i)=>
-        <li key={name}><a href={'#'+['watch','example','guide','brief','checklist','estimate'][i]} className="flex items-center gap-3 rounded-lg border border-stone-200 bg-white px-3 py-2.5 hover:bg-orange-100 lg:border-0 lg:bg-transparent">
+        <li key={name}><a href={'#'+chapters[i]} aria-current={current===chapters[i]?'location':undefined} className="chapter-link flex h-full items-center gap-3 rounded-xl px-3 py-2">
           <span className="hidden text-xs text-[#925011] lg:inline">0{i+1}</span>{name}</a></li>)}
     </ol>
     <a href="/portfolio/" className="mt-6 hidden items-center gap-2 border-t border-stone-300 pt-5 font-bold lg:flex">See our work <ArrowUpRight size={17}/></a>
@@ -21,7 +31,7 @@ export function VideoLesson({lesson}) {
     <section id="watch" className="scroll-mt-6 overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
       <div className="flex items-center justify-between gap-4 p-5 text-sm font-bold">
         <h2 className="flex items-center gap-2"><PlayCircle className="text-orange-700"/> Portfolio sample</h2>
-        <a data-guide-action={platform.toLowerCase()} className="flex items-center gap-1 text-[#8d4200] underline" target="_blank" rel="noopener noreferrer" href={url}>{platform} <ArrowUpRight size={16}/></a>
+        <a data-guide-action={platform.toLowerCase()} className="action paper" target="_blank" rel="noopener noreferrer" href={url}>{platform} <ArrowUpRight size={16}/></a>
       </div>
       <iframe className="aspect-video w-full bg-black" width="800" height="450" style={{height:'auto'}} loading="lazy" src={embed} title={title+' — '+channel} referrerPolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
       <div className="p-5 sm:p-7">
@@ -47,10 +57,10 @@ export function Brief({text}) {
   return <section id="brief" className="scroll-mt-6 rounded-2xl border border-[#b5cacc] bg-[#eff6f8] p-6">
     <h2 className="font-heading text-2xl font-bold">A brief you can adapt</h2>
     <blockquote className="my-5 select-all text-lg leading-8">{text}</blockquote>
-    <button type="button" className="inline-flex items-center gap-2 rounded-lg bg-[#082635] px-4 py-3 font-semibold text-white" onClick={async()=>{
+    <button type="button" className="action ink" onClick={async()=>{
       try {await navigator.clipboard.writeText(text);setNotice('Copied');}
       catch {setNotice('Select the text above to copy it manually.');}
-    }}><Clipboard size={16}/> Copy brief</button>
+    }}>{notice==='Copied'?<Check/>:<Clipboard/>} Copy brief</button>
     <span className="ml-3 text-sm" role="status">{notice}</span>
   </section>
 }
