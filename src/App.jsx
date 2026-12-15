@@ -25,6 +25,7 @@ import {
   Menu,
   X,
   Calculator,
+  BookOpen,
   DollarSign,
   Sliders,
   Video,
@@ -2793,12 +2794,12 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
 
           {/* Desktop Primary Header CTA + Mobile Menu Toggle */}
           <div className="flex items-center gap-2 sm:gap-3">
-            <a href={QUOTE_PATH}
+            <a href="/blog/"
               className="group relative isolate hidden sm:inline-flex min-h-[44px] items-center justify-center gap-2 overflow-hidden rounded-xl border border-[#FFAA45]/80 bg-gradient-to-br from-[#FFB34D] via-[#FF8500] to-[#F57200] px-3 py-1.5 text-left text-[#121212] shadow-[0_4px_20px_rgba(255,133,0,0.3)] transition duration-300 hover:shadow-[0_6px_28px_rgba(255,133,0,0.55)] motion-safe:hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFAA45]"
             >
               <span aria-hidden="true" className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:translate-x-full" />
-              <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#191919] text-[#FFAA45]"><Calculator className="h-4 w-4" aria-hidden="true" /></span>
-              <span className="relative whitespace-nowrap"><span className="block text-sm font-extrabold leading-tight">Get a Quote</span></span>
+              <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#191919] text-[#FFAA45]"><BookOpen className="h-4 w-4" aria-hidden="true" /></span>
+              <span className="relative whitespace-nowrap"><span className="block text-sm font-extrabold leading-tight">Explore Blog</span></span>
               <ArrowUpRight aria-hidden="true" className="relative h-4 w-4 shrink-0 motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" />
             </a>
 
@@ -2844,12 +2845,12 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
                 );
               })}
               <div className="pt-3">
-                <a href={QUOTE_PATH}
+                <a href="/blog/"
                   className="group relative isolate inline-flex min-h-[44px] items-center justify-center gap-2 overflow-hidden rounded-xl border border-[#FFAA45]/80 bg-gradient-to-br from-[#FFB34D] via-[#FF8500] to-[#F57200] px-3 py-1.5 text-left text-[#121212] shadow-[0_4px_20px_rgba(255,133,0,0.3)] transition duration-300 hover:shadow-[0_6px_28px_rgba(255,133,0,0.55)] motion-safe:hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFAA45] w-full"
                 >
                   <span aria-hidden="true" className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:translate-x-full" />
-              <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#191919] text-[#FFAA45]"><Calculator className="h-4 w-4" aria-hidden="true" /></span>
-              <span className="relative whitespace-nowrap"><span className="block text-sm font-extrabold leading-tight">Get a Quote</span></span>
+              <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#191919] text-[#FFAA45]"><BookOpen className="h-4 w-4" aria-hidden="true" /></span>
+              <span className="relative whitespace-nowrap"><span className="block text-sm font-extrabold leading-tight">Explore Blog</span></span>
               <ArrowUpRight aria-hidden="true" className="relative h-4 w-4 shrink-0 motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" />
                 </a>
               </div>
