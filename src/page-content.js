@@ -90,3 +90,26 @@ export const pageMetadata = {
     { title: page.heading + ' | Learnify', description: page.description },
   ])),
 };
+
+export const posts = {
+  'blog/20-minute-youtube-video-editing-cost': {
+    category: 'Pricing',
+    heading: 'How Much Does It Cost to Edit a 20-Minute YouTube Video?',
+    description: 'Compare a $20 editing budget with a $40 production budget at Learnify and see which files you need for each option.',
+    intro: 'At Learnify, a 20-minute YouTube video starts at $20 if you supply the script and voice-over. If you have only a topic, complete production starts at $40. Both estimates use the length of the finished video.',
+    sections: [
+      ['When the $20 option fits', 'Imagine you have recorded a history documentary. You send the approved script, narration and any images that must appear. We match visuals to the narration, shape the pacing, and add stock footage, music and sound effects. At $1 per finished minute, a 20-minute cut starts at $20.'],
+      ['When to budget $40 or more', 'If your starting point is a topic, share the angle, audience and sources you want covered. Complete production includes research, scripting, AI narration and editing. At $2 per finished minute, the same runtime starts at $40. If your channel needs your own voice, agree on the recording plan before work begins.'],
+      ['What if the script runs long?', 'Time a read-through before you approve the length. If the narration runs 24 minutes, you could trim four minutes of material or keep the longer story. A 24-minute final cut starts at $24 for editing or $48 for complete production.'],
+      ['Planning four uploads', 'Four 20-minute episodes add up to 80 finished minutes. That gives you a starting monthly budget of $80 for editing or $160 for complete production. These are Learnify estimates in US dollars. Confirm any special footage licenses, custom graphics and delivery dates in your written quote.']
+    ],
+    template: ['Target runtime and number of episodes','Script and voice-over status','One reference video with a timestamp you like','Required visuals, usage rights and delivery date'],
+    links: [['/pricing/','Calculate your estimate'],['/portfolio/','Watch editing samples'],['/contact/','Request a written quote']]
+  },
+  'youtube-video-editing-brief': {...guides['youtube-video-editing-brief'], category:'Planning'},
+  'youtube-video-production-checklist': {...guides['youtube-video-production-checklist'], category:'Production'}
+};
+pageMetadata['/blog/'] = {title:'YouTube Editing & Production Blog | Learnify', description:'Explore Learnify guides to YouTube editing costs, creative briefs and production checklists for long-form creators.'};
+for (const [slug,post] of Object.entries(posts)) {
+  pageMetadata[routePath(slug)] = {title:post.heading+' | Learnify',description:post.description};
+}

@@ -2,7 +2,8 @@ import React, { useState, useEffect, useRef, useMemo } from 'react';
 import ServiceLandingPage, { ServiceLinks } from './ServiceLandingPage.jsx';
 import { servicePages } from './service-pages.js';
 import { EditorialLinks, EditorialSection, GuideLinks, GuidePage } from './EditorialContent.jsx';
-import { guides, pageMetadata, routePath } from './page-content.js';
+import Blog from './Blog.jsx';
+import { posts, pageMetadata, routePath } from './page-content.js';
 import {
   Play,
   ArrowRight,
@@ -1023,7 +1024,7 @@ const PricingPage = () => {
   const navItems = [
     ['Home', '/'], ['About', '/about/'], ['Services', '/services/'],
     ['Portfolio', '/portfolio/'], ['Pricing', '/pricing/'],
-    ['Team', '/team/'], ['Contact', '/contact/']
+    ['Blog','/blog/'], ['Team', '/team/'], ['Contact', '/contact/']
   ];
 
   useEffect(() => {
@@ -1155,7 +1156,7 @@ const PortfolioPage = () => {
             <span className="hidden border-l border-white/15 pl-3 text-[10px] font-semibold uppercase leading-tight tracking-widest text-[#D4D4D4] sm:block">Creative <br/>Production</span>
           </a>
           <nav aria-label="Portfolio page navigation" className="hidden items-center gap-1 rounded-2xl border border-white/10 bg-white/5 p-1.5 lg:flex">
-            {[['Home','/'],['About','/about/'],['Services','/services/'],['Portfolio','/portfolio/'],['Pricing','/pricing/'],['Team','/team/'],['Contact','/contact/']].map(([label,href]) => <a key={label} href={href} aria-current={label === 'Portfolio' ? 'page' : undefined} className={`rounded-xl px-3 py-2.5 text-sm font-medium transition hover:bg-white/10 hover:text-[#FFAA45] ${label === 'Portfolio' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#E5E5E5]'}`}>{label}</a>)}
+            {[['Home','/'],['About','/about/'],['Services','/services/'],['Portfolio','/portfolio/'],['Pricing','/pricing/'],['Blog','/blog/'], ['Team','/team/'],['Contact','/contact/']].map(([label,href]) => <a key={label} href={href} aria-current={label === 'Portfolio' ? 'page' : undefined} className={`rounded-xl px-3 py-2.5 text-sm font-medium transition hover:bg-white/10 hover:text-[#FFAA45] ${label === 'Portfolio' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#E5E5E5]'}`}>{label}</a>)}
           </nav>
           <a href={QUOTE_PATH} className="group relative isolate inline-flex min-h-[44px] items-center justify-center gap-2 overflow-hidden rounded-xl border border-[#FFAA45]/80 bg-gradient-to-br from-[#FFB34D] via-[#FF8500] to-[#F57200] px-3 py-1.5 text-left text-[#121212] shadow-[0_4px_20px_rgba(255,133,0,0.3)] transition duration-300 hover:shadow-[0_6px_28px_rgba(255,133,0,0.55)] motion-safe:hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFAA45]"><span aria-hidden="true" className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:translate-x-full" />
               <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#191919] text-[#FFAA45]"><Calculator className="h-4 w-4" aria-hidden="true" /></span>
@@ -1163,7 +1164,7 @@ const PortfolioPage = () => {
               <ArrowUpRight aria-hidden="true" className="relative h-4 w-4 shrink-0 motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" /></a>
         </div>
         <nav aria-label="Mobile page navigation" className="flex gap-2 overflow-x-auto border-t border-white/10 px-4 py-2 lg:hidden">
-          {[['Home','/'],['About','/about/'],['Services','/services/'],['Portfolio','/portfolio/'],['Pricing','/pricing/'],['Team','/team/'],['Contact','/contact/']].map(([label,href]) => <a key={label} href={href} className={`whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold ${label === 'Portfolio' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#D4D4D4]'}`}>{label}</a>)}
+          {[['Home','/'],['About','/about/'],['Services','/services/'],['Portfolio','/portfolio/'],['Pricing','/pricing/'],['Blog','/blog/'], ['Team','/team/'],['Contact','/contact/']].map(([label,href]) => <a key={label} href={href} className={`whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold ${label === 'Portfolio' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#D4D4D4]'}`}>{label}</a>)}
         </nav>
       </header>
       <main id="main-content">
@@ -1408,7 +1409,7 @@ const ServicesPage = () => {
             <span className="hidden border-l border-white/15 pl-3 text-[10px] font-semibold uppercase leading-tight tracking-widest text-[#D4D4D4] sm:block">Creative <br/>Production</span>
           </a>
           <nav aria-label="Services page navigation" className="hidden items-center gap-1 rounded-2xl border border-white/10 bg-white/5 p-1.5 lg:flex">
-            {[['Home','/'],['About','/about/'],['Services','/services/'],['Portfolio','/portfolio/'],['Pricing','/pricing/'],['Team','/team/'],['Contact','/contact/']].map(([label,href]) => <a key={label} href={href} aria-current={label === 'Services' ? 'page' : undefined} className={`rounded-xl px-3 py-2.5 text-sm font-medium transition hover:bg-white/10 hover:text-[#FFAA45] ${label === 'Services' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#E5E5E5]'}`}>{label}</a>)}
+            {[['Home','/'],['About','/about/'],['Services','/services/'],['Portfolio','/portfolio/'],['Pricing','/pricing/'],['Blog','/blog/'], ['Team','/team/'],['Contact','/contact/']].map(([label,href]) => <a key={label} href={href} aria-current={label === 'Services' ? 'page' : undefined} className={`rounded-xl px-3 py-2.5 text-sm font-medium transition hover:bg-white/10 hover:text-[#FFAA45] ${label === 'Services' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#E5E5E5]'}`}>{label}</a>)}
           </nav>
           <a href={QUOTE_PATH} className="group relative isolate inline-flex min-h-[44px] items-center justify-center gap-2 overflow-hidden rounded-xl border border-[#FFAA45]/80 bg-gradient-to-br from-[#FFB34D] via-[#FF8500] to-[#F57200] px-3 py-1.5 text-left text-[#121212] shadow-[0_4px_20px_rgba(255,133,0,0.3)] transition duration-300 hover:shadow-[0_6px_28px_rgba(255,133,0,0.55)] motion-safe:hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFAA45]"><span aria-hidden="true" className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:translate-x-full" />
               <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#191919] text-[#FFAA45]"><Calculator className="h-4 w-4" aria-hidden="true" /></span>
@@ -1416,7 +1417,7 @@ const ServicesPage = () => {
               <ArrowUpRight aria-hidden="true" className="relative h-4 w-4 shrink-0 motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" /></a>
         </div>
         <nav aria-label="Mobile page navigation" className="flex gap-2 overflow-x-auto border-t border-white/10 px-4 py-2 lg:hidden">
-          {[['Home','/'],['About','/about/'],['Services','/services/'],['Portfolio','/portfolio/'],['Pricing','/pricing/'],['Team','/team/'],['Contact','/contact/']].map(([label,href]) => <a key={label} href={href} className={`whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold ${label === 'Services' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#D4D4D4]'}`}>{label}</a>)}
+          {[['Home','/'],['About','/about/'],['Services','/services/'],['Portfolio','/portfolio/'],['Pricing','/pricing/'],['Blog','/blog/'], ['Team','/team/'],['Contact','/contact/']].map(([label,href]) => <a key={label} href={href} className={`whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold ${label === 'Services' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#D4D4D4]'}`}>{label}</a>)}
         </nav>
       </header>
       <main id="main-content">
@@ -1598,7 +1599,7 @@ const TeamPage = () => {
             <span className="hidden border-l border-white/15 pl-3 text-[10px] font-semibold uppercase leading-tight tracking-widest text-[#D4D4D4] sm:block">Creative <br/>Production</span>
           </a>
           <nav aria-label="Team page navigation" className="hidden items-center gap-1 rounded-2xl border border-white/10 bg-white/5 p-1.5 lg:flex">
-            {[['Home','/'],['About','/about/'],['Services','/services/'],['Portfolio','/portfolio/'],['Pricing','/pricing/'],['Team','/team/'],['Contact','/contact/']].map(([label,href]) => <a key={label} href={href} aria-current={label === 'Team' ? 'page' : undefined} className={`rounded-xl px-3 py-2.5 text-sm font-medium transition hover:bg-white/10 hover:text-[#FFAA45] ${label === 'Team' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#E5E5E5]'}`}>{label}</a>)}
+            {[['Home','/'],['About','/about/'],['Services','/services/'],['Portfolio','/portfolio/'],['Pricing','/pricing/'],['Blog','/blog/'], ['Team','/team/'],['Contact','/contact/']].map(([label,href]) => <a key={label} href={href} aria-current={label === 'Team' ? 'page' : undefined} className={`rounded-xl px-3 py-2.5 text-sm font-medium transition hover:bg-white/10 hover:text-[#FFAA45] ${label === 'Team' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#E5E5E5]'}`}>{label}</a>)}
           </nav>
           <a href={QUOTE_PATH} className="group relative isolate inline-flex min-h-[44px] items-center justify-center gap-2 overflow-hidden rounded-xl border border-[#FFAA45]/80 bg-gradient-to-br from-[#FFB34D] via-[#FF8500] to-[#F57200] px-3 py-1.5 text-left text-[#121212] shadow-[0_4px_20px_rgba(255,133,0,0.3)] transition duration-300 hover:shadow-[0_6px_28px_rgba(255,133,0,0.55)] motion-safe:hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFAA45]"><span aria-hidden="true" className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:translate-x-full" />
               <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#191919] text-[#FFAA45]"><Calculator className="h-4 w-4" aria-hidden="true" /></span>
@@ -1606,7 +1607,7 @@ const TeamPage = () => {
               <ArrowUpRight aria-hidden="true" className="relative h-4 w-4 shrink-0 motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" /></a>
         </div>
         <nav aria-label="Mobile page navigation" className="flex gap-2 overflow-x-auto border-t border-white/10 px-4 py-2 lg:hidden">
-          {[['Home','/'],['About','/about/'],['Services','/services/'],['Portfolio','/portfolio/'],['Pricing','/pricing/'],['Team','/team/'],['Contact','/contact/']].map(([label,href]) => <a key={label} href={href} className={`whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold ${label === 'Team' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#D4D4D4]'}`}>{label}</a>)}
+          {[['Home','/'],['About','/about/'],['Services','/services/'],['Portfolio','/portfolio/'],['Pricing','/pricing/'],['Blog','/blog/'], ['Team','/team/'],['Contact','/contact/']].map(([label,href]) => <a key={label} href={href} className={`whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold ${label === 'Team' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#D4D4D4]'}`}>{label}</a>)}
         </nav>
       </header>
       <main id="main-content">
@@ -1728,12 +1729,12 @@ const InquiryPage = ({
             <span className="hidden border-l border-white/15 pl-3 text-[10px] font-semibold uppercase leading-tight tracking-widest text-[#D4D4D4] sm:block">Creative <br/>Production</span>
           </a>
           <nav aria-label="Project inquiry navigation" className="hidden items-center gap-1 rounded-2xl border border-white/10 bg-white/5 p-1.5 lg:flex">
-            {[['Home','/'],['About','/about/'],['Services','/services/'],['Portfolio','/portfolio/'],['Pricing','/pricing/'],['Team','/team/'],['Contact','/contact/']].map(([label,href]) => <a key={label} href={href} aria-current={label === 'Contact' ? 'page' : undefined} className={`rounded-xl px-3 py-2.5 text-sm font-medium transition hover:bg-white/10 hover:text-[#FFAA45] ${label === 'Contact' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#E5E5E5]'}`}>{label}</a>)}
+            {[['Home','/'],['About','/about/'],['Services','/services/'],['Portfolio','/portfolio/'],['Pricing','/pricing/'],['Blog','/blog/'], ['Team','/team/'],['Contact','/contact/']].map(([label,href]) => <a key={label} href={href} aria-current={label === 'Contact' ? 'page' : undefined} className={`rounded-xl px-3 py-2.5 text-sm font-medium transition hover:bg-white/10 hover:text-[#FFAA45] ${label === 'Contact' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#E5E5E5]'}`}>{label}</a>)}
           </nav>
           <a href={defaultWhatsAppHref} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#FF8500] px-4 py-2.5 text-sm font-bold text-[#121212] transition hover:bg-[#ff9624]">WhatsApp Us <ExternalLink className="h-4 w-4" /></a>
         </div>
         <nav aria-label="Mobile page navigation" className="flex gap-2 overflow-x-auto border-t border-white/10 px-4 py-2 lg:hidden">
-          {[['Home','/'],['Services','/services/'],['Portfolio','/portfolio/'],['Pricing','/pricing/'],['Team','/team/'],['Contact','/contact/']].map(([label,href]) => <a key={label} href={href} className={`whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold ${label === 'Contact' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#D4D4D4]'}`}>{label}</a>)}
+          {[['Home','/'],['Services','/services/'],['Portfolio','/portfolio/'],['Pricing','/pricing/'],['Blog','/blog/'], ['Team','/team/'],['Contact','/contact/']].map(([label,href]) => <a key={label} href={href} className={`whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold ${label === 'Contact' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#D4D4D4]'}`}>{label}</a>)}
         </nav>
       </header>
       <main id="main-content">
@@ -2159,7 +2160,7 @@ const AboutPage = () => {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, []);
-  const nav = [['Home','/'],['About','/about/'],['Services','/services/'],['Portfolio','/portfolio/'],['Pricing','/pricing/'],['Team','/team/'],['Contact','/contact/']];
+  const nav = [['Home','/'],['About','/about/'],['Services','/services/'],['Portfolio','/portfolio/'],['Pricing','/pricing/'],['Blog','/blog/'], ['Team','/team/'],['Contact','/contact/']];
   return (
     <div className="min-h-screen overflow-x-hidden bg-white text-[#121212] antialiased">
       <header className="sticky top-0 z-40 border-b border-[#FF8500]/30 bg-[#121212]/95 text-white shadow-lg backdrop-blur-xl">
@@ -2310,7 +2311,7 @@ const AboutPage = () => {
 export default function App({ initialPath = typeof window === 'undefined' ? '/' : window.location.pathname } = {}) {
   const serviceSlug = initialPath.replace(/^\/|\/$/g, '');
   const servicePage = Object.hasOwn(servicePages, serviceSlug) ? servicePages[serviceSlug] : null;
-  const guide = Object.hasOwn(guides, serviceSlug) ? guides[serviceSlug] : null;
+  const guide = Object.hasOwn(posts, serviceSlug) ? posts[serviceSlug] : null;
   // Navigation & Active Section Tracking
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeNav, setActiveNav] = useState('home');
@@ -2371,6 +2372,7 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
     let quoteFormStarted = false;
     const click = e => {
       const href = e.target.closest?.('a[href]')?.getAttribute('href') || '';
+      if ((guide || serviceSlug === 'blog') && href.startsWith('/')) trackEvent('blog_link_click',{source:window.location.pathname,destination:href});
       if (href.startsWith('https://wa.me/')) trackEvent('contact_click',{method:'whatsapp',source:window.location.pathname});
       else if (href.startsWith('mailto:')) trackEvent('contact_click',{method:'email',source:window.location.pathname});
     };
@@ -2620,6 +2622,7 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
     { id: 'services', label: 'Services' },
     { id: 'portfolio', label: 'Portfolio' },
     { id: 'pricing', label: 'Pricing' },
+    { id: 'blog', label: 'Blog' },
     { id: 'team', label: 'Team' },
     { id: 'contact', label: 'Contact' }
   ];
@@ -2628,6 +2631,9 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
     'Hello Learnify! I am interested in your video editing and production services. I would like to discuss a project.'
   );
 
+  if (serviceSlug === 'blog') {
+    return <Blog logo={<LearnifyLogo variant="light" className="h-7 w-auto" />} analytics={<AnalyticsPreferences />} />;
+  }
   if (guide) {
     return <GuidePage guide={guide} logo={<LearnifyLogo variant="light" className="h-7 w-auto" />} analytics={<AnalyticsPreferences />} />;
   }
@@ -4441,7 +4447,8 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
                   { id: 'services', label: 'Services' },
                   { id: 'portfolio', label: 'Portfolio' },
                   { id: 'pricing', label: 'Pricing' },
-                  { id: 'team', label: 'Our Team' },
+                  { id: 'blog', label: 'Blog' },
+    { id: 'team', label: 'Our Team' },
                   { id: 'contact', label: 'Contact' }
                 ].map((link) => (
                   <li key={link.id}>

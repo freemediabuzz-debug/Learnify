@@ -1,7 +1,7 @@
 import { parseFragment } from 'parse5';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { renderPage } from '../.seo-ssr/entry-server.js';
-import { guides, pageMetadata, routePath } from '../src/page-content.js';
+import { posts, guides, pageMetadata, routePath } from '../src/page-content.js';
 import { serviceEstimatePath, servicePages } from '../src/service-pages.js';
 
 const base = 'https://learnify.dpdns.org';
@@ -68,7 +68,19 @@ for (const [path, metadata] of pages) {
     ]
   };
   const graph = { ...schema, '@graph': [...schema['@graph'], pageSchema] };
-  const source = template.replace(schemaMatch[1], () => JSON.stringify(graph).replaceAll('<', '\\u003c'));
+  const post = posts[path.slice(1,-1)];
+  if (post) {
+    pageSchema.itemListElement.splice(1,0,{'@type':'ListItem',position:2,name:'Blog',item:base+'/blog/'});
+    pageSchema.itemListElement[2].position = 3;
+    graph['@graph'].push({'@type':'BlogPosting',url,headline:post.heading,description:post.description,
+      mainEntityOfPage:url,author:{'@type':'Organization',name:'Learnify',url:base+'/about/'},
+      image:base+'/social-preview.png',isPartOf:{'@id':base+'/blog/#blog'}});
+  }
+  if (path === '/blog/') {
+    graph['@graph'].push({'@type':'Blog','@id':url+'#blog',url,name:metadata.title,
+      blogPost:Object.keys(posts).map(slug=>({'@type':'BlogPosting',url:base+routePath(slug),headline:posts[slug].heading}))});
+  }
+  const source = (post ? template.replace('property="og:type" content="website"', 'property="og:type" content="article"') : template).replace(schemaMatch[1], () => JSON.stringify(graph).replaceAll('<', '\\u003c'));
   const html = setMetadata(source, metadata, url).replace('<div id="root"></div>', () => '<div id="root">' + markup + '</div>');
   if (!html.includes('<title>' + escapeHtml(metadata.title) + '</title>') || !html.includes('name="description" content="' + escapeHtml(metadata.description) + '"') || !html.includes('rel="canonical" href="' + url + '"') || !html.includes('property="og:url" content="' + url + '"')) {
     throw Error('Missing or inconsistent page metadata: ' + path);

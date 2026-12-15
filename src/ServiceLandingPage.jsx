@@ -26,6 +26,7 @@ export default function ServiceLandingPage({ page, logo, analytics }) {
             <a href="/services/" className="hover:underline">Services</a>
             <a href="/portfolio/" className="hover:underline">Portfolio</a>
             <a href="/pricing/" className="hover:underline">Pricing</a>
+            <a href="/blog/" className="hover:underline">Blog</a>
             <a href="/contact/" className="hover:underline">Contact</a>
           </nav>
         </div>

@@ -1,4 +1,4 @@
-import { guides, routePath } from './page-content.js';
+import { posts, guides, routePath } from './page-content.js';
 
 export const EditorialLinks = ({ links }) => (
   <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
@@ -37,6 +37,7 @@ export function GuidePage({ guide, logo, analytics }) {
             <a href="/services/" className="hover:underline">Services</a>
             <a href="/portfolio/" className="hover:underline">Portfolio</a>
             <a href="/pricing/" className="hover:underline">Pricing</a>
+            <a href="/blog/" className="hover:underline">Blog</a>
             <a href="/contact/" className="hover:underline">Contact</a>
           </nav>
         </div>
@@ -45,6 +46,7 @@ export function GuidePage({ guide, logo, analytics }) {
         <article>
           <header className="bg-[#FFF6EC] px-5 py-12">
             <div className="mx-auto max-w-3xl">
+              <a href="/blog/" className="mb-4 inline-block font-bold underline">← All guides</a>
               <h1 className="font-heading text-3xl font-extrabold tracking-tight sm:text-5xl">{guide.heading}</h1>
               <p className="mt-4 text-lg leading-relaxed text-[#404040]">{guide.intro}</p>
               <a href="/about/" className="mt-4 inline-block text-sm font-semibold text-[#994500] underline">Learnify production team</a>
@@ -62,6 +64,8 @@ export function GuidePage({ guide, logo, analytics }) {
               <ul className="mt-3 list-disc space-y-2 pl-5">{guide.template.map(item => <li key={item}>{item}</li>)}</ul>
             </section>
             <EditorialLinks links={guide.links} />
+            <h2 className="text-xl font-bold">More from Learnify</h2>
+            <EditorialLinks links={Object.entries(posts).filter(([,p])=>p!==guide).slice(0,2).map(([slug,p])=>[routePath(slug),p.heading])} />
           </div>
         </article>
       </main>
