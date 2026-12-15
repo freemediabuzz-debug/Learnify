@@ -146,6 +146,11 @@ const createQuoteFields = (fromContact = false) => {
   };
 };
 
+const QuoteHoneypot = () => (
+  <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off"
+    aria-hidden="true" style={{display:'none'}} />
+);
+
 const QuoteTrustLinks = () => (
   <nav aria-label="Learnify credentials" className="flex flex-wrap justify-center gap-x-5 gap-y-1 text-sm font-semibold">
     <a className="inline-flex min-h-[44px] items-center underline underline-offset-4" href="/team/">Meet the team</a>
@@ -1891,6 +1896,7 @@ const InquiryPage = ({
                   noValidate
                   className="scroll-mt-32 rounded-3xl border border-[#E5E5E5] border-t-4 border-t-[#FF8500] bg-white p-5 shadow-xl sm:p-9"
                 >
+                  <QuoteHoneypot />
                   <div className="mb-4 flex items-center gap-3"><span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FFF0DD] text-[#B85A00]"><Mail className="h-5 w-5" /></span><div><p className="text-xs font-bold uppercase tracking-widest text-[#B85A00]">Project inquiry</p><h3 id="quote-heading" className="text-2xl font-extrabold tracking-tight text-[#121212]">Quote Request Form</h3></div></div>
                   <p className="mt-1 text-xs text-[#525252] sm:text-sm">
                     Complete the project details below and submit your quote request directly to Learnify. Our team will respond by email.
@@ -2658,6 +2664,11 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
   const handleQuoteSubmit = async (e) => {
     e.preventDefault();
     if (quoteInFlight.current) return;
+    const honeypot = e.currentTarget.elements.namedItem('_gotcha')?.value || '';
+    if (honeypot) {
+      setFormFeedback({type:'error',text:'We could not submit this form. Please refresh the page or use the email option below.'});
+      return;
+    }
     if (!validateQuoteForm()) {
       setFormFeedback({type:'error',text:'Please review the highlighted fields before submitting.'});
       return;
@@ -2671,6 +2682,7 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
         headers:{Accept:'application/json','Content-Type':'application/json'},
         // Keep the visitor's own message separate from the estimate and contact fields.
         body: JSON.stringify({
+          _gotcha: honeypot,
           subject: 'Learnify — New Quote Request',
           name: formData.fullName.trim(),
           email: formData.email.trim(),
@@ -4182,6 +4194,7 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
                   noValidate
                   className="scroll-mt-32 rounded-3xl border border-[#E5E5E5] border-t-4 border-t-[#FF8500] bg-white p-5 shadow-xl sm:p-9"
                 >
+                  <QuoteHoneypot />
                   <div className="mb-4 flex items-center gap-3"><span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FFF0DD] text-[#B85A00]"><Mail className="h-5 w-5" /></span><div><p className="text-xs font-bold uppercase tracking-widest text-[#B85A00]">Project inquiry</p><h3 id="quote-heading" className="text-2xl font-extrabold tracking-tight text-[#121212]">Quote Request Form</h3></div></div>
                   <p className="mt-1 text-xs text-[#525252] sm:text-sm">
                     Complete the project details below and submit your quote request directly to Learnify. Our team will respond by email.
