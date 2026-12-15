@@ -93,7 +93,7 @@ export const pageMetadata = {
 
 export const posts = {
   'blog/20-minute-youtube-video-editing-cost': {
-    category: 'Pricing', image:'/blog/cost.webp', published:'2026-12-15', seoTitle:'20-Minute YouTube Video Editing Cost',
+    category: 'Pricing', image:'/blog/cost.webp', alt:'Starting prices for 20 minutes in USD, 20 dollars for editing and 40 dollars for production', published:'2026-12-15', seoTitle:'20-Minute YouTube Video Editing Cost',
     heading: 'How Much Does It Cost to Edit a 20-Minute YouTube Video?',
     description: 'Compare a $20 editing budget with a $40 production budget at Learnify and see which files you need for each option.',
     intro: 'At Learnify, a 20-minute YouTube video starts at $20 if you supply the script and voice-over. If you have only a topic, complete production starts at $40. Both estimates use the length of the finished video.',
@@ -106,8 +106,8 @@ export const posts = {
     template: ['Target runtime and number of episodes','Script and voice-over status','One reference video with a timestamp you like','Required visuals, usage rights and delivery date'],
     links: [['/pricing/','Calculate your estimate'],['/portfolio/','Watch editing samples'],['/contact/','Request a written quote']]
   },
-  'youtube-video-editing-brief': {...guides['youtube-video-editing-brief'], category:'Planning', image:'/blog/brief.webp', published:'2026-12-15'},
-  'youtube-video-production-checklist': {...guides['youtube-video-production-checklist'], category:'Production', image:'/blog/checklist.webp', published:'2026-12-15'}
+  'youtube-video-editing-brief': {...guides['youtube-video-editing-brief'], category:'Planning', image:'/blog/brief.webp', alt:'Editing handoff with script, voice, style references and deadline', published:'2026-12-15'},
+  'youtube-video-production-checklist': {...guides['youtube-video-production-checklist'], category:'Production', image:'/blog/checklist.webp', alt:'Production workflow from planning through recording to review', published:'2026-12-15'}
 };
 pageMetadata['/blog/'] = {title:'YouTube Editing & Production Blog | Learnify', description:'Explore Learnify guides to YouTube editing costs, creative briefs and production checklists for long-form creators.'};
 for (const [slug,post] of Object.entries(posts)) {

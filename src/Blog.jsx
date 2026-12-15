@@ -42,7 +42,7 @@ export default function Blog({logo, analytics}) {
         <div className="grid gap-6 md:grid-cols-3">
           {results.slice((page-1)*pageSize,page*pageSize).map(([slug,p])=>{
             return <a key={slug} href={routePath(slug)} className="group flex flex-col overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm hover:shadow-lg">
-              <img src={p.image} alt="" width="1200" height="630" className="w-full"/>
+              <img src={p.image} alt={p.alt} width="1200" height="630" className="w-full"/>
               <div className="flex flex-1 flex-col p-6">
                 <p className="text-xs font-bold uppercase tracking-wider text-[#914200]">{p.category} · {minutes(p)} min read</p>
                 <h2 className="my-3 font-heading text-2xl font-bold leading-tight group-hover:underline">{p.heading}</h2>

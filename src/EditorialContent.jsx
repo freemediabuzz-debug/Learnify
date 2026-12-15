@@ -71,7 +71,7 @@ export function GuidePage({ guide, logo, analytics }) {
               <p className="mt-4 text-lg leading-relaxed text-[#404040]">{guide.intro}</p>
               <a href="/about/" className="mt-4 inline-block text-sm font-semibold text-[#994500] underline">Learnify production team</a>
               <p className="mt-2 text-sm">Blog edition published <time dateTime={guide.published}>{new Date(guide.published).toLocaleDateString('en-US',{dateStyle:'long',timeZone:'UTC'})}</time></p>
-              <img className="mt-6 w-full rounded-xl" width="1200" height="630" src={guide.image} alt={guide.heading}/>
+              <img className="mt-6 w-full rounded-xl" width="1200" height="630" src={guide.image} alt={guide.alt}/>
             </div>
           </header>
           <div className="mx-auto max-w-3xl space-y-8 px-5 py-10">
