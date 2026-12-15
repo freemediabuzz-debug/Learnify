@@ -90,8 +90,11 @@ for (const [path, metadata] of pages) {
       blogPost:Object.keys(posts).map(slug=>({'@type':'BlogPosting',url:base+routePath(slug),headline:posts[slug].heading,image:base+posts[slug].image,datePublished:posts[slug].published}))});
   }
   if (post && !existsSync('dist'+post.image)) throw Error('Missing preview '+post.image);
-  const source = (post ? template.replaceAll('/social-preview.png',post.image)
-    .replace('property="og:image:type" content="image/png"','property="og:image:type" content="image/webp"')
+  const source = (post ? template.replaceAll('/learnify-share-v2.jpg',post.image)
+    .replace('property="og:image:type" content="image/jpeg"','property="og:image:type" content="image/webp"')
+    .replace('og:image:width" content="800"', 'og:image:width" content="1200"')
+    .replace('og:image:height" content="800"', 'og:image:height" content="630"')
+    .replace('twitter:card" content="summary"', 'twitter:card" content="summary_large_image"')
     .replace(/<meta property="og:image:alt"[^>]*>/,'<meta property="og:image:alt" content="'+escapeHtml(post.heading)+'" />')
     .replace('property="og:type" content="website"', 'property="og:type" content="article"') : template).replace(schemaMatch[1], () => JSON.stringify(graph).replaceAll('<', '\\u003c'));
   const html = setMetadata(source, metadata, url).replace('</head>', '<link rel="alternate" type="application/rss+xml" title="Learnify guides" href="/blog/feed.xml"></head>').replace('<div id="root"></div>', () => '<div id="root">' + markup + '</div>');
