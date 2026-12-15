@@ -2,7 +2,7 @@ import { portfolioMedia } from './portfolio-media.js';
 import { useState,useEffect } from 'react';
 import { PlayCircle, Clipboard, Check, ArrowUpRight } from 'lucide-react';
 
-const chapters=['watch','example','guide','brief','checklist','estimate'];
+const chapters=['watch','example','guide','faq','brief','checklist','estimate'];
 export function ChapterMenu() {
   const [current,setCurrent]=useState('watch');
   useEffect(()=>{
@@ -16,7 +16,7 @@ export function ChapterMenu() {
   return <nav aria-label="In this guide" className="self-start lg:sticky lg:top-6">
     <p className="mb-4 text-xs font-bold uppercase tracking-widest text-[#925011]">In this guide</p>
     <ol className="grid grid-cols-2 gap-2 text-sm font-semibold sm:grid-cols-3 lg:grid-cols-1">
-      {['Video','Worked example','Editing guide','Project brief','Checklist','Estimate'].map((name,i)=>
+      {['Video','Worked example','Editing guide','FAQ','Project brief','Checklist','Estimate'].map((name,i)=>
         <li key={name}><a href={'#'+chapters[i]} aria-current={current===chapters[i]?'location':undefined} className="chapter-link flex h-full items-center gap-3 rounded-xl px-3 py-2">
           <span className="hidden text-xs text-[#925011] lg:inline">0{i+1}</span>{name}</a></li>)}
     </ol>
@@ -29,9 +29,9 @@ export function VideoLesson({lesson}) {
   const {title,channel,watch,heading,scene,review}=lesson;
   return <>
     <section id="watch" className="scroll-mt-6 overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
-      <div className="flex items-center justify-between gap-4 p-5 text-sm font-bold">
+      <div className="flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5 text-sm font-bold">
         <h2 className="flex items-center gap-2"><PlayCircle className="text-orange-700"/> Portfolio sample</h2>
-        <a data-guide-action={platform.toLowerCase()} className="action paper" target="_blank" rel="noopener noreferrer" href={url}>{platform} <ArrowUpRight size={16}/></a>
+        <a aria-label={'Watch '+title+' on '+platform+' in a new tab'} data-guide-action={platform.toLowerCase()} className="action paper" target="_blank" rel="noopener noreferrer" href={url}>{platform} <ArrowUpRight size={16}/></a>
       </div>
       <iframe className="aspect-video w-full bg-black" width="800" height="450" style={{height:'auto'}} loading="lazy" src={embed} title={title+' — '+channel} referrerPolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
       <div className="p-5 sm:p-7">

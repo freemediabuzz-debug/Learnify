@@ -1,7 +1,7 @@
 import { workshops } from './buyer-workshops.js';
 import { BlogHeader } from './BlogControls.jsx';
 import { Search, ArrowRight, Library, Images, Rss, RotateCcw, CirclePlay } from 'lucide-react';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { posts, routePath } from './page-content.js';
 import { ArrowUpRight } from 'lucide-react';
 
@@ -11,11 +11,15 @@ export default function Blog({logo, analytics}) {
   const [query,setQuery] = useState('');
   const [category,setCategory] = useState('All');
   const [page,setPage] = useState(1);
+  useEffect(()=>{
+    const tag=new URLSearchParams(window.location.search).get('topic');
+    if(tag && Object.values(posts).some(p=>p.tags?.includes(tag))) setQuery(tag);
+  },[]);
   const pageSize = 6;
   const entries = Object.entries(posts);
   const [feature, story] = entries.find(([,p])=>p.number===34);
   const results = entries.filter(([,p]) => (category === 'All' || (category==='Buyer guides' && p.number) || (category==='Studio series' && p.series) || p.category === category) &&
-    [p.heading,p.description,p.category,p.intro,p.studioNote,...Object.values(p.lesson || {}),...p.sections.flat()].join(' ').toLowerCase().includes(query.trim().toLowerCase()));
+    [p.heading,p.description,p.category,p.intro,...(p.tags||[]),...(p.faq||[]).flat(),p.studioNote,...Object.values(p.lesson || {}),...p.sections.flat()].join(' ').toLowerCase().includes(query.trim().toLowerCase()));
   const pages = Math.ceil(results.length / pageSize);
   return <div className="studio-ui min-h-screen bg-[#f6f5f2] text-[#171717]">
     <a href="#articles" className="sr-only focus:not-sr-only">Skip to articles</a>
@@ -44,7 +48,7 @@ export default function Blog({logo, analytics}) {
             <h2 className="font-heading text-3xl font-extrabold">Explore guides</h2>
             <label className="relative w-full sm:max-w-sm">
               <Search className="absolute left-4 top-4 text-slate-600" size={19}/>
-              <input type="search" aria-label="Search articles" placeholder="Search topics or channels" value={query} onChange={e=>{setPage(1);setQuery(e.target.value)}} className="w-full rounded-xl border border-slate-300 py-3 pl-11 pr-3 placeholder:text-slate-600"/>
+              <input type="search" aria-label="Search articles" placeholder="Search tags, questions or channels" value={query} onChange={e=>{setPage(1);setQuery(e.target.value)}} className="w-full rounded-xl border border-slate-300 py-3 pl-11 pr-3 placeholder:text-slate-600"/>
             </label>
           </div>
           <div className="flex flex-wrap gap-2">{['All','Buyer guides','Studio series',...new Set(entries.map(([,p])=>p.category))].map(c=>

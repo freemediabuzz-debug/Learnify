@@ -1,3 +1,4 @@
+import { topics } from './reading-topics.js';
 import { commissioningGuides } from './commissioning-guides.js';
 import { fieldNotes } from './field-notes.js';
 import { studioGuides } from './studio-guides.js';
@@ -118,6 +119,11 @@ export const posts = {
 };
 pageMetadata['/blog/'] = {title:'YouTube Editing & Production Blog | Learnify', description:'Explore Learnify’s YouTube editing studio, from history and automotive videos to faceless production, voice-over, captions and project pricing.'};
 for (const [slug,post] of Object.entries(posts)) {
+  const topic = topics[slug];
+  if (topic) {
+    post.tags = topic.slice(0,2);
+    if (topic[2]) post.faq ??= [topic.slice(2)];
+  }
   post.lesson ??= fieldNotes[slug];
   pageMetadata[routePath(slug)] = {title:(post.seoTitle || post.heading)+' | Learnify',description:post.description};
 }

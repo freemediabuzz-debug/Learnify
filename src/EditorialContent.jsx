@@ -71,6 +71,9 @@ export function GuidePage({ guide, logo, analytics, buildWhatsAppLink }) {
                 <h1 className="mt-2 font-heading text-3xl font-extrabold tracking-tight sm:text-5xl">{guide.heading}</h1>
                 <p className="mt-5 text-lg leading-relaxed text-slate-200">{guide.intro}</p>
                 <p className="mt-2 text-sm"><a className="inline-flex min-h-11 items-center underline" href="/about/">Learnify production team</a> · <time dateTime={guide.published}>{new Date(guide.published).toLocaleDateString('en-US',{dateStyle:'long',timeZone:'UTC'})}</time></p>
+                <div className="mt-3 flex flex-wrap gap-2" aria-label="Topics">
+                  {guide.tags?.map(tag=><a key={tag} className="rounded-full border border-teal-200/40 px-4 py-2 text-sm font-semibold text-teal-100 hover:bg-white hover:text-teal-950" href={'/blog/?topic='+encodeURIComponent(tag)+'#articles'}>{tag}</a>)}
+                </div>
                 <div className="hero-actions">
                   <a className="action primary" href="#watch"><Play fill="currentColor"/> Watch video</a>
                   <a className="action ghost" href="#estimate"><Calculator/> Get estimate</a>
@@ -83,10 +86,16 @@ export function GuidePage({ guide, logo, analytics, buildWhatsAppLink }) {
           <div className="mx-auto grid max-w-6xl gap-7 px-4 py-8 sm:px-6 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-14 lg:py-12">
             <ChapterMenu guide={guide}/>
             <div className="min-w-0 space-y-10">
+            <details className="rounded-2xl border border-stone-200 bg-white px-5 shadow-sm">
+              <summary className="cursor-pointer py-4 font-bold text-teal-950">Jump to a section · {guide.sections.length} topics</summary>
+              <ol className="divide-y divide-stone-100 pb-3">
+                {guide.sections.map(([title],i)=><li key={title}><a className="flex gap-4 py-3 font-semibold hover:underline" href={'#topic-'+(i+1)}><span className="text-orange-800">{String(i+1).padStart(2,'0')}</span>{title}</a></li>)}
+              </ol>
+            </details>
             <VideoLesson lesson={guide.lesson}/>
             <div id="guide" className="scroll-mt-6 space-y-8 border-t border-stone-300 pt-8">
             {guide.sections.map(([heading, copy],index) => (
-              <section key={heading}>
+              <section key={heading} id={'topic-'+(index+1)} className="max-w-[68ch] scroll-mt-24 [overflow-wrap:anywhere]">
                 <h2 className="font-heading text-2xl font-bold">{heading}</h2>
                 {copy.split('\n\n').map((line,i)=><p key={i} className="mt-3 text-lg leading-8 text-slate-700">{line}</p>)}
                 {index===1 && <p className="mt-4 text-sm font-semibold text-[#894000]">Related guide · <a data-guide-action="context" className="underline underline-offset-4" href={routePath(first)}>{posts[first].heading}</a></p>}
@@ -98,7 +107,7 @@ export function GuidePage({ guide, logo, analytics, buildWhatsAppLink }) {
               <p className="mt-3 leading-relaxed">{guide.studioNote}</p>
               <a data-guide-action="resource" href="/portfolio/" className="action ghost mt-4">Explore the portfolio →</a>
             </section>}
-            {guide.grid && <div className="overflow-x-auto rounded-xl border border-neutral-200">
+            {guide.grid && <div tabIndex={0} role="region" aria-label={guide.caption} className="overflow-x-auto rounded-xl border border-neutral-200">
               <table className="w-full text-left text-sm leading-relaxed">
                 <caption className="p-4 text-left text-lg font-bold">{guide.caption}</caption>
                 <thead className="bg-neutral-900 text-white"><tr>{guide.grid[0].map(h=><th key={h} scope="col" className="p-2 sm:p-4">{h}</th>)}</tr></thead>
@@ -115,10 +124,10 @@ export function GuidePage({ guide, logo, analytics, buildWhatsAppLink }) {
                 <p className="mt-2 leading-7">{body}</p>
               </section>)}
             </details>}
-            {guide.faq && <section className="space-y-3">
+            {guide.faq && <section id="faq" className="scroll-mt-24 space-y-3 rounded-2xl bg-[#e4f3ef] p-4 sm:p-7">
               <h2 className="font-heading text-2xl font-bold">Frequently asked questions</h2>
               {guide.faq.map(([q,a])=><details className="rounded-xl border border-slate-200 bg-white px-5" key={q}>
-                <summary className="cursor-pointer py-4 text-lg font-bold">{q}</summary>
+                <summary className="cursor-pointer py-4 text-lg font-bold marker:text-teal-800">{q}</summary>
                 <p className="pb-5 leading-7 text-slate-700">{a}</p>
               </details>)}
             </section>}
@@ -127,6 +136,10 @@ export function GuidePage({ guide, logo, analytics, buildWhatsAppLink }) {
               <h2 className="font-heading text-xl font-bold">Checklist for your handoff</h2>
               <ul className="mt-3 list-disc space-y-2 pl-5">{guide.template.map(item => <li key={item}>{item}</li>)}</ul>
             </section>
+            {!guide.sources && <section className="rounded-xl border border-stone-200 bg-white p-5">
+              <h2 className="text-xl font-bold">Learnify service references</h2>
+              <p className="mt-2 leading-7">Check <a className="font-semibold underline" href="/pricing/">starting rates and estimates</a> and <a className="font-semibold underline" href="/services/">what each package includes</a>. Confirm any extra deliverables in your project quote.</p>
+            </section>}
             {guide.sources && <section data-sources="true">
               <h2 className="text-xl font-bold">Research and references</h2>
               <ul className="mt-3 space-y-3">{guide.sources.map(([url,label])=><li key={url}><a className="font-semibold text-[#854000] underline underline-offset-4" href={url}>{label} ↗</a></li>)}</ul>
