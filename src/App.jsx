@@ -164,7 +164,7 @@ const SITE_CONFIG = {
   dailyCapacity: 'Up to 3 Projects Per Day',
   turnaroundStandard: 'One-Day Delivery for 10–20 Minute Videos',
   locationShort: 'Narayanganj, Bangladesh',
-  locationFull: 'Kusiyara, Sutarpara, Nobiganj, Narayanganj, Bangladesh',
+  locationFull: 'Kusiyara, Sutarpara, Nobiganj, Bandar, Narayanganj, Bangladesh',
   email: 'contact@learnify.dpdns.org',
   whatsappDisplay: '+8801305007169',
   whatsappNumber: '8801305007169',
@@ -1854,6 +1854,7 @@ const InquiryPage = ({
                       <p className="mt-0.5 text-sm font-bold text-white">
                         {SITE_CONFIG.locationFull}
                       </p>
+                      <OfficeLinks />
                     </div>
                   </div>
                 </div>
@@ -2340,6 +2341,29 @@ const AboutPage = () => {
  * MAIN APPLICATION COMPONENT
  * ============================================================================
  */
+function OfficeLinks() {
+  const links = [
+    ['View on Google Maps', 'https://maps.app.goo.gl/xWhUEXqA8UgYssVF9', 'maps_click'],
+    ['Get Directions', 'https://www.google.com/maps/dir/?api=1&destination=23.6304811,90.5351735', 'directions_click'],
+    ['Call +880 1305-007169', 'tel:+8801305007169', 'office_call_click']
+  ];
+  return <div className="mt-2 text-sm">
+    <p className="text-gray-300">Saturday–Thursday · 10 AM–10 PM (Bangladesh time)<br />Closed Friday</p>
+    <div className="mt-3 flex flex-wrap gap-2">
+      {links.map(([label, href, event]) => <a key={event} href={href}
+        target={href.startsWith('https:') ? '_blank' : undefined} rel="noopener noreferrer"
+        onClick={() => trackEvent(event, { placement: 'office' })}
+        className="inline-flex min-h-[44px] items-center rounded-xl border border-[#FF8500]/50 bg-[#FF8500]/10 px-3 py-2 text-xs font-bold text-white transition-colors hover:bg-[#FF8500] hover:text-black focus-visible:outline focus-visible:outline-[#FF8500]">{label}</a>)}
+    </div>
+    <details className="mt-3">
+      <summary className="cursor-pointer font-semibold text-orange-300">Show office map</summary>
+      <iframe title="Learnify office in Bandar, Narayanganj" loading="lazy" width="100%" height="240"
+        className="mt-2 rounded-xl border-0" referrerPolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=23.6304811,90.5351735&z=18&output=embed" />
+    </details>
+  </div>;
+}
+
 export default function App({ initialPath = typeof window === 'undefined' ? '/' : window.location.pathname } = {}) {
   const serviceSlug = initialPath.replace(/^\/|\/$/g, '');
   const servicePage = Object.hasOwn(servicePages, serviceSlug) ? servicePages[serviceSlug] : null;
@@ -4104,6 +4128,7 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
                       <p className="mt-0.5 text-sm font-bold text-white">
                         {SITE_CONFIG.locationFull}
                       </p>
+                      <OfficeLinks />
                     </div>
                   </div>
                 </div>
