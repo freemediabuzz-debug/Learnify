@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { posts, routePath } from './page-content.js';
 import { ArrowUpRight } from 'lucide-react';
 
-export const minutes = post => Math.max(1, Math.ceil([post.intro, ...post.sections.flat(), ...post.template,post.studioNote,...(post.grid||[]).flat()].join(' ').split(/\s+/).length / 200));
+export const minutes = post => Math.max(1, Math.ceil([post.intro, ...post.sections.flat(), ...post.template,...Object.values(post.lesson || {}),post.studioNote,...(post.grid||[]).flat()].join(' ').split(/\s+/).length / 200));
 
 export default function Blog({logo, analytics}) {
   const [query,setQuery] = useState('');
@@ -12,7 +12,7 @@ export default function Blog({logo, analytics}) {
   const entries = Object.entries(posts);
   const [feature, story] = entries.find(([,p])=>p.series==='13');
   const results = entries.filter(([,p]) => (category === 'All' || (category==='Studio series' && p.series) || p.category === category) &&
-    [p.heading,p.description,p.category,p.intro,p.studioNote,...p.sections.flat()].join(' ').toLowerCase().includes(query.trim().toLowerCase()));
+    [p.heading,p.description,p.category,p.intro,p.studioNote,...Object.values(p.lesson || {}),...p.sections.flat()].join(' ').toLowerCase().includes(query.trim().toLowerCase()));
   const pages = Math.ceil(results.length / pageSize);
   return <div className="min-h-screen bg-[#f6f5f2] text-[#171717]">
     <a href="#articles" className="sr-only focus:not-sr-only">Skip to articles</a>
@@ -29,9 +29,9 @@ export default function Blog({logo, analytics}) {
       <div className="bg-[#082635] text-white">
         <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-10 lg:grid-cols-2 lg:py-16">
           <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-orange-300">Learnify / 20 studio guides</p>
+            <p className="text-xs font-bold uppercase tracking-widest text-orange-300">Learnify / 33 guides with video</p>
             <h1 className="mt-4 font-heading text-4xl font-extrabold tracking-tight sm:text-6xl">Inside the Learnify <span className="text-orange-400">editing studio</span></h1>
-            <p className="mt-4 max-w-xl text-lg text-slate-200">How do you turn a royal archive, a celebrity interview or an engine diagram into a YouTube story? Explore our shot plans, sample edits and checklists for commissioning a video.</p>
+            <p className="mt-4 max-w-xl text-lg text-slate-200">How do you turn a royal archive, a celebrity interview or an engine diagram into a YouTube story? Watch selected videos, explore worked examples and copy a brief for your next production.</p>
             <div className="mt-6 flex flex-wrap items-center gap-5 font-semibold">
               <a href="#articles" className="rounded-xl bg-orange-400 px-4 py-3 text-black">Browse guides ↓</a>
               <a href="/portfolio/" className="underline">Our work</a>
@@ -56,7 +56,7 @@ export default function Blog({logo, analytics}) {
             return <a data-guide-action="article" key={slug} href={routePath(slug)} className="group flex flex-col overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm hover:shadow-lg">
               <img loading="lazy" decoding="async" src={p.image} alt={p.alt} width="1200" height="630" className="w-full"/>
               <div className="flex flex-1 flex-col p-6">
-                <p className="text-xs font-bold uppercase tracking-wider text-[#914200]">{p.series && '#'+p.series+' / '}{p.category} · {minutes(p)} min read</p>
+                <p className="text-xs font-bold uppercase tracking-wider text-[#914200]">{p.series && '#'+p.series+' / '}{p.category} · {minutes(p)} min read · Video</p>
                 <h2 className="my-3 font-heading text-2xl font-bold leading-tight group-hover:underline">{p.heading}</h2>
                 <p className="mb-6 leading-relaxed text-neutral-600">{p.description}</p>
                 <span className="mt-auto flex items-center gap-2 font-semibold">Read guide <ArrowUpRight size={18}/></span>

@@ -1,3 +1,4 @@
+import { fieldNotes } from './field-notes.js';
 import { studioGuides } from './studio-guides.js';
 import { buyerGuides } from './buyer-guides.js';
 import { servicePages } from './service-pages.js';
@@ -115,5 +116,6 @@ export const posts = {
 };
 pageMetadata['/blog/'] = {title:'YouTube Editing & Production Blog | Learnify', description:'Explore Learnify’s YouTube editing studio, from history and automotive videos to faceless production, voice-over, captions and project pricing.'};
 for (const [slug,post] of Object.entries(posts)) {
+  post.lesson = fieldNotes[slug];
   pageMetadata[routePath(slug)] = {title:(post.seoTitle || post.heading)+' | Learnify',description:post.description};
 }

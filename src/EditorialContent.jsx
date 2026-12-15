@@ -1,3 +1,5 @@
+import { Brief, VideoLesson, ChapterMenu } from './VideoLesson.jsx';
+import { minutes } from './Blog.jsx';
 import { paths } from './guide-paths.js';
 import { useState } from 'react';
 import { posts, guides, routePath } from './page-content.js';
@@ -71,35 +73,32 @@ export function GuidePage({ guide, logo, analytics }) {
       </header>
       <main id="main-content">
         <article>
-          {guide.series ? <header className="bg-[#082635] px-5 py-10 text-white lg:py-16">
+          <header className="bg-[#082635] px-5 py-10 text-white lg:py-16">
             <div className="mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-2">
               <div>
-                <a href="/blog/" className="text-sm font-bold uppercase tracking-wider text-orange-300 hover:underline">← Studio series / {guide.series} · {guide.category}</a>
+                <a href="/blog/" className="text-sm font-bold uppercase tracking-wider text-orange-300 hover:underline">← Blog / {guide.category} · {minutes(guide)} min read</a>
                 <h1 className="mt-5 font-heading text-3xl font-extrabold tracking-tight sm:text-5xl">{guide.heading}</h1>
                 <p className="mt-5 text-lg leading-relaxed text-slate-200">{guide.intro}</p>
                 <p className="mt-5 text-sm"><a className="underline" href="/about/">Learnify production team</a> · <time dateTime={guide.published}>{new Date(guide.published).toLocaleDateString('en-US',{dateStyle:'long',timeZone:'UTC'})}</time></p>
-                <a className="mt-6 inline-block rounded-xl bg-orange-400 px-4 py-3 font-bold text-black" href="#estimate">Estimate my edit ↓</a>
+                <a className="mt-6 mr-5 inline-block rounded-xl bg-orange-400 px-4 py-3 font-bold text-black" href="#watch">▶ Watch video</a><a className="mt-5 inline-block font-bold underline underline-offset-4" href="#estimate">Estimate my edit ↓</a>
               </div>
               <img className="w-full rounded-2xl" width="1200" height="630" src={guide.image} alt={guide.alt}/>
             </div>
-          </header> : <header className="bg-[#FFF6EC] px-5 py-12">
-            <div className="mx-auto max-w-3xl">
-              <a href="/blog/" className="mb-4 inline-block font-bold underline">← All guides</a>
-              <h1 className="font-heading text-3xl font-extrabold tracking-tight sm:text-5xl">{guide.heading}</h1>
-              <p className="mt-4 text-lg leading-relaxed text-[#404040]">{guide.intro}</p>
-              <a href="/about/" className="mt-4 inline-block text-sm font-semibold text-[#994500] underline">Learnify production team</a>
-              <p className="mt-2 text-sm">Blog edition published <time dateTime={guide.published}>{new Date(guide.published).toLocaleDateString('en-US',{dateStyle:'long',timeZone:'UTC'})}</time></p>
-              <img className="mt-6 w-full rounded-xl" width="1200" height="630" src={guide.image} alt={guide.alt}/>
-            </div>
-          </header>}
-          <div className="mx-auto max-w-3xl space-y-8 px-5 py-10">
+          </header>
+          <div className="bg-[#faf9f6]">
+          <div className="mx-auto grid max-w-6xl gap-7 px-4 py-8 sm:px-6 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-14 lg:py-12">
+            <ChapterMenu guide={guide}/>
+            <div className="min-w-0 space-y-10">
+            <VideoLesson lesson={guide.lesson}/>
+            <div id="guide" className="scroll-mt-6 space-y-8 border-t border-stone-300 pt-8">
             {guide.sections.map(([heading, copy],index) => (
               <section key={heading}>
-                <h2 className="font-heading text-xl font-bold">{heading}</h2>
-                {copy.split('\n\n').map((line,i)=><p key={i} className="mt-3 leading-relaxed text-[#404040]">{line}</p>)}
+                <h2 className="font-heading text-2xl font-bold">{heading}</h2>
+                {copy.split('\n\n').map((line,i)=><p key={i} className="mt-3 text-lg leading-8 text-slate-700">{line}</p>)}
                 {index===1 && <p className="mt-4 text-sm font-semibold text-[#894000]">Related guide · <a data-guide-action="context" className="underline underline-offset-4" href={routePath(first)}>{posts[first].heading}</a></p>}
               </section>
             ))}
+            </div>
             {guide.studioNote && <section className="rounded-xl border-l-4 border-orange-400 bg-[#082635] p-6 text-white">
               <h2 className="font-heading text-xl font-bold text-orange-300">Working with Learnify</h2>
               <p className="mt-3 leading-relaxed">{guide.studioNote}</p>
@@ -112,7 +111,8 @@ export function GuidePage({ guide, logo, analytics }) {
                 <tbody>{guide.grid.slice(1).map(row=><tr key={row[0]} className="even:bg-orange-50">{row.map((value,i)=><td className="p-2 sm:p-4" key={i}>{value}</td>)}</tr>)}</tbody>
               </table>
             </div>}
-            <section className="rounded-xl border border-orange-200 bg-[#FFF6EC] p-5">
+            <Brief text={guide.lesson.brief}/>
+            <section id="checklist" className="scroll-mt-6 rounded-xl border border-orange-200 bg-[#FFF6EC] p-5">
               <h2 className="font-heading text-xl font-bold">Checklist for your handoff</h2>
               <ul className="mt-3 list-disc space-y-2 pl-5">{guide.template.map(item => <li key={item}>{item}</li>)}</ul>
             </section>
@@ -137,6 +137,7 @@ export function GuidePage({ guide, logo, analytics }) {
             <h2 className="text-xl font-bold">Continue reading</h2>
             <div data-guide-action="related"><EditorialLinks links={[second, ...Object.keys(posts).filter(k=>k!==slug && k!==first && k!==second && posts[k].category===guide.category)].slice(0,2).map(k=>[routePath(k),posts[k].heading])} /></div>
           </div>
+          </div></div>
         </article>
       </main>
       <footer className="bg-[#121212] px-5 py-6 text-sm text-[#D4D4D4]">

@@ -79,7 +79,8 @@ for (const [path, metadata] of pages) {
   if (post) {
     pageSchema.itemListElement.splice(1,0,{'@type':'ListItem',position:2,name:'Blog',item:base+'/blog/'});
     pageSchema.itemListElement[2].position = 3;
-    graph['@graph'].push({'@type':'BlogPosting',url,headline:post.heading,description:post.description,
+    if (!/^[a-zA-Z0-9_-]{11}$/.test(post.lesson?.id || '') || !post.lesson.brief || !post.lesson.scene) throw Error('Missing video or brief '+url);
+    graph['@graph'].push({'@type':'BlogPosting',mentions:{'@type':'CreativeWork',name:post.lesson.title,url:'https://www.youtube.com/watch?v='+post.lesson.id},url,headline:post.heading,description:post.description,
       mainEntityOfPage:url,author:{'@type':'Organization',name:'Learnify',url:base+'/about/'},
       ...(post.sources ? {citation:post.sources.map(([url])=>url)} : {}),image:base+post.image,datePublished:post.published,isPartOf:{'@id':base+'/blog/#blog'}});
   }
