@@ -2669,7 +2669,23 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
       const response = await fetch('https://formspree.io/f/xoeweaoj', {
         method:'POST',
         headers:{Accept:'application/json','Content-Type':'application/json'},
-        body:JSON.stringify({...formData, email:formData.email.trim(), subject:'Learnify — New Quote Request', message:buildFormattedInquiryMessage()})
+        // Keep the visitor's own message separate from the estimate and contact fields.
+        body: JSON.stringify({
+          subject: 'Learnify — New Quote Request',
+          name: formData.fullName.trim(),
+          email: formData.email.trim(),
+          message: formData.projectDescription.trim(),
+          channelName: formData.channelName.trim(),
+          ...(formData.channelUrl.trim() && { channelUrl: formData.channelUrl.trim() }),
+          servicePackage: formData.servicePackage,
+          duration: formData.duration,
+          numberOfVideos: formData.numberOfVideos,
+          estimatedBudget: formatCurrency(
+            (formData.servicePackage === 'Complete Video Production' ? 2 : 1)
+              * Number(formData.duration) * Number(formData.numberOfVideos)
+          ) + ' USD',
+          preferredDeliveryDate: formData.preferredDeliveryDate || 'Flexible'
+        })
       });
       const result = await response.json();
       if (!response.ok || result.ok === false || result.errors?.length) throw new Error('Submission failed');
