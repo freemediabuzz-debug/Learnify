@@ -1,5 +1,5 @@
 import {useState,useRef} from 'react';
-import {Menu,X,ArrowRight,Scissors,Clapperboard,Calculator} from 'lucide-react';
+import {Menu,X,ArrowRight,Scissors,Clapperboard,Calculator,MessageCircle} from 'lucide-react';
 import './blog.css';
 
 export function BlogHeader({logo}) {
@@ -21,11 +21,11 @@ export function BlogHeader({logo}) {
   </header>
 }
 
-export function Estimate({plan,slug}) {
+export function Estimate({plan,guideUrl,buildWhatsAppLink}) {
   const [duration,setDuration]=useState(String(plan?.minutes||20));
   const [count,setCount]=useState(String(plan?.videos||1));
   const valid=Number(duration)>=0.5 && Number(duration)<=600 && Number.isInteger(duration*2) && Number(count)>=1 && Number(count)<=100 && Number.isInteger(+count);
-  const quote=service=>'/contact/?'+new URLSearchParams({service,minutes:duration,videos:count,guide:slug.split('/').pop()})+'#quote-request';
+  const totalMinutes=Number(duration)*Number(count);
   return <aside id="estimate" className="studio-banner scroll-mt-6 rounded-3xl p-5 text-white sm:p-8">
     <p className="mb-3 flex items-center gap-2 text-sm font-bold text-orange-300"><Calculator size={19}/> Project estimate · USD</p>
     <h2 className="font-heading text-2xl font-bold">{plan?.note || 'Plan your next video.'}</h2>
@@ -37,14 +37,29 @@ export function Estimate({plan,slug}) {
       {!valid ? <p className="col-span-full text-orange-200">Enter 0.5–600 minutes in half-minute steps and 1–100 whole videos.</p> :
         (plan?.service==='production'?['production','editing']:['editing','production']).map((service,i)=>{
           const edit=service==='editing';
-          return <a key={service} href={quote(service)} data-guide-action={'quote_'+service} className={'package '+(i?'ghost':'primary')}>
+          const rate=edit?1:2;
+          const total=totalMinutes*rate;
+          const price='$'+(Number.isInteger(total)?total:total.toFixed(2));
+          const message=[
+            "Hi Learnify! I'd like a quote for "+(edit?'Professional Video Editing':'Complete Video Production')+'.',
+            '',
+            'Videos: '+Number(count),
+            'Minutes per video: '+Number(duration),
+            'Total finished minutes: '+totalMinutes,
+            'Starting rate: $'+rate+' per finished minute',
+            'Estimated total: from '+price+' USD',
+            '',
+            'Guide: '+guideUrl,
+            'Could you confirm the final price and delivery time?'
+          ].join('\n');
+          return <a key={service} href={buildWhatsAppLink(message)} target="_blank" rel="noopener noreferrer"  data-guide-action={'quote_'+service} className={'package '+(i?'ghost':'primary')}>
             <span className="flex items-center gap-2 font-bold">{edit?<Scissors size={20}/>:<Clapperboard size={20}/>}{edit?'Editing':'Full production'}</span>
             <span className="my-2 text-sm">{edit?'I have a script and voice-over':'I have a topic'}</span>
-            <span className="mb-5 text-sm">From <strong className="text-3xl">${duration*count*(edit?1:2)}</strong></span>
-            <span className="mt-auto flex items-center justify-between gap-2 border-t border-current/30 pt-3 text-sm font-bold">Request {edit?'editing':'production'} quote <ArrowRight size={18}/></span>
+            <span className="mb-5 text-sm">From <strong className="text-3xl">{price}</strong></span>
+            <span className="mt-auto flex items-center justify-between gap-2 border-t border-current/30 pt-3 text-sm font-bold"><MessageCircle size={19}/> Get quote on WhatsApp <ArrowRight size={18}/></span>
           </a>
         })}
     </div>
-    <p className="mt-5 text-sm leading-6 text-slate-200">Your selection carries over to the quote form. We confirm pricing for extra versions, custom graphics and archive licensing before work begins.</p>
+    <p className="mt-5 text-sm leading-6 text-slate-200">WhatsApp opens with your estimate ready to review. Tap Send to request a quote. We confirm pricing for extra versions, custom graphics and archive licensing before work begins.</p>
   </aside>
 }

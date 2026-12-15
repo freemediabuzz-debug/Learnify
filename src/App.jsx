@@ -2380,6 +2380,9 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
         const share=e.target.closest?.('[data-guide-share]')?.dataset.guideShare;
         const action=e.target.closest?.('[data-guide-action]')?.dataset.guideAction;
         if (share) trackEvent('blog_share_click',{source,method:share});
+        if (action?.startsWith('quote_') && href.startsWith(SITE_CONFIG.whatsappBaseUrl+'?')) {
+          trackEvent('blog_quote_click',{guide_id:serviceSlug.split('/').pop(),package_choice:action.slice(6),method:'whatsapp'});
+        }
         if (href.startsWith('/')) {
           const destination=href.split(/[?#]/)[0];
           trackEvent('blog_link_click',{source,destination,link_type:action || 'navigation'});
@@ -2663,7 +2666,7 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
     return <Blog logo={<LearnifyLogo variant="light" className="h-7 w-auto" />} analytics={<AnalyticsPreferences />} />;
   }
   if (guide) {
-    return <GuidePage guide={guide} logo={<LearnifyLogo variant="light" className="h-7 w-auto" />} analytics={<AnalyticsPreferences />} />;
+    return <GuidePage buildWhatsAppLink={buildWhatsAppLink} guide={guide} logo={<LearnifyLogo variant="light" className="h-7 w-auto" />} analytics={<AnalyticsPreferences />} />;
   }
   if (servicePage) {
     return <ServiceLandingPage page={servicePage} logo={<LearnifyLogo variant="light" className="h-7 w-auto" />} analytics={<AnalyticsPreferences />} />;

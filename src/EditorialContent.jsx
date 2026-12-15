@@ -53,7 +53,7 @@ function ShareGuide({guide}) {
   </div>;
 }
 
-export function GuidePage({ guide, logo, analytics }) {
+export function GuidePage({ guide, logo, analytics, buildWhatsAppLink }) {
   const slug = Object.keys(posts).find(key=>posts[key]===guide);
   const plan = paths[slug];
   const [first, second] = plan?.next || Object.keys(posts).filter(k=>k!==slug).slice(0,2);
@@ -114,7 +114,7 @@ export function GuidePage({ guide, logo, analytics }) {
               <ul className="mt-3 space-y-3">{guide.sources.map(([url,label])=><li key={url}><a className="font-semibold text-[#854000] underline underline-offset-4" href={url}>{label} ↗</a></li>)}</ul>
             </section>}
             <div data-guide-action="resource"><EditorialLinks links={guide.links.filter(([url])=>!guide.grid || (!url.startsWith('/contact/') && url!==routePath(first)))} /></div>
-            <Estimate plan={plan} slug={slug}/>
+            <Estimate plan={plan} guideUrl={'https://learnify.dpdns.org'+routePath(slug)} buildWhatsAppLink={buildWhatsAppLink}/>
             <ShareGuide guide={guide} />
             <section data-guide-action="related">
               <div className="flex flex-wrap items-center justify-between gap-2">
