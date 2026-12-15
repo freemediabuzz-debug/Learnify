@@ -2383,7 +2383,21 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
         if (href.startsWith('/')) {
           const destination=href.split(/[?#]/)[0];
           trackEvent('blog_link_click',{source,destination,link_type:action || 'navigation'});
-          if (action?.startsWith('quote_')) trackEvent('blog_quote_click',{guide_id:serviceSlug.split('/').pop(),package_choice:action.slice(6)});
+          if (action?.startsWith('quote_')) {
+            const params = {guide_id:serviceSlug.split('/').pop(),package_choice:action.slice(6)};
+            // Give same-tab clicks a short delivery window. Never hold modified clicks or an opt-out.
+            if (!e.defaultPrevented && e.button===0 && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey &&
+                typeof window.gtag==='function' && localStorage.getItem('learnify_analytics')!=='no' &&
+                href.startsWith('/contact/?')) {
+              e.preventDefault();
+              let finished=false;
+              const go=()=>{ if (!finished) { finished=true; window.location.assign(href); } };
+              window.setTimeout(go,300);
+              trackEvent('blog_quote_click',{...params,event_callback:go,event_timeout:250});
+            } else {
+              trackEvent('blog_quote_click',params);
+            }
+          }
         }
       }
       if (href.startsWith('https://wa.me/')) trackEvent('contact_click',{method:'whatsapp',source:window.location.pathname});
