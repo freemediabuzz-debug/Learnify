@@ -584,8 +584,8 @@ export const studioGuides = {
         "US EPA · Vehicle testing"
       ],
       [
-        "https://www.fueleconomy.gov/feg/label/learn-more-gasoline-label.shtml",
-        "FuelEconomy.gov · Reading a fuel label"
+        "https://www.epa.gov/fueleconomy/text-version-gasoline-label",
+        "US EPA · Reading a gasoline vehicle label"
       ]
     ],
     "series": "08",
@@ -603,7 +603,7 @@ export const studioGuides = {
     "sections": [
       [
         "Start with distance held constant",
-        "For an illustrative 1,000-mile journey, divide the distance by each vehicle’s US miles per gallon. At 10 mpg the trip uses 100 gallons. At 15 mpg it takes about 66.7. That first improvement saves about 33.3 gallons. FuelEconomy.gov uses this type of comparison to explain why equal mpg changes can be misleading."
+        "For an illustrative 1,000-mile journey, divide the distance by each vehicle’s US miles per gallon. At 10 mpg the trip uses 100 gallons. At 15 mpg it takes about 66.7. That first improvement saves about 33.3 gallons. The US EPA uses this type of comparison to explain why equal mpg changes can be misleading."
       ],
       [
         "Animate the second answer",
@@ -654,8 +654,8 @@ export const studioGuides = {
     ],
     "sources": [
       [
-        "https://www.fueleconomy.gov/feg/label/learn-more-gasoline-label.shtml",
-        "FuelEconomy.gov · Reading a fuel label"
+        "https://www.epa.gov/fueleconomy/text-version-gasoline-label",
+        "US EPA · Reading a gasoline vehicle label"
       ],
       [
         "https://www.epa.gov/greenvehicles/fuel-economy-and-ev-range-testing",
@@ -1273,7 +1273,7 @@ export const studioGuides = {
       ],
       [
         "Keep the comparison stable",
-        "For a bar chart, we would keep a common zero baseline, show the time window and reveal each value when it is spoken. If the scene switches from totals to percentages, change the heading and give viewers a moment to reset. In a fuel comparison the same issue appears when switching from miles per gallon to gallons used over a fixed distance. FuelEconomy.gov illustrates the difference."
+        "For a bar chart, we would keep a common zero baseline, show the time window and reveal each value when it is spoken. If the scene switches from totals to percentages, change the heading and give viewers a moment to reset. In a fuel comparison the same issue appears when switching from miles per gallon to gallons used over a fixed distance. The US EPA illustrates the difference."
       ],
       [
         "Approve one still before motion",
@@ -1320,8 +1320,8 @@ export const studioGuides = {
     ],
     "sources": [
       [
-        "https://www.fueleconomy.gov/feg/label/learn-more-gasoline-label.shtml",
-        "FuelEconomy.gov · Reading a fuel label"
+        "https://www.epa.gov/fueleconomy/text-version-gasoline-label",
+        "US EPA · Reading a gasoline vehicle label"
       ],
       [
         "https://pubs.usgs.gov/fs/2002/0015/report.pdf#page=1",
