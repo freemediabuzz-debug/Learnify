@@ -1,4 +1,204 @@
 export const paths = {
+  "blog/affordable-youtube-video-editing": {
+    "minutes": 12,
+    "videos": 1,
+    "next": [
+      "blog/monthly-editing-subscription-vs-per-video",
+      "blog/20-minute-youtube-video-editing-cost"
+    ],
+    "service": "editing",
+    "note": "Estimate your project"
+  },
+  "blog/monthly-editing-subscription-vs-per-video": {
+    "minutes": 15,
+    "videos": 6,
+    "next": [
+      "blog/affordable-youtube-video-editing",
+      "blog/monthly-youtube-editing-budget"
+    ],
+    "service": "editing",
+    "note": "Estimate your project"
+  },
+  "blog/long-term-youtube-editing-partner": {
+    "minutes": 16,
+    "videos": 3,
+    "next": [
+      "blog/scale-youtube-without-in-house-editors",
+      "blog/test-youtube-video-editor"
+    ],
+    "service": "editing",
+    "note": "Estimate your project"
+  },
+  "blog/white-label-video-editing": {
+    "minutes": 10,
+    "videos": 2,
+    "next": [
+      "blog/long-term-youtube-editing-partner",
+      "blog/freelancer-vs-editing-agency"
+    ],
+    "service": "editing",
+    "note": "Estimate your project"
+  },
+  "blog/scale-youtube-without-in-house-editors": {
+    "minutes": 15,
+    "videos": 8,
+    "next": [
+      "blog/multiple-youtube-channels-one-team",
+      "blog/outsource-youtube-editing-style"
+    ],
+    "service": "editing",
+    "note": "Estimate your project"
+  },
+  "blog/faceless-youtube-production-team": {
+    "minutes": 12,
+    "videos": 3,
+    "next": [
+      "blog/youtube-automation-services",
+      "blog/faceless-youtube-production-cost"
+    ],
+    "service": "production",
+    "note": "Estimate your project"
+  },
+  "blog/youtube-automation-services": {
+    "minutes": 15,
+    "videos": 1,
+    "next": [
+      "blog/original-faceless-youtube-videos",
+      "blog/editing-vs-complete-production"
+    ],
+    "service": "production",
+    "note": "Estimate your project"
+  },
+  "blog/bulk-youtube-video-production": {
+    "minutes": 10,
+    "videos": 30,
+    "next": [
+      "blog/multiple-youtube-channels-one-team",
+      "blog/monthly-youtube-editing-budget"
+    ],
+    "service": "production",
+    "note": "Estimate your project"
+  },
+  "blog/original-faceless-youtube-videos": {
+    "minutes": 14,
+    "videos": 1,
+    "next": [
+      "blog/youtube-automation-services",
+      "blog/stock-footage-youtube-documentaries"
+    ],
+    "service": "production",
+    "note": "Estimate your project"
+  },
+  "blog/multiple-youtube-channels-one-team": {
+    "minutes": 15,
+    "videos": 6,
+    "next": [
+      "blog/bulk-youtube-video-production",
+      "blog/outsource-youtube-editing-style"
+    ],
+    "service": "editing",
+    "note": "Estimate your project"
+  },
+  "blog/business-documentary-video-editing": {
+    "minutes": 20,
+    "videos": 1,
+    "next": [
+      "blog/technology-video-editing",
+      "blog/youtube-motion-graphics-data"
+    ],
+    "service": "editing",
+    "note": "Estimate your project"
+  },
+  "blog/technology-video-editing": {
+    "minutes": 14,
+    "videos": 1,
+    "next": [
+      "blog/business-documentary-video-editing",
+      "blog/electric-car-youtube-video-editing"
+    ],
+    "service": "editing",
+    "note": "Estimate your project"
+  },
+  "blog/old-hollywood-documentary-editing": {
+    "minutes": 22,
+    "videos": 1,
+    "next": [
+      "blog/luxury-celebrity-net-worth-video-editing",
+      "blog/archive-photo-documentary-editing"
+    ],
+    "service": "editing",
+    "note": "Estimate your project"
+  },
+  "blog/luxury-celebrity-net-worth-video-editing": {
+    "minutes": 12,
+    "videos": 1,
+    "next": [
+      "blog/old-hollywood-documentary-editing",
+      "blog/celebrity-biography-video-editing"
+    ],
+    "service": "editing",
+    "note": "Estimate your project"
+  },
+  "blog/top-10-listicle-video-editing": {
+    "minutes": 12,
+    "videos": 1,
+    "next": [
+      "blog/pattern-interrupts-video-editing",
+      "blog/youtube-caption-editing"
+    ],
+    "service": "editing",
+    "note": "Estimate your project"
+  },
+  "blog/audience-retention-video-editing": {
+    "minutes": 16,
+    "videos": 1,
+    "next": [
+      "blog/youtube-watch-time-editing",
+      "blog/youtube-documentary-intro-editing"
+    ],
+    "service": "editing",
+    "note": "Estimate your project"
+  },
+  "blog/youtube-editing-mistakes": {
+    "minutes": 15,
+    "videos": 1,
+    "next": [
+      "blog/audience-retention-video-editing",
+      "blog/first-cut-feedback"
+    ],
+    "service": "editing",
+    "note": "Estimate your project"
+  },
+  "blog/30-minute-documentary-editing": {
+    "minutes": 30,
+    "videos": 1,
+    "next": [
+      "blog/pattern-interrupts-video-editing",
+      "blog/hire-youtube-documentary-editor"
+    ],
+    "service": "editing",
+    "note": "Estimate your project"
+  },
+  "blog/pattern-interrupts-video-editing": {
+    "minutes": 12,
+    "videos": 1,
+    "next": [
+      "blog/youtube-editing-mistakes",
+      "blog/documentary-sound-design"
+    ],
+    "service": "editing",
+    "note": "Estimate your project"
+  },
+  "blog/youtube-watch-time-editing": {
+    "minutes": 18,
+    "videos": 1,
+    "next": [
+      "blog/audience-retention-video-editing",
+      "blog/youtube-documentary-intro-editing"
+    ],
+    "service": "editing",
+    "note": "Estimate your project"
+  },
   "blog/royal-history-video-editing": {
     "next": [
       "blog/royal-news-timeline-editing",
@@ -336,31 +536,41 @@ export const reading = {
     "blog/youtube-editing-turnaround",
     "blog/first-cut-feedback",
     "blog/youtube-documentary-intro-editing",
-    "blog/youtube-caption-editing"
+    "blog/youtube-caption-editing",
+    "blog/affordable-youtube-video-editing",
+    "blog/audience-retention-video-editing"
   ],
   "documentary-video-editing": [
     "blog/hire-youtube-documentary-editor",
     "blog/documentary-editing-cost-factors",
     "blog/royal-history-video-editing",
     "blog/music-documentary-editing",
-    "blog/archaeology-documentary-editing"
+    "blog/archaeology-documentary-editing",
+    "blog/business-documentary-video-editing",
+    "blog/30-minute-documentary-editing"
   ],
   "faceless-youtube-production": [
     "blog/faceless-youtube-production-cost",
     "blog/outsource-youtube-editing-style",
     "blog/faceless-youtube-storyboard",
-    "blog/stock-footage-youtube-documentaries"
+    "blog/stock-footage-youtube-documentaries",
+    "blog/faceless-youtube-production-team",
+    "blog/original-faceless-youtube-videos"
   ],
   "complete-video-production": [
     "blog/editing-vs-complete-production",
     "blog/20-minute-youtube-video-editing-cost",
     "blog/ai-voice-over-youtube-production",
-    "blog/youtube-motion-graphics-data"
+    "blog/youtube-motion-graphics-data",
+    "blog/youtube-automation-services",
+    "blog/bulk-youtube-video-production"
   ],
   "video-editing-outsourcing": [
     "blog/monthly-youtube-editing-budget",
     "blog/freelancer-vs-editing-agency",
     "blog/mystery-documentary-video-editing",
-    "blog/long-form-video-social-cutdowns"
+    "blog/long-form-video-social-cutdowns",
+    "blog/long-term-youtube-editing-partner",
+    "blog/white-label-video-editing"
   ]
 };

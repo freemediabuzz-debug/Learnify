@@ -1,10 +1,11 @@
+import { workshops } from './buyer-workshops.js';
 import { BlogHeader } from './BlogControls.jsx';
 import { Search, ArrowRight, Library, Images, Rss, RotateCcw, CirclePlay } from 'lucide-react';
 import React, { useState } from 'react';
 import { posts, routePath } from './page-content.js';
 import { ArrowUpRight } from 'lucide-react';
 
-export const minutes = post => Math.max(1, Math.ceil([post.intro, ...post.sections.flat(), ...post.template,...Object.values(post.lesson || {}),post.studioNote,...(post.grid||[]).flat()].join(' ').split(/\s+/).length / 200));
+export const minutes = post => Math.max(1, Math.ceil([post.intro, ...post.sections.flat(), ...post.template,...(post.faq||[]).flat(),...(post.worksheet?workshops[post.worksheet].steps.flat():[]),...Object.values(post.lesson || {}),post.studioNote,...(post.grid||[]).flat()].join(' ').split(/\s+/).length / 200));
 
 export default function Blog({logo, analytics}) {
   const [query,setQuery] = useState('');
@@ -12,8 +13,8 @@ export default function Blog({logo, analytics}) {
   const [page,setPage] = useState(1);
   const pageSize = 6;
   const entries = Object.entries(posts);
-  const [feature, story] = entries.find(([,p])=>p.series==='13');
-  const results = entries.filter(([,p]) => (category === 'All' || (category==='Studio series' && p.series) || p.category === category) &&
+  const [feature, story] = entries.find(([,p])=>p.number===34);
+  const results = entries.filter(([,p]) => (category === 'All' || (category==='Buyer guides' && p.number) || (category==='Studio series' && p.series) || p.category === category) &&
     [p.heading,p.description,p.category,p.intro,p.studioNote,...Object.values(p.lesson || {}),...p.sections.flat()].join(' ').toLowerCase().includes(query.trim().toLowerCase()));
   const pages = Math.ceil(results.length / pageSize);
   return <div className="studio-ui min-h-screen bg-[#f6f5f2] text-[#171717]">
@@ -46,7 +47,7 @@ export default function Blog({logo, analytics}) {
               <input type="search" aria-label="Search articles" placeholder="Search topics or channels" value={query} onChange={e=>{setPage(1);setQuery(e.target.value)}} className="w-full rounded-xl border border-slate-300 py-3 pl-11 pr-3 placeholder:text-slate-600"/>
             </label>
           </div>
-          <div className="flex flex-wrap gap-2">{['All','Studio series',...new Set(entries.map(([,p])=>p.category))].map(c=>
+          <div className="flex flex-wrap gap-2">{['All','Buyer guides','Studio series',...new Set(entries.map(([,p])=>p.category))].map(c=>
             <button key={c} aria-pressed={category===c} onClick={()=>{setPage(1);setCategory(c)}} className="rounded-full border border-neutral-300 bg-white px-4 py-3 text-sm font-semibold aria-pressed:border-black aria-pressed:bg-black aria-pressed:text-white">{c}</button>)}</div>
         </div>
         <div className="flex items-center justify-between gap-3"><p role="status" className="my-5 text-sm text-neutral-600">{results.length ? results.length + (results.length===1?' guide':' guides') : 'No matches. Try another keyword or category.'}</p>
@@ -57,7 +58,7 @@ export default function Blog({logo, analytics}) {
             return <a data-guide-action="article" key={slug} href={routePath(slug)} className="story-card group flex flex-col overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm hover:shadow-lg">
               <div className="relative overflow-hidden"><img loading="lazy" decoding="async" src={p.image} alt={p.alt} width="1200" height="630" className="w-full"/><span className="absolute bottom-3 left-3 flex items-center gap-1 rounded-full bg-[#062236]/95 px-3 py-1.5 text-xs font-bold text-white"><CirclePlay size={16}/> {p.lesson.channel}</span></div>
               <div className="flex flex-1 flex-col p-6">
-                <p className="text-xs font-bold uppercase tracking-wider text-[#914200]">{p.series && '#'+p.series+' / '}{p.category} · {minutes(p)} min read · Video</p>
+                <p className="text-xs font-bold uppercase tracking-wider text-[#914200]">{(p.series || p.number) && '#'+(p.series || p.number)+' / '}{p.category} · {minutes(p)} min read · Video</p>
                 <h2 className="my-3 font-heading text-2xl font-bold leading-tight group-hover:underline">{p.heading}</h2>
                 <p className="mb-6 leading-relaxed text-neutral-600">{p.description}</p>
                 <span className="action read-link ink mt-auto self-start">Read guide <ArrowUpRight size={18}/></span>

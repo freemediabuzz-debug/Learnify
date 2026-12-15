@@ -1,3 +1,4 @@
+import { workshops } from './buyer-workshops.js';
 import { BlogHeader,Estimate } from './BlogControls.jsx';
 import { ArrowRight,Play,Calculator,Facebook,Linkedin,MessageCircle,Link2,Check,ArrowUp } from 'lucide-react';
 import { Brief, VideoLesson, ChapterMenu } from './VideoLesson.jsx';
@@ -104,6 +105,23 @@ export function GuidePage({ guide, logo, analytics, buildWhatsAppLink }) {
                 <tbody>{guide.grid.slice(1).map(row=><tr key={row[0]} className="even:bg-orange-50">{row.map((value,i)=><td className="p-2 sm:p-4" key={i}>{value}</td>)}</tr>)}</tbody>
               </table>
             </div>}
+            {guide.worksheet && <details className="rounded-2xl border border-teal-700/30 bg-[#e4f3ef] px-5 py-4 sm:p-7">
+              <summary className="cursor-pointer text-lg font-bold text-[#0d443d]">
+                <span className="text-sm font-semibold uppercase tracking-wider">Practical exercise</span>
+                <span className="mt-2 block text-2xl">{workshops[guide.worksheet].title}</span>
+              </summary>
+              {workshops[guide.worksheet].steps.map(([h,body],i)=><section className="mt-6" key={h}>
+                <h3 className="text-lg font-bold">{h}</h3>
+                <p className="mt-2 leading-7">{body}</p>
+              </section>)}
+            </details>}
+            {guide.faq && <section className="space-y-3">
+              <h2 className="font-heading text-2xl font-bold">Frequently asked questions</h2>
+              {guide.faq.map(([q,a])=><details className="rounded-xl border border-slate-200 bg-white px-5" key={q}>
+                <summary className="cursor-pointer py-4 text-lg font-bold">{q}</summary>
+                <p className="pb-5 leading-7 text-slate-700">{a}</p>
+              </details>)}
+            </section>}
             <Brief text={guide.lesson.brief}/>
             <section id="checklist" className="scroll-mt-6 rounded-xl border border-orange-200 bg-[#FFF6EC] p-5">
               <h2 className="font-heading text-xl font-bold">Checklist for your handoff</h2>
