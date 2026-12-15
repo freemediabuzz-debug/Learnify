@@ -1401,7 +1401,7 @@ const PortfolioPage = () => {
               <a className="font-bold text-[#994500] underline underline-offset-4" href="https://www.youtube.com/watch?v=sTq0ylHy6jQ">Beyond Discovery · Automotive documentary</a>
               <p>Previous client work. See how narration, pacing and automotive footage introduce a technical topic.</p>
               <EditorialLinks links={[
-                ['/documentary-video-editing/', 'Documentary editing'],
+                ['/blog/youtube-watch-time-editing/', 'Editing for YouTube Watch Time'],
                 [portfolioQuotePath(PORTFOLIO_PROJECTS.find(project => project.url === 'https://www.youtube.com/watch?v=sTq0ylHy6jQ')), 'Request a quote using this sample']
               ]} />
             </li>
@@ -1409,7 +1409,7 @@ const PortfolioPage = () => {
               <a className="font-bold text-[#994500] underline underline-offset-4" href="https://www.youtube.com/watch?v=xKUCyTu4za8">Vintage Discovery · Faceless royal storytelling</a>
               <p>See how narration, images and music carry the story across scenes.</p>
               <EditorialLinks links={[
-                ['/youtube-video-editing/', 'YouTube editing'],
+                ['/blog/royal-news-timeline-editing/', 'Royal News Timeline Editing'],
                 [portfolioQuotePath(PORTFOLIO_PROJECTS.find(project => project.url === 'https://www.youtube.com/watch?v=xKUCyTu4za8')), 'Request a quote using this sample']
               ]} />
             </li>
@@ -1417,7 +1417,7 @@ const PortfolioPage = () => {
               <a className="font-bold text-[#994500] underline underline-offset-4" href="https://www.youtube.com/watch?v=kXxUOTy2jFo">Vintage Expose · Episodic entertainment editing</a>
               <p>Watch an episode from the channel showcase for an example of organising several stories into one video.</p>
               <EditorialLinks links={[
-                ['/video-editing-outsourcing/', 'Recurring YouTube editing'],
+                ['/blog/celebrity-biography-video-editing/', 'Celebrity Biography Video Editing'],
                 [portfolioQuotePath(PORTFOLIO_PROJECTS.find(project => project.url === 'https://www.youtube.com/watch?v=kXxUOTy2jFo')), 'Request a quote using this sample']
               ]} />
             </li>
