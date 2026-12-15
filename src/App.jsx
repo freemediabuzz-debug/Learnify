@@ -1021,6 +1021,29 @@ const PricingPage = () => {
   const safeMinutes = validDuration ? minutes : 0;
   const safeVideos = validQuantity ? videos : 0;
   const total = rate * safeMinutes * safeVideos;
+  const openPricingWhatsApp = () => {
+    if (!validDuration || !validQuantity) return;
+    // Build free-text notes only on click, outside link tracking and page markup.
+    const message = [
+      'Hi Learnify! I would like a quote for this project.',
+      '',
+      'Service: ' + service,
+      'Number of videos: ' + videos,
+      'Minutes per video: ' + minutes,
+      'Total finished minutes: ' + Number((minutes * videos).toFixed(8)),
+      'Rate per finished minute: ' + formatCurrency(rate) + ' USD',
+      'Price per video: ' + formatCurrency(minutes * rate) + ' USD',
+      'Estimated base price: ' + formatCurrency(total) + ' USD',
+      ...(requirements.trim() ? ['', 'Project requirements:', requirements.trim()] : []),
+      '',
+      'Please confirm the final price and delivery time.'
+    ].join('\n');
+    window.open(buildWhatsAppLink(message), '_blank', 'noopener,noreferrer');
+    trackEvent('calculator_quote_request', {
+      service_package: service, value: total, currency: 'USD', number_of_videos: videos, method: 'whatsapp'
+    });
+    trackEvent('contact_click', { method: 'whatsapp', source: window.location.pathname });
+  };
   const navItems = [
     ['Home', '/'], ['About', '/about/'], ['Services', '/services/'],
     ['Portfolio', '/portfolio/'], ['Pricing', '/pricing/'],
@@ -1096,7 +1119,15 @@ const PricingPage = () => {
                   <div className="grid gap-4 sm:grid-cols-2"><label className="text-xs font-semibold uppercase tracking-wider text-[#D4D4D4]">2. Video Duration (Minutes)<input type="number" min="0.5" max="600" step="0.5" value={duration} onChange={e => setDuration(e.target.value)} className="mt-2 min-h-[46px] w-full rounded-xl border border-[#333] bg-[#1E1E1E] px-4 py-2.5 text-sm text-white" />{!validDuration && <span className="mt-1 block text-amber-400">Enter 0.5–600 minutes.</span>}</label><label className="text-xs font-semibold uppercase tracking-wider text-[#D4D4D4]">3. Number of Videos<input type="number" min="1" max="100" step="1" value={quantity} onChange={e => setQuantity(e.target.value)} className="mt-2 min-h-[46px] w-full rounded-xl border border-[#333] bg-[#1E1E1E] px-4 py-2.5 text-sm text-white" />{!validQuantity && <span className="mt-1 block text-amber-400">Enter a whole number from 1–100.</span>}</label></div>
                   <label className="block text-xs font-semibold uppercase tracking-wider text-[#D4D4D4]">4. Optional Project Requirements<textarea rows="2" maxLength={QUOTE_LIMITS.projectDescription} value={requirements} onChange={e => setRequirements(e.target.value)} placeholder="e.g., Documentary pacing, style references, or target schedule..." className="mt-2 w-full rounded-xl border border-[#333] bg-[#1E1E1E] px-4 py-2.5 text-sm text-white placeholder-[#737373]" /></label>
                   <div aria-live="polite" className="rounded-2xl border border-[#FF8500]/40 bg-[#121212] p-4 sm:p-5"><div className="flex justify-between gap-3 text-xs text-[#A3A3A3]"><span>Selected Package</span><strong className="text-right text-white">{service}</strong></div><div className="mt-2 flex justify-between text-xs text-[#A3A3A3]"><span>Rate Per Minute</span><strong className="text-white">${rate} USD / min</strong></div><div className="mt-2 flex justify-between text-xs text-[#A3A3A3]"><span>Price Per Video</span><strong className="text-white">{formatCurrency(rate * safeMinutes)} USD</strong></div><div className="mt-2 flex justify-between text-xs text-[#A3A3A3]"><span>Number of Videos</span><strong className="text-white">{safeVideos}</strong></div><div className="mt-4 flex flex-wrap items-baseline justify-between gap-3 border-t border-[#FF8500]/30 pt-5"><div><span className="block text-xs font-semibold uppercase tracking-wider text-[#FF8500]">Estimated Base Price</span><span className="text-[11px] text-[#A3A3A3]">Based on final video duration</span></div><strong className="text-3xl text-[#FF8500]">{formatCurrency(total)} <span className="text-sm">USD</span></strong></div></div>
-                  <CalculatorQuoteActions service={service} minutes={safeMinutes} videos={safeVideos} total={total} requirements={requirements} valid={validDuration && validQuantity} />
+                  <div className="grid gap-3">
+                    <button type="button" onClick={openPricingWhatsApp} disabled={!validDuration || !validQuantity}
+                      className="inline-flex min-h-[54px] w-full items-center justify-center gap-3 rounded-xl bg-[#FF982C] px-4 py-3 text-center text-sm font-bold text-[#121212] transition hover:bg-[#FFB456] focus-visible:ring-2 focus-visible:ring-white disabled:cursor-not-allowed disabled:opacity-60">
+                      <MessageSquare aria-hidden="true" className="h-5 w-5 shrink-0" />
+                      {validDuration && validQuantity ? 'Get quote on WhatsApp' : 'Enter a valid duration and quantity'}
+                      <ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+                    </button>
+                    <p className="text-center text-xs leading-5 text-[#D4D4D4]">WhatsApp opens with your estimate and any project notes. Review the message and tap Send to request a quote.</p>
+                  </div>
                 </div>
               </div>
             </div>
