@@ -821,10 +821,8 @@ const FounderCVButton = () => {
   const url = import.meta.env.BASE_URL + 'Md_Shiam_Ahmed_CV.pdf';
   return (
     <>
-      <button ref={trigger} type="button" onClick={() => dialog.current?.showModal()} className="group inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-[#FF8500]/70 bg-gradient-to-r from-[#302315] to-[#191919] px-3 py-2 text-left text-white shadow-[0_4px_18px_rgba(255,133,0,0.18)] transition hover:border-[#FF8500] hover:shadow-[0_4px_24px_rgba(255,133,0,0.4)] motion-safe:hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#FF8500]">
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#FF8500] text-[#121212]"><FileText className="h-4 w-4" /></span>
-        <span><span className="block text-[10px] font-bold tracking-wider text-[#FFAA45]">FOUNDER PROFILE</span><span className="block text-sm font-bold">View My CV</span></span>
-        <ArrowUpRight className="h-4 w-4 text-[#FF8500] transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" />
+      <button ref={trigger} type="button" onClick={() => dialog.current?.showModal()} className="hero-credential">
+        <FileText size={16} aria-hidden="true" />View My CV
       </button>
       <dialog ref={dialog} onClose={() => trigger.current?.focus()} onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close(); }} aria-labelledby="founder-cv-title" className="fixed inset-0 m-auto max-h-[92dvh] w-[94vw] max-w-3xl overflow-y-auto rounded-2xl border border-[#333] bg-[#121212] p-4 text-white shadow-2xl backdrop:bg-black/80 sm:p-6">
         <div className="mb-4 flex items-center justify-between gap-3">
@@ -2926,7 +2924,7 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
            =================================================================== */}
         <section
           id="home"
-          className="relative overflow-hidden bg-[#101010] py-16 text-white sm:py-24 lg:py-28"
+          className="relative overflow-hidden bg-[#101010] py-12 text-white sm:py-20 lg:py-24"
         >
           {/* Subtle architectural studio grid background */}
           <div
@@ -2942,50 +2940,75 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_85%_25%,_#FF850022,_transparent_55%)]" /><div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
               {/* Left Column: Headline, Description, CTAs, Trust Indicators */}
-              <div className="lg:col-span-7">
-                <div className="inline-flex items-center gap-2 rounded-full border border-[#FF8500]/30 bg-[#FF8500]/10 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#FF8500]">
-                  <span className="h-2 w-2 rounded-full bg-[#FF8500]" />
-                  PROFESSIONAL VIDEO PRODUCTION &amp; EDITING AGENCY
-                </div>
-
-                <h1 className="mt-5 text-[2.5rem] font-extrabold leading-[1.04] tracking-tight text-white sm:text-6xl lg:text-[3.75rem]">
-                  Video Editing Agency
-                  <br className="hidden sm:block" />
-                  <span className="text-[#FF8500]"> for YouTube Creators</span>
-                </h1>
-
-                <p className="mt-4 text-base font-semibold text-[#E5E5E5] sm:text-lg">
-                  Your Vision. Our Editing.
-                </p>
-
-                <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#A3A3A3] sm:text-base">
-                  Our five-member team in Bangladesh edits long-form YouTube videos, documentaries and
-                  faceless episodes. Send your script and voice-over for editing, or share a topic for
-                  complete production with research, scripting and AI narration.
-                </p>
-                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#A3A3A3] sm:text-base">
-                  <a href="/youtube-video-editing/" className="font-semibold text-[#FFAA45] underline">Editing starts at US$1 per finished minute</a>.
-                  {' '}<a href="/complete-video-production/" className="font-semibold text-[#FFAA45] underline">Complete production starts at US$2 per finished minute</a>.
-                </p>
-                <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-[#FFAA45]">
-                  <a href="/portfolio/#documentary-samples" className="underline underline-offset-4">Watch editing samples</a>
-                  <a href="/contact/?service=editing" className="underline underline-offset-4">Request an editing quote</a>
-                </div>
-
-                {/* Primary & Secondary CTAs */}
-                <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-                  <button type="button" onClick={() => document.getElementById('trade-license-dialog')?.showModal()} className="group inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-[#FF8500]/70 bg-gradient-to-r from-[#302315] to-[#191919] px-3 py-2 text-left text-white shadow-[0_4px_18px_rgba(255,133,0,0.18)] transition hover:border-[#FF8500] hover:shadow-[0_4px_24px_rgba(255,133,0,0.4)] motion-safe:hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#FF8500]">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#FF8500] text-[#121212]"><ShieldCheck className="h-4 w-4" aria-hidden="true" /></span>
-                    <span><span className="block text-[10px] font-bold tracking-wider text-[#FFAA45]">REGISTERED BUSINESS</span><span className="block text-sm font-bold">View Trade License</span></span>
-                    <ArrowUpRight className="h-4 w-4 shrink-0 text-[#FF8500] transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" />
-                  </button>
-                  <button type="button" onClick={() => { window.location.assign('/portfolio/'); }} className="group inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-[#FF8500]/70 bg-gradient-to-r from-[#302315] to-[#191919] px-3 py-2 text-left text-white shadow-[0_4px_18px_rgba(255,133,0,0.18)] transition hover:border-[#FF8500] hover:shadow-[0_4px_24px_rgba(255,133,0,0.4)] motion-safe:hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#FF8500]">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#FF8500] text-[#121212]"><Film className="h-4 w-4" /></span>
-                    <span><span className="block text-[10px] font-bold tracking-wider text-[#FFAA45]">OUR PORTFOLIO</span><span className="block text-sm font-bold">Explore Our Work</span></span>
-                    <ArrowUpRight className="h-4 w-4 shrink-0 text-[#FF8500] transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" />
-                  </button>
-                  <FounderCVButton />
-
+              <div className="min-w-0 lg:col-span-7">
+                <style>{`
+                  #home .hero-copy { container-type:inline-size; max-width:43rem; }
+                  #home .hero-copy h1 {
+                    font-size:clamp(1.5rem,8.55cqw,3.5rem);
+                    letter-spacing:-.043em;line-height:1.13;font-weight:700;
+                  }
+                  #home .hero-copy :is(a,button):focus-visible {
+                    outline:3px solid #ffad56;outline-offset:5px;
+                  }
+                  #home .hero-credential {
+                    display:inline-flex;align-items:center;gap:.45rem;min-height:44px;
+                    font-size:.8125rem;font-weight:500;color:#c9c9c9;transition:color .2s;
+                  }
+                  #home .hero-credential:hover {color:#ffad56}
+                  #home .hero-offers {display:grid;grid-template-columns:1fr 1fr;max-width:31rem}
+                  #home .hero-offers a {min-width:0;display:flex;flex-direction:column;gap:.3rem}
+                  #home .hero-offers a+a {border-left:1px solid #ffffff30;padding-left:clamp(.75rem,4cqw,1.75rem)}
+                  @container (max-width: 27rem) {
+                    #home .hero-actions { display:grid;grid-template-columns:1fr 1fr;gap:.625rem }
+                    #home .hero-actions :is(a,button) {padding-inline:.35rem;font-size:.8125rem;gap:.375rem}
+                    #home .hero-offers a {font-size:.8125rem}
+                  }
+                  @container (max-width: 20rem) {
+                    #home .hero-offers a {font-size:.75rem}
+                    #home .hero-offers a svg,#home .hero-actions svg {display:none}
+                  }
+                `}</style>
+                <div className="hero-copy">
+                  <p className="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[.17em] text-[#FFAD59] sm:text-xs">
+                    <span aria-hidden="true" className="h-0.5 w-9 bg-[#FF8C20]" />Long-form video production
+                  </p>
+                  <h1 className="mt-5 text-white">
+                    <span className="block">Video Editing Agency</span>{' '}
+                    <span className="block">for <span className="text-[#FF982F]">YouTube Creators</span></span>
+                  </h1>
+                  <p className="mt-5 max-w-[54ch] text-base leading-[1.7] text-[#CECECE] sm:text-lg">
+                    We edit documentaries and faceless YouTube videos. Send your script and voice-over, or give us a topic and we’ll handle the full production.
+                  </p>
+                  <div className="hero-offers mt-7 text-sm">
+                    {[
+                      ['Video editing', '/youtube-video-editing/', 1],
+                      ['Full production', '/complete-video-production/', 2]
+                    ].map(([label, href, rate]) => (
+                      <a key={href} href={href} className="group rounded-sm" aria-label={label + ' from US$' + rate + ' per finished minute'}>
+                        <span className="flex items-center gap-1.5 font-semibold text-white transition-colors group-hover:text-orange-300">
+                          {label}<ArrowUpRight size={14} className="text-[#FFAD59] motion-safe:transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                        </span>
+                        <span className="flex flex-wrap items-baseline gap-x-1 text-xs text-neutral-300 sm:text-sm">
+                          From <strong className="text-lg font-bold text-[#FFAD59] sm:text-xl">${rate}</strong> per minute
+                        </span>
+                      </a>
+                    ))}
+                  </div>
+                  <div className="hero-actions mt-8 flex flex-wrap gap-4">
+                    <a href="/pricing/#estimate" className="group inline-flex min-h-[52px] items-center justify-center gap-3 rounded-xl bg-[#FF961F] px-7 text-base font-bold text-[#171009] shadow-[0_6px_24px_#ff85001c] transition hover:bg-[#FFAD50] motion-safe:hover:-translate-y-0.5">
+                      Get a Quote <ArrowRight size={18} aria-hidden="true" className="motion-safe:transition-transform group-hover:translate-x-1" />
+                    </a>
+                    <button type="button" onClick={() => window.location.assign('/portfolio/')} className="group inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-xl border border-white/30 bg-white/[.035] px-6 text-base font-semibold text-white transition hover:border-orange-300 hover:bg-white/10 motion-safe:hover:-translate-y-0.5">
+                      <Play size={16} fill="currentColor" className="text-orange-300" aria-hidden="true" />Explore Our Work
+                    </button>
+                  </div>
+                  <div className="mt-3 flex flex-wrap items-center gap-x-5">
+                    <button type="button" onClick={() => document.getElementById('trade-license-dialog')?.showModal()} className="hero-credential">
+                      <ShieldCheck size={16} aria-hidden="true" />View Trade License
+                    </button>
+                    <span aria-hidden="true" className="h-3 w-px bg-white/25" />
+                    <FounderCVButton />
+                  </div>
                 </div>
 
                 {/* Animated hero statistics */}
@@ -2997,7 +3020,7 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
                     .learnify-hero-stat-shine { animation:learnifyStatShine 6s ease-in-out infinite; }
                   }
                 `}</style>
-                <div className="mt-10 grid grid-cols-2 gap-3 border-t border-[#383838] pt-7 sm:grid-cols-4">
+                <div className="mt-6 grid grid-cols-2 gap-3 border-t border-[#383838] pt-6 sm:grid-cols-4">
                   {[['Based in','BD','Bangladesh'],['Founder Experience','5','Years'],['Creative Team','5','Members'],['Transparent Rate','$1','/Min']].map(([label,value,unit],index) => (
                     <div key={label} style={{animationDelay: `${index * 140}ms`}} className="learnify-hero-stat group relative overflow-hidden rounded-2xl border border-[#FF8500]/25 bg-gradient-to-br from-[#302419] to-[#171717] p-3.5 transition-colors hover:border-[#FF8500]">
                       <span aria-hidden="true" className="learnify-hero-stat-shine pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/10 to-transparent" style={{animationDelay: `${index * 450}ms`}} />
