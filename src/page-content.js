@@ -1,3 +1,4 @@
+import { studioGuides } from './studio-guides.js';
 import { buyerGuides } from './buyer-guides.js';
 import { servicePages } from './service-pages.js';
 
@@ -93,6 +94,7 @@ export const pageMetadata = {
 };
 
 export const posts = {
+  ...studioGuides,
   ...buyerGuides,
   'blog/20-minute-youtube-video-editing-cost': {
     category: 'Pricing', image:'/blog/cost.webp', alt:'Starting prices for 20 minutes in USD, 20 dollars for editing and 40 dollars for production', published:'2026-12-15', seoTitle:'20-Minute YouTube Video Editing Cost',
@@ -111,7 +113,7 @@ export const posts = {
   'youtube-video-editing-brief': {...guides['youtube-video-editing-brief'], category:'Planning', image:'/blog/brief.webp', alt:'Editing handoff with script, voice, style references and deadline', published:'2026-12-15'},
   'youtube-video-production-checklist': {...guides['youtube-video-production-checklist'], category:'Production', image:'/blog/checklist.webp', alt:'Production workflow from planning through recording to review', published:'2026-12-15'}
 };
-pageMetadata['/blog/'] = {title:'YouTube Editing & Production Blog | Learnify', description:'Compare editing prices, hire a YouTube editor and plan documentary or faceless production with Learnify’s practical guides for creators.'};
+pageMetadata['/blog/'] = {title:'YouTube Editing & Production Blog | Learnify', description:'Explore Learnify’s YouTube editing studio, from history and automotive videos to faceless production, voice-over, captions and project pricing.'};
 for (const [slug,post] of Object.entries(posts)) {
   pageMetadata[routePath(slug)] = {title:(post.seoTitle || post.heading)+' | Learnify',description:post.description};
 }

@@ -71,7 +71,18 @@ export function GuidePage({ guide, logo, analytics }) {
       </header>
       <main id="main-content">
         <article>
-          <header className="bg-[#FFF6EC] px-5 py-12">
+          {guide.series ? <header className="bg-[#082635] px-5 py-10 text-white lg:py-16">
+            <div className="mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-2">
+              <div>
+                <a href="/blog/" className="text-sm font-bold uppercase tracking-wider text-orange-300 hover:underline">← Studio series / {guide.series} · {guide.category}</a>
+                <h1 className="mt-5 font-heading text-3xl font-extrabold tracking-tight sm:text-5xl">{guide.heading}</h1>
+                <p className="mt-5 text-lg leading-relaxed text-slate-200">{guide.intro}</p>
+                <p className="mt-5 text-sm"><a className="underline" href="/about/">Learnify production team</a> · <time dateTime={guide.published}>{new Date(guide.published).toLocaleDateString('en-US',{dateStyle:'long',timeZone:'UTC'})}</time></p>
+                <a className="mt-6 inline-block rounded-xl bg-orange-400 px-4 py-3 font-bold text-black" href="#estimate">Estimate my edit ↓</a>
+              </div>
+              <img className="w-full rounded-2xl" width="1200" height="630" src={guide.image} alt={guide.alt}/>
+            </div>
+          </header> : <header className="bg-[#FFF6EC] px-5 py-12">
             <div className="mx-auto max-w-3xl">
               <a href="/blog/" className="mb-4 inline-block font-bold underline">← All guides</a>
               <h1 className="font-heading text-3xl font-extrabold tracking-tight sm:text-5xl">{guide.heading}</h1>
@@ -80,7 +91,7 @@ export function GuidePage({ guide, logo, analytics }) {
               <p className="mt-2 text-sm">Blog edition published <time dateTime={guide.published}>{new Date(guide.published).toLocaleDateString('en-US',{dateStyle:'long',timeZone:'UTC'})}</time></p>
               <img className="mt-6 w-full rounded-xl" width="1200" height="630" src={guide.image} alt={guide.alt}/>
             </div>
-          </header>
+          </header>}
           <div className="mx-auto max-w-3xl space-y-8 px-5 py-10">
             {guide.sections.map(([heading, copy],index) => (
               <section key={heading}>
@@ -89,6 +100,11 @@ export function GuidePage({ guide, logo, analytics }) {
                 {index===1 && <p className="mt-4 text-sm font-semibold text-[#894000]">Related guide · <a data-guide-action="context" className="underline underline-offset-4" href={routePath(first)}>{posts[first].heading}</a></p>}
               </section>
             ))}
+            {guide.studioNote && <section className="rounded-xl border-l-4 border-orange-400 bg-[#082635] p-6 text-white">
+              <h2 className="font-heading text-xl font-bold text-orange-300">Working with Learnify</h2>
+              <p className="mt-3 leading-relaxed">{guide.studioNote}</p>
+              <a data-guide-action="resource" href="/portfolio/" className="mt-4 inline-block font-semibold underline underline-offset-4">Explore the portfolio →</a>
+            </section>}
             {guide.grid && <div className="overflow-x-auto rounded-xl border border-neutral-200">
               <table className="w-full text-left text-sm leading-relaxed">
                 <caption className="p-4 text-left text-lg font-bold">{guide.caption}</caption>
@@ -100,8 +116,12 @@ export function GuidePage({ guide, logo, analytics }) {
               <h2 className="font-heading text-xl font-bold">Checklist for your handoff</h2>
               <ul className="mt-3 list-disc space-y-2 pl-5">{guide.template.map(item => <li key={item}>{item}</li>)}</ul>
             </section>
+            {guide.sources && <section data-sources="true">
+              <h2 className="text-xl font-bold">Research and references</h2>
+              <ul className="mt-3 space-y-3">{guide.sources.map(([url,label])=><li key={url}><a className="font-semibold text-[#854000] underline underline-offset-4" href={url}>{label} ↗</a></li>)}</ul>
+            </section>}
             <div data-guide-action="resource"><EditorialLinks links={guide.links.filter(([url])=>!guide.grid || (!url.startsWith('/contact/') && url!==routePath(first)))} /></div>
-            <aside className="rounded-2xl bg-[#191919] p-6 text-white">
+            <aside id="estimate" className="rounded-2xl bg-[#191919] p-6 text-white">
               <h2 className="text-2xl font-bold">{plan?.note || 'Plan your next video.'}</h2>
               <p className="my-3 text-sm leading-relaxed text-neutral-200">Choose a starting point for {plan?.videos || 1} {(plan?.videos || 1)===1?'video':'videos'} of {plan?.minutes || 20} minutes each. You can change these details before sending your request.</p>
               <div className="mt-5 grid gap-3 sm:grid-cols-2">
@@ -111,7 +131,7 @@ export function GuidePage({ guide, logo, analytics }) {
                     <strong className="mt-2 block">{service==='editing'?'Editing':'Production'} quote · from ${(plan?.minutes || 20)*(plan?.videos || 1)*(service==='editing'?1:2)} →</strong>
                   </a>)}
               </div>
-              <p className="mt-4 text-sm text-neutral-300">Starting estimates in USD. We confirm the scope and final cost with you.</p>
+              <p className="mt-4 text-sm text-neutral-300">Starting estimates in USD. We confirm the scope and final cost with you.{guide.series && ' Ask us to price any additional versions, custom animations or archive licenses.'}</p>
             </aside>
             <ShareGuide guide={guide} />
             <h2 className="text-xl font-bold">Continue reading</h2>

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { posts, routePath } from './page-content.js';
 import { ArrowUpRight } from 'lucide-react';
 
-export const minutes = post => Math.max(1, Math.ceil([post.intro, ...post.sections.flat(), ...post.template].join(' ').split(/\s+/).length / 200));
+export const minutes = post => Math.max(1, Math.ceil([post.intro, ...post.sections.flat(), ...post.template,post.studioNote,...(post.grid||[]).flat()].join(' ').split(/\s+/).length / 200));
 
 export default function Blog({logo, analytics}) {
   const [query,setQuery] = useState('');
@@ -10,8 +10,9 @@ export default function Blog({logo, analytics}) {
   const [page,setPage] = useState(1);
   const pageSize = 6;
   const entries = Object.entries(posts);
-  const results = entries.filter(([,p]) => (category === 'All' || p.category === category) &&
-    [p.heading,p.description,p.category,p.intro,...p.sections.flat()].join(' ').toLowerCase().includes(query.trim().toLowerCase()));
+  const [feature, story] = entries.find(([,p])=>p.series==='13');
+  const results = entries.filter(([,p]) => (category === 'All' || (category==='Studio series' && p.series) || p.category === category) &&
+    [p.heading,p.description,p.category,p.intro,p.studioNote,...p.sections.flat()].join(' ').toLowerCase().includes(query.trim().toLowerCase()));
   const pages = Math.ceil(results.length / pageSize);
   return <div className="min-h-screen bg-[#f6f5f2] text-[#171717]">
     <a href="#articles" className="sr-only focus:not-sr-only">Skip to articles</a>
@@ -25,17 +26,27 @@ export default function Blog({logo, analytics}) {
       </div>
     </header>
     <main>
-      <div className="bg-[#151515] text-white">
-        <div className="mx-auto max-w-6xl px-5 py-12 sm:py-16">
-          <p className="text-xs font-bold uppercase tracking-widest text-orange-400">Learnify / Blog</p>
-          <a href="/blog/feed.xml" className="mt-3 inline-block text-sm text-orange-200 underline">Subscribe via RSS</a>
-          <h1 className="mt-4 font-heading text-4xl font-extrabold tracking-tight sm:text-6xl">The creator’s edit<span className="text-orange-400">.</span></h1>
-          <p className="mt-4 max-w-xl text-lg text-neutral-300">Plan your YouTube budget, brief your editor and review the final cut with practical guides from our production team.</p>
+      <div className="bg-[#082635] text-white">
+        <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-10 lg:grid-cols-2 lg:py-16">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-widest text-orange-300">Learnify / 20 studio guides</p>
+            <h1 className="mt-4 font-heading text-4xl font-extrabold tracking-tight sm:text-6xl">Inside the Learnify <span className="text-orange-400">editing studio</span></h1>
+            <p className="mt-4 max-w-xl text-lg text-slate-200">How do you turn a royal archive, a celebrity interview or an engine diagram into a YouTube story? Explore our shot plans, sample edits and checklists for commissioning a video.</p>
+            <div className="mt-6 flex flex-wrap items-center gap-5 font-semibold">
+              <a href="#articles" className="rounded-xl bg-orange-400 px-4 py-3 text-black">Browse guides ↓</a>
+              <a href="/portfolio/" className="underline">Our work</a>
+              <a href="/blog/feed.xml" className="underline">RSS</a>
+            </div>
+          </div>
+          <a className="overflow-hidden rounded-2xl bg-white text-black hover:underline" href={routePath(feature)}>
+            <img src={story.image} alt={story.alt} width="1200" height="630" className="w-full"/>
+            <span className="block px-5 py-4 font-bold">Start here · {story.heading} →</span>
+          </a>
         </div>
       </div>
       <section id="articles" aria-label="Articles" className="mx-auto max-w-6xl px-5 py-9">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex flex-wrap gap-2">{['All',...new Set(entries.map(([,p])=>p.category))].map(c=>
+          <div className="flex flex-wrap gap-2">{['All','Studio series',...new Set(entries.map(([,p])=>p.category))].map(c=>
             <button key={c} aria-pressed={category===c} onClick={()=>{setPage(1);setCategory(c)}} className="rounded-full border border-neutral-300 bg-white px-4 py-3 text-sm font-semibold aria-pressed:border-black aria-pressed:bg-black aria-pressed:text-white">{c}</button>)}</div>
           <input type="search" aria-label="Search articles" placeholder="Search articles…" value={query} onChange={e=>{setPage(1);setQuery(e.target.value)}} className="w-full rounded-xl border border-neutral-300 px-4 py-3 placeholder:text-neutral-600 sm:w-64"/>
         </div>
@@ -43,9 +54,9 @@ export default function Blog({logo, analytics}) {
         <div className="grid gap-6 md:grid-cols-3">
           {results.slice((page-1)*pageSize,page*pageSize).map(([slug,p])=>{
             return <a data-guide-action="article" key={slug} href={routePath(slug)} className="group flex flex-col overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm hover:shadow-lg">
-              <img src={p.image} alt={p.alt} width="1200" height="630" className="w-full"/>
+              <img loading="lazy" decoding="async" src={p.image} alt={p.alt} width="1200" height="630" className="w-full"/>
               <div className="flex flex-1 flex-col p-6">
-                <p className="text-xs font-bold uppercase tracking-wider text-[#914200]">{p.category} · {minutes(p)} min read</p>
+                <p className="text-xs font-bold uppercase tracking-wider text-[#914200]">{p.series && '#'+p.series+' / '}{p.category} · {minutes(p)} min read</p>
                 <h2 className="my-3 font-heading text-2xl font-bold leading-tight group-hover:underline">{p.heading}</h2>
                 <p className="mb-6 leading-relaxed text-neutral-600">{p.description}</p>
                 <span className="mt-auto flex items-center gap-2 font-semibold">Read guide <ArrowUpRight size={18}/></span>

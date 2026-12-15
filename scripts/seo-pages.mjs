@@ -81,7 +81,7 @@ for (const [path, metadata] of pages) {
     pageSchema.itemListElement[2].position = 3;
     graph['@graph'].push({'@type':'BlogPosting',url,headline:post.heading,description:post.description,
       mainEntityOfPage:url,author:{'@type':'Organization',name:'Learnify',url:base+'/about/'},
-      image:base+post.image,datePublished:post.published,isPartOf:{'@id':base+'/blog/#blog'}});
+      ...(post.sources ? {citation:post.sources.map(([url])=>url)} : {}),image:base+post.image,datePublished:post.published,isPartOf:{'@id':base+'/blog/#blog'}});
   }
   if (path === '/blog/') {
     graph['@graph'].push({'@type':'Blog','@id':url+'#blog',url,name:metadata.title,

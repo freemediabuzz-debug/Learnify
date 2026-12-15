@@ -1,4 +1,204 @@
 export const paths = {
+  "blog/royal-history-video-editing": {
+    "next": [
+      "blog/royal-news-timeline-editing",
+      "blog/archive-photo-documentary-editing"
+    ],
+    "minutes": 15,
+    "videos": 1,
+    "service": "editing",
+    "note": "Plan a royal history episode."
+  },
+  "blog/royal-news-timeline-editing": {
+    "next": [
+      "blog/royal-history-video-editing",
+      "blog/mystery-documentary-video-editing"
+    ],
+    "minutes": 15,
+    "videos": 1,
+    "service": "editing",
+    "note": "Share your verified news timeline."
+  },
+  "blog/celebrity-biography-video-editing": {
+    "next": [
+      "blog/music-documentary-editing",
+      "blog/archive-photo-documentary-editing"
+    ],
+    "minutes": 15,
+    "videos": 1,
+    "service": "editing",
+    "note": "Tell us whose career you’re covering."
+  },
+  "blog/music-documentary-editing": {
+    "next": [
+      "blog/celebrity-biography-video-editing",
+      "blog/documentary-sound-design"
+    ],
+    "minutes": 15,
+    "videos": 1,
+    "service": "editing",
+    "note": "Plan a musician profile."
+  },
+  "blog/archive-photo-documentary-editing": {
+    "next": [
+      "blog/royal-history-video-editing",
+      "blog/stock-footage-youtube-documentaries"
+    ],
+    "minutes": 15,
+    "videos": 1,
+    "service": "editing",
+    "note": "Build an episode from your archive."
+  },
+  "blog/mystery-documentary-video-editing": {
+    "next": [
+      "blog/royal-news-timeline-editing",
+      "blog/geography-video-map-animation"
+    ],
+    "minutes": 15,
+    "videos": 1,
+    "service": "editing",
+    "note": "Discuss your source material."
+  },
+  "blog/engineering-documentary-editing": {
+    "next": [
+      "blog/geography-video-map-animation",
+      "blog/youtube-motion-graphics-data"
+    ],
+    "minutes": 15,
+    "videos": 1,
+    "service": "editing",
+    "note": "Show us the process to explain."
+  },
+  "blog/electric-car-youtube-video-editing": {
+    "next": [
+      "blog/fuel-economy-explainer-editing",
+      "blog/youtube-motion-graphics-data"
+    ],
+    "minutes": 15,
+    "videos": 1,
+    "service": "editing",
+    "note": "Plan your vehicle comparison."
+  },
+  "blog/fuel-economy-explainer-editing": {
+    "next": [
+      "blog/electric-car-youtube-video-editing",
+      "blog/youtube-motion-graphics-data"
+    ],
+    "minutes": 15,
+    "videos": 1,
+    "service": "editing",
+    "note": "Send your fuel comparison brief."
+  },
+  "blog/archaeology-documentary-editing": {
+    "next": [
+      "blog/archive-photo-documentary-editing",
+      "blog/mystery-documentary-video-editing"
+    ],
+    "minutes": 15,
+    "videos": 1,
+    "service": "editing",
+    "note": "Plan a discovery episode."
+  },
+  "blog/space-documentary-video-editing": {
+    "next": [
+      "blog/engineering-documentary-editing",
+      "blog/youtube-motion-graphics-data"
+    ],
+    "minutes": 15,
+    "videos": 1,
+    "service": "editing",
+    "note": "Share your astronomy brief."
+  },
+  "blog/geography-video-map-animation": {
+    "next": [
+      "blog/engineering-documentary-editing",
+      "blog/archive-photo-documentary-editing"
+    ],
+    "minutes": 15,
+    "videos": 1,
+    "service": "editing",
+    "note": "Discuss your route and map style."
+  },
+  "blog/faceless-youtube-storyboard": {
+    "next": [
+      "blog/stock-footage-youtube-documentaries",
+      "blog/ai-voice-over-youtube-production"
+    ],
+    "minutes": 15,
+    "videos": 1,
+    "service": "production",
+    "note": "Turn your story into a shot plan."
+  },
+  "blog/youtube-documentary-intro-editing": {
+    "next": [
+      "blog/faceless-youtube-storyboard",
+      "blog/documentary-sound-design"
+    ],
+    "minutes": 15,
+    "videos": 1,
+    "service": "editing",
+    "note": "Plan your documentary opening."
+  },
+  "blog/documentary-sound-design": {
+    "next": [
+      "blog/music-documentary-editing",
+      "blog/youtube-documentary-intro-editing"
+    ],
+    "minutes": 15,
+    "videos": 1,
+    "service": "editing",
+    "note": "Discuss your audio and picture edit."
+  },
+  "blog/ai-voice-over-youtube-production": {
+    "next": [
+      "blog/faceless-youtube-storyboard",
+      "blog/youtube-caption-editing"
+    ],
+    "minutes": 15,
+    "videos": 1,
+    "service": "production",
+    "note": "Choose a narration workflow."
+  },
+  "blog/youtube-caption-editing": {
+    "next": [
+      "blog/ai-voice-over-youtube-production",
+      "blog/long-form-video-social-cutdowns"
+    ],
+    "minutes": 15,
+    "videos": 1,
+    "service": "editing",
+    "note": "Plan an edit with captions."
+  },
+  "blog/youtube-motion-graphics-data": {
+    "next": [
+      "blog/fuel-economy-explainer-editing",
+      "blog/geography-video-map-animation"
+    ],
+    "minutes": 15,
+    "videos": 1,
+    "service": "editing",
+    "note": "Show us the numbers to explain."
+  },
+  "blog/stock-footage-youtube-documentaries": {
+    "next": [
+      "blog/archive-photo-documentary-editing",
+      "blog/faceless-youtube-storyboard"
+    ],
+    "minutes": 15,
+    "videos": 1,
+    "service": "editing",
+    "note": "Discuss your footage requirements."
+  },
+  "blog/long-form-video-social-cutdowns": {
+    "next": [
+      "blog/youtube-caption-editing",
+      "blog/youtube-documentary-intro-editing"
+    ],
+    "minutes": 1,
+    "videos": 1,
+    "service": "editing",
+    "note": "Request a custom cutdown estimate."
+  },
   "blog/test-youtube-video-editor": {
     "next": [
       "blog/hire-youtube-documentary-editor",
@@ -134,22 +334,33 @@ export const reading = {
   "youtube-video-editing": [
     "blog/test-youtube-video-editor",
     "blog/youtube-editing-turnaround",
-    "blog/first-cut-feedback"
+    "blog/first-cut-feedback",
+    "blog/youtube-documentary-intro-editing",
+    "blog/youtube-caption-editing"
   ],
   "documentary-video-editing": [
     "blog/hire-youtube-documentary-editor",
-    "blog/documentary-editing-cost-factors"
+    "blog/documentary-editing-cost-factors",
+    "blog/royal-history-video-editing",
+    "blog/music-documentary-editing",
+    "blog/archaeology-documentary-editing"
   ],
   "faceless-youtube-production": [
     "blog/faceless-youtube-production-cost",
-    "blog/outsource-youtube-editing-style"
+    "blog/outsource-youtube-editing-style",
+    "blog/faceless-youtube-storyboard",
+    "blog/stock-footage-youtube-documentaries"
   ],
   "complete-video-production": [
     "blog/editing-vs-complete-production",
-    "blog/20-minute-youtube-video-editing-cost"
+    "blog/20-minute-youtube-video-editing-cost",
+    "blog/ai-voice-over-youtube-production",
+    "blog/youtube-motion-graphics-data"
   ],
   "video-editing-outsourcing": [
     "blog/monthly-youtube-editing-budget",
-    "blog/freelancer-vs-editing-agency"
+    "blog/freelancer-vs-editing-agency",
+    "blog/mystery-documentary-video-editing",
+    "blog/long-form-video-social-cutdowns"
   ]
 };
