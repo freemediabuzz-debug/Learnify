@@ -30,3 +30,147 @@ h1 {text-wrap:balance; overflow-wrap:anywhere;}
 span[aria-hidden="true"].font-heading.text-5xl.absolute,
 span[aria-hidden="true"].font-heading.text-3xl { color: #707070; }
 span[aria-hidden="true"].font-heading.text-3xl[class*="#525252"] { color: #ababab; }
+
+/* End-of-page reading and navigation panels */
+:is(.project-guide, [aria-labelledby="service-types"]) > div {
+  max-width: 76rem;
+  margin-inline: auto;
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 3rem);
+  align-items: center;
+  padding: clamp(1.15rem, 3.5vw, 3rem);
+  border: 1px solid #e5e2de;
+  border-radius: 1.5rem;
+  background: white;
+  box-shadow: 0 12px 35px #29190009;
+  overflow-wrap: anywhere;
+}
+:is(.project-guide, [aria-labelledby="service-types"]) h2 {
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -.025em;
+  line-height: 1.22;
+  text-wrap: balance;
+}
+:is(.project-guide, [aria-labelledby="service-types"]) h2::before {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: .28rem;
+  border-radius: 1rem;
+  background: #ff8500;
+  margin-bottom: 1rem;
+}
+.project-guide p, #motion-graphics p {
+  margin-top: .85rem;
+  color: #494949;
+  line-height: 1.7;
+}
+.project-guide .resource-links, [aria-labelledby="service-types"] ul {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: .65rem;
+  margin: 0;
+}
+.guide-copy > .resource-links, [aria-labelledby="service-types"] div > h3 ~ ul {
+  margin-top: 1.15rem;
+}
+.project-guide .resource-links a, [aria-labelledby="service-types"] li a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .8rem;
+  min-height: 3.4rem;
+  height: 100%;
+  padding: .8rem 1rem;
+  font-size: .94rem;
+  line-height: 1.45;
+  color: #202020;
+  font-weight: 650;
+  background: #faf9f7;
+  border: 1px solid #eae6df;
+  border-radius: .85rem;
+  text-decoration: none;
+  transition: background .18s, border-color .18s, box-shadow .18s;
+}
+.project-guide .resource-links a::after, [aria-labelledby="service-types"] li a::after {
+  content: "";
+  flex: none;
+  width: .52rem;
+  height: .52rem;
+  border: solid #b65400;
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+  margin-right: .25rem;
+}
+.project-guide .resource-links a:is([href^="/contact/"],[href^="/pricing/"]),
+#motion-graphics li:last-child a {
+  background: #ff941f;
+  border-color: #ff8500;
+  color: #171411;
+}
+.project-guide .resource-links a[href^="/contact/"]::after,
+.project-guide .resource-links a[href^="/pricing/"]::after,
+#motion-graphics li:last-child a::after { border-color: currentColor; }
+:is(.project-guide, [aria-labelledby="service-types"]) ul.resource-links a:hover,
+[aria-labelledby="service-types"] > div > ul a:hover {
+  background: #fff1df;
+  border-color: #ec810f;
+  box-shadow: 0 4px 12px #b0600012;
+}
+:is(.project-guide, [aria-labelledby="service-types"]) a:focus-visible {
+  outline: 3px solid #a34500;
+  outline-offset: 3px;
+}
+
+/* Samples keep the service and quote links with the corresponding video. */
+#documentary-samples { background: #111; }
+#documentary-samples .guide-copy > ul {
+  margin-block: 1.5rem;
+  display: grid;
+  gap: 1rem;
+}
+#documentary-samples .guide-copy > ul > li {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  background: #1c1b1a;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border-radius: 1rem;
+}
+#documentary-samples li > a[href*="youtube.com"] {
+  color: white;
+  text-decoration: none;
+  font-size: 1.15rem;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+#documentary-samples li > a[href*="youtube.com"]::before {
+  content: "";
+  display: block;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-bottom: 1rem;
+  border-radius: 50%;
+  background: #ff9626 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/1.5rem no-repeat;
+}
+#documentary-samples li > a[href*="youtube.com"]:is(:hover,:focus-visible) { color: #ffaf56; outline-color: #ffaf56; }
+#documentary-samples li p { color: #d2cfcb; font-size: .94rem; margin-bottom: 1.4rem; }
+#documentary-samples li .resource-links { margin-top: auto; }
+#documentary-samples li .resource-links a { font-size: .875rem; padding: .75rem; }
+
+/* Service directory and planning resources */
+[aria-labelledby="service-types"] > div { gap: 1.5rem 2rem; }
+[aria-labelledby="service-types"] > div > div { margin: 0; }
+#motion-graphics { border-top: 1px solid #e7e4de; padding-top: 1.5rem; }
+@media (min-width: 48rem) {
+  .project-guide:not(#documentary-samples) > div { grid-template-columns: 1.5fr 1fr; }
+  #documentary-samples > div > ul { grid-template-columns: 1fr 1fr; }
+  [aria-labelledby="service-types"] > div { grid-template-columns: 1fr 1fr; align-items: start; }
+  #service-types { grid-column: 1 / -1; }
+  #service-types + ul { grid-row: span 2; }
+  #service-types + ul li a { min-height: 5rem; }
+}
+@media (min-width: 60rem) {
+  #documentary-samples .guide-copy > ul { grid-template-columns: repeat(3, 1fr); }
+}

@@ -8,7 +8,7 @@ import { useState } from 'react';
 import { posts, guides, routePath } from './page-content.js';
 
 export const EditorialLinks = ({ links }) => (
-  <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+  <ul className="resource-links mt-4 flex flex-wrap gap-x-6 gap-y-2">
     {links.map(([href, text]) => (
       <li key={href}>
         <a href={href} className="inline-block py-1.5 font-bold text-[#994500] underline underline-offset-4 focus-visible:outline focus-visible:outline-2">
@@ -20,10 +20,12 @@ export const EditorialLinks = ({ links }) => (
 );
 
 export const EditorialSection = ({ heading, children, links, id }) => (
-  <section id={id} className="scroll-mt-32 bg-[#F7F7F7] px-5 py-10 text-[#121212]">
-    <div className="mx-auto max-w-4xl">
-      <h2 className="font-heading text-2xl font-bold">{heading}</h2>
-      <div className="mt-3 max-w-3xl space-y-3 leading-relaxed text-[#404040]">{children}</div>
+  <section id={id} className="project-guide scroll-mt-32 bg-[#F7F7F7] px-5 py-10 text-[#121212]">
+    <div>
+      <div className="guide-copy">
+        <h2>{heading}</h2>
+        {children}
+      </div>
       {links && <EditorialLinks links={links} />}
     </div>
   </section>
