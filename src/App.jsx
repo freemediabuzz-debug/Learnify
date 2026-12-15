@@ -2312,6 +2312,9 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
   const serviceSlug = initialPath.replace(/^\/|\/$/g, '');
   const servicePage = Object.hasOwn(servicePages, serviceSlug) ? servicePages[serviceSlug] : null;
   const guide = Object.hasOwn(posts, serviceSlug) ? posts[serviceSlug] : null;
+  const requestedGuide = serviceSlug==='contact' && typeof window!=='undefined' ? new URLSearchParams(window.location.search).get('guide') : null;
+  const guideSource = requestedGuide && Object.keys(posts).find(k=>k.split('/').pop()===requestedGuide);
+  const attribution = guideSource ? {guide_id:guideSource.split('/').pop()} : {};
   // Navigation & Active Section Tracking
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeNav, setActiveNav] = useState('home');
@@ -2372,14 +2375,24 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
     let quoteFormStarted = false;
     const click = e => {
       const href = e.target.closest?.('a[href]')?.getAttribute('href') || '';
-      if ((guide || serviceSlug === 'blog') && href.startsWith('/')) trackEvent('blog_link_click',{source:window.location.pathname,destination:href});
+      if (guide || serviceSlug === 'blog') {
+        const source=window.location.pathname;
+        const share=e.target.closest?.('[data-guide-share]')?.dataset.guideShare;
+        const action=e.target.closest?.('[data-guide-action]')?.dataset.guideAction;
+        if (share) trackEvent('blog_share_click',{source,method:share});
+        if (href.startsWith('/')) {
+          const destination=href.split(/[?#]/)[0];
+          trackEvent('blog_link_click',{source,destination,link_type:action || 'navigation'});
+          if (action?.startsWith('quote_')) trackEvent('blog_quote_click',{guide_id:serviceSlug.split('/').pop(),package_choice:action.slice(6)});
+        }
+      }
       if (href.startsWith('https://wa.me/')) trackEvent('contact_click',{method:'whatsapp',source:window.location.pathname});
       else if (href.startsWith('mailto:')) trackEvent('contact_click',{method:'email',source:window.location.pathname});
     };
     const focus = e => {
       if (!quoteFormStarted && e.target.closest?.('#quote-request')) {
         quoteFormStarted = true;
-        trackEvent('quote_form_start',{form_name:'quote_request'});
+        trackEvent('quote_form_start',{form_name:'quote_request',...attribution});
       }
     };
     document.addEventListener('click',click);
@@ -2584,8 +2597,9 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
       setFormFeedback({type:'success',text:'Your quote request has been submitted successfully. Thank you! Our team will contact you by email.'});
       const rate = formData.servicePackage === 'Complete Video Production' ? 2 : 1;
       const estimatedValue = rate * Number(formData.duration) * Number(formData.numberOfVideos);
+      if (guideSource) trackEvent('blog_quote_success',attribution);
       trackEvent('generate_lead',{
-        method:'website_quote',
+        ...attribution,method:'website_quote',
         service_package:formData.servicePackage,
         currency:'USD',
         value:Number.isFinite(estimatedValue)?estimatedValue:0,

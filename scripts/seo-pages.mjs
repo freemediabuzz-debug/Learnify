@@ -31,6 +31,13 @@ if (website?.name !== 'Learnify' || website.url !== base + '/' || organization?.
 }
 console.log('Learnify branding schema checks passed');
 
+const entries = Object.entries(posts).sort(([,a],[,b])=>b.published.localeCompare(a.published));
+mkdirSync('dist/blog', {recursive:true});
+const items = entries.map(([slug, post])=>{
+  const url=base+routePath(slug);
+  return '<item><title>'+escapeHtml(post.heading)+'</title><link>'+url+'</link><guid>'+url+'</guid><description>'+escapeHtml(post.description)+'</description><pubDate>'+new Date(post.published).toUTCString()+'</pubDate></item>';
+});
+writeFileSync('dist/blog/feed.xml','<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Learnify Video Editing Guides</title><link>'+base+'/blog/</link><description>Practical guides for YouTube creators</description><language>en-US</language>'+items.join('')+'</channel></rss>');
 const rendered = new Map();
 for (const [path, metadata] of pages) {
   const markup = renderPage(path);
@@ -85,7 +92,7 @@ for (const [path, metadata] of pages) {
     .replace('property="og:image:type" content="image/png"','property="og:image:type" content="image/webp"')
     .replace(/<meta property="og:image:alt"[^>]*>/,'<meta property="og:image:alt" content="'+escapeHtml(post.heading)+'" />')
     .replace('property="og:type" content="website"', 'property="og:type" content="article"') : template).replace(schemaMatch[1], () => JSON.stringify(graph).replaceAll('<', '\\u003c'));
-  const html = setMetadata(source, metadata, url).replace('<div id="root"></div>', () => '<div id="root">' + markup + '</div>');
+  const html = setMetadata(source, metadata, url).replace('</head>', '<link rel="alternate" type="application/rss+xml" title="Learnify guides" href="/blog/feed.xml"></head>').replace('<div id="root"></div>', () => '<div id="root">' + markup + '</div>');
   if (!html.includes('<title>' + escapeHtml(metadata.title) + '</title>') || !html.includes('name="description" content="' + escapeHtml(metadata.description) + '"') || !html.includes('rel="canonical" href="' + url + '"') || !html.includes('property="og:url" content="' + url + '"')) {
     throw Error('Missing or inconsistent page metadata: ' + path);
   }

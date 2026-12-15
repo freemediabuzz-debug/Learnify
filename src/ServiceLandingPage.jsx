@@ -1,3 +1,5 @@
+import { reading } from './guide-paths.js';
+import { posts, routePath } from './page-content.js';
 import React from 'react';
 import { serviceEstimatePath, servicePagePath, servicePages } from './service-pages.js';
 import { EditorialLinks } from './EditorialContent.jsx';
@@ -15,6 +17,7 @@ export const ServiceLinks = ({ slugs = Object.keys(servicePages) }) => (
 );
 
 export default function ServiceLandingPage({ page, logo, analytics }) {
+  const slug = Object.keys(servicePages).find(k=>servicePages[k]===page);
   const pricingPath = serviceEstimatePath(page);
   return (
     <div className="min-h-screen bg-white text-[#121212] antialiased">
@@ -54,6 +57,10 @@ export default function ServiceLandingPage({ page, logo, analytics }) {
           <section aria-labelledby="service-resources">
             <h2 id="service-resources" className="font-heading text-xl font-bold">Prepare for your project</h2>
             <EditorialLinks links={[...page.resources, [pricingPath, 'Compare packages and calculate your estimate']]} />
+          </section>
+          <section aria-labelledby="buyer-reading">
+            <h2 id="buyer-reading" className="font-heading text-xl font-bold">Guides for choosing an editor</h2>
+            <EditorialLinks links={(reading[slug] || []).map(k=>[routePath(k),posts[k].heading])} />
           </section>
           <section aria-labelledby="related-services" className="border-t border-[#DDD] pt-7">
             <h2 id="related-services" className="font-heading text-xl font-bold">Related services</h2>

@@ -1,3 +1,4 @@
+import { paths } from './guide-paths.js';
 import { useState } from 'react';
 import { posts, guides, routePath } from './page-content.js';
 
@@ -37,8 +38,8 @@ function ShareGuide({guide}) {
     {[['Facebook','https://www.facebook.com/sharer/sharer.php?u='+link],
       ['LinkedIn','https://www.linkedin.com/sharing/share-offsite/?url='+link],
       ['WhatsApp','https://api.whatsapp.com/send?text='+link]].map(([name,href])=>
-      <a key={name} href={href} target="_blank" rel="noopener noreferrer" className="py-3 underline">{name}</a>)}
-    <button className="rounded-lg bg-black px-4 py-3 text-white" onClick={async()=>{
+      <a key={name} data-guide-share={name} href={href} target="_blank" rel="noopener noreferrer" className="py-3 underline">{name}</a>)}
+    <button data-guide-share="copy" className="rounded-lg bg-black px-4 py-3 text-white" onClick={async()=>{
       try { await navigator.clipboard.writeText(url); setNotice('Link copied'); }
       catch { setNotice(url); }
     }}>Copy link</button>
@@ -47,6 +48,12 @@ function ShareGuide({guide}) {
 }
 
 export function GuidePage({ guide, logo, analytics }) {
+  const slug = Object.keys(posts).find(key=>posts[key]===guide);
+  const plan = paths[slug];
+  const [first, second] = plan?.next || Object.keys(posts).filter(k=>k!==slug).slice(0,2);
+  const quote = (service) => '/contact/?'+new URLSearchParams({
+    service, minutes:plan?.minutes || 20, videos:plan?.videos || 1, guide:slug.split('/').pop()
+  })+'#quote-request';
   return (
     <div className="min-h-screen bg-white text-[#121212]">
       <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-white focus:p-3">Skip to main content</a>
@@ -75,10 +82,11 @@ export function GuidePage({ guide, logo, analytics }) {
             </div>
           </header>
           <div className="mx-auto max-w-3xl space-y-8 px-5 py-10">
-            {guide.sections.map(([heading, copy]) => (
+            {guide.sections.map(([heading, copy],index) => (
               <section key={heading}>
                 <h2 className="font-heading text-xl font-bold">{heading}</h2>
                 {copy.split('\n\n').map((line,i)=><p key={i} className="mt-3 leading-relaxed text-[#404040]">{line}</p>)}
+                {index===1 && <p className="mt-4 text-sm font-semibold text-[#894000]">Related guide · <a data-guide-action="context" className="underline underline-offset-4" href={routePath(first)}>{posts[first].heading}</a></p>}
               </section>
             ))}
             {guide.grid && <div className="overflow-x-auto rounded-xl border border-neutral-200">
@@ -92,13 +100,22 @@ export function GuidePage({ guide, logo, analytics }) {
               <h2 className="font-heading text-xl font-bold">Checklist for your handoff</h2>
               <ul className="mt-3 list-disc space-y-2 pl-5">{guide.template.map(item => <li key={item}>{item}</li>)}</ul>
             </section>
-            {guide.grid ? <div className="flex flex-wrap items-center gap-5">
-              <a href={guide.links[0][0]} className="rounded-xl bg-[#ff9020] px-5 py-3 font-bold text-black hover:underline">{guide.links[0][1]} →</a>
-              <a className="font-bold text-[#994500] underline" href={guide.links[1][0]}>{guide.links[1][1]}</a>
-            </div> : <EditorialLinks links={guide.links} />}
+            <div data-guide-action="resource"><EditorialLinks links={guide.links.filter(([url])=>!guide.grid || (!url.startsWith('/contact/') && url!==routePath(first)))} /></div>
+            <aside className="rounded-2xl bg-[#191919] p-6 text-white">
+              <h2 className="text-2xl font-bold">{plan?.note || 'Plan your next video.'}</h2>
+              <p className="my-3 text-sm leading-relaxed text-neutral-200">Choose a starting point for {plan?.videos || 1} {(plan?.videos || 1)===1?'video':'videos'} of {plan?.minutes || 20} minutes each. You can change these details before sending your request.</p>
+              <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                {(plan?.service==='production'?['production','editing']:['editing','production']).map((service,i)=>
+                  <a key={service} data-guide-action={'quote_'+service} href={quote(service)} className={'rounded-xl p-4 hover:underline '+(i?'border border-white/40':'bg-[#ff982c] text-black')}>
+                    <span className="block text-sm">{service==='editing'?'I have a script and voice-over':'I have a topic'}</span>
+                    <strong className="mt-2 block">{service==='editing'?'Editing':'Production'} quote · from ${(plan?.minutes || 20)*(plan?.videos || 1)*(service==='editing'?1:2)} →</strong>
+                  </a>)}
+              </div>
+              <p className="mt-4 text-sm text-neutral-300">Starting estimates in USD. We confirm the scope and final cost with you.</p>
+            </aside>
             <ShareGuide guide={guide} />
-            <h2 className="text-xl font-bold">More from Learnify</h2>
-            <EditorialLinks links={Object.entries(posts).filter(([,p])=>p!==guide).sort(([a],[b])=>Number(b===guide.related)-Number(a===guide.related)).slice(0,2).map(([slug,p])=>[routePath(slug),p.heading])} />
+            <h2 className="text-xl font-bold">Continue reading</h2>
+            <div data-guide-action="related"><EditorialLinks links={[second, ...Object.keys(posts).filter(k=>k!==slug && k!==first && k!==second && posts[k].category===guide.category)].slice(0,2).map(k=>[routePath(k),posts[k].heading])} /></div>
           </div>
         </article>
       </main>

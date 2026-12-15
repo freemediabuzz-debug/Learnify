@@ -28,6 +28,7 @@ export default function Blog({logo, analytics}) {
       <div className="bg-[#151515] text-white">
         <div className="mx-auto max-w-6xl px-5 py-12 sm:py-16">
           <p className="text-xs font-bold uppercase tracking-widest text-orange-400">Learnify / Blog</p>
+          <a href="/blog/feed.xml" className="mt-3 inline-block text-sm text-orange-200 underline">Subscribe via RSS</a>
           <h1 className="mt-4 font-heading text-4xl font-extrabold tracking-tight sm:text-6xl">The creator’s edit<span className="text-orange-400">.</span></h1>
           <p className="mt-4 max-w-xl text-lg text-neutral-300">Plan your YouTube budget, brief your editor and review the final cut with practical guides from our production team.</p>
         </div>
@@ -41,7 +42,7 @@ export default function Blog({logo, analytics}) {
         <p role="status" className="my-5 text-sm text-neutral-600">{results.length ? results.length + (results.length===1?' guide':' guides') : 'No matches. Try another keyword or category.'}</p>
         <div className="grid gap-6 md:grid-cols-3">
           {results.slice((page-1)*pageSize,page*pageSize).map(([slug,p])=>{
-            return <a key={slug} href={routePath(slug)} className="group flex flex-col overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm hover:shadow-lg">
+            return <a data-guide-action="article" key={slug} href={routePath(slug)} className="group flex flex-col overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm hover:shadow-lg">
               <img src={p.image} alt={p.alt} width="1200" height="630" className="w-full"/>
               <div className="flex flex-1 flex-col p-6">
                 <p className="text-xs font-bold uppercase tracking-wider text-[#914200]">{p.category} · {minutes(p)} min read</p>
