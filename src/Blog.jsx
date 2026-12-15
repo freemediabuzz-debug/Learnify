@@ -31,7 +31,7 @@ export default function Blog({logo, analytics}) {
           <div>
             <p className="text-xs font-bold uppercase tracking-widest text-orange-300">Learnify / 33 guides with video</p>
             <h1 className="mt-4 font-heading text-4xl font-extrabold tracking-tight sm:text-6xl">Inside the Learnify <span className="text-orange-400">editing studio</span></h1>
-            <p className="mt-4 max-w-xl text-lg text-slate-200">How do you turn a royal archive, a celebrity interview or an engine diagram into a YouTube story? Watch selected videos, explore worked examples and copy a brief for your next production.</p>
+            <p className="mt-4 max-w-xl text-lg text-slate-200">How do you turn a royal archive, a celebrity interview or an engine diagram into a YouTube story? Watch portfolio samples, explore worked examples and copy a brief for your next production.</p>
             <div className="mt-6 flex flex-wrap items-center gap-5 font-semibold">
               <a href="#articles" className="rounded-xl bg-orange-400 px-4 py-3 text-black">Browse guides ↓</a>
               <a href="/portfolio/" className="underline">Our work</a>

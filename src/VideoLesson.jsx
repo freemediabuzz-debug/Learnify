@@ -1,3 +1,4 @@
+import { portfolioMedia } from './portfolio-media.js';
 import { useState } from 'react';
 import { PlayCircle, Clipboard, Check, ArrowUpRight } from 'lucide-react';
 
@@ -14,18 +15,19 @@ export function ChapterMenu({guide}) {
 }
 
 export function VideoLesson({lesson}) {
-  const {id,title,channel,watch,heading,scene,review}=lesson;
+  const {url,embed,platform}=portfolioMedia(lesson);
+  const {title,channel,watch,heading,scene,review}=lesson;
   return <>
     <section id="watch" className="scroll-mt-6 overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
       <div className="flex items-center justify-between gap-4 p-5 text-sm font-bold">
-        <h2 className="flex items-center gap-2"><PlayCircle className="text-orange-700"/> Watch the reference</h2>
-        <a data-guide-action="youtube" className="flex items-center gap-1 text-[#8d4200] underline" target="_blank" rel="noopener noreferrer" href={'https://www.youtube.com/watch?v='+id}>YouTube <ArrowUpRight size={16}/></a>
+        <h2 className="flex items-center gap-2"><PlayCircle className="text-orange-700"/> Portfolio sample</h2>
+        <a data-guide-action={platform.toLowerCase()} className="flex items-center gap-1 text-[#8d4200] underline" target="_blank" rel="noopener noreferrer" href={url}>{platform} <ArrowUpRight size={16}/></a>
       </div>
-      <iframe className="aspect-video w-full bg-black" width="800" height="450" style={{height:'auto'}} loading="lazy" src={'https://www.youtube-nocookie.com/embed/'+id} title={title+' — '+channel} referrerPolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
+      <iframe className="aspect-video w-full bg-black" width="800" height="450" style={{height:'auto'}} loading="lazy" src={embed} title={title+' — '+channel} referrerPolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
       <div className="p-5 sm:p-7">
-        <p className="text-sm font-bold text-[#854300]">Independent video · {channel}</p>
+        <p className="text-sm font-bold text-[#854300]">{channel==='Beyond Discovery'?'Previous client':'Media project'} · {channel}</p>
         <h3 className="mt-2 break-words text-lg font-bold">{title}</h3>
-        <p className="mt-4 border-l-4 border-orange-400 pl-4 leading-relaxed text-slate-700"><strong>As you watch. </strong>{watch}</p>
+        <p className="mt-4 border-l-4 border-orange-400 pl-4 leading-relaxed text-slate-700"><strong>Viewing tip · </strong>{watch}</p>
       </div>
     </section>
     <section id="example" className="scroll-mt-6">
