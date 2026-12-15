@@ -1393,7 +1393,7 @@ const PortfolioPage = () => {
           </div>
         </section>
         <EditorialSection heading="Three YouTube editing samples" id="documentary-samples" links={[
-          ['/documentary-video-editing/', 'Explore documentary editing'],
+          ['/blog/youtube-documentary-intro-editing/', 'The First 30 Seconds of a YouTube Documentary'],
           [buildQuotePath({ service: 'editing' }), 'Request a quote for a similar edit'],
         ]}>
           <ul className="space-y-4">
@@ -1598,8 +1598,14 @@ const ServicesPage = () => {
         </section>
         <section className="bg-[#F7F7F7] px-4 pb-12" aria-labelledby="service-types">
           <div className="mx-auto max-w-4xl">
-            <h2 id="service-types" className="font-heading text-2xl font-bold">Choose a service for your channel</h2>
-            <ServiceLinks />
+            <h2 id="service-types" className="font-heading text-2xl font-bold">YouTube editing and production guides</h2>
+            <EditorialLinks links={[
+              ['/blog/affordable-youtube-video-editing/', 'Affordable YouTube Video Editing'],
+              ['/blog/30-minute-documentary-editing/', 'How to Edit a 30-Minute Documentary'],
+              ['/blog/faceless-youtube-production-team/', 'Building a Faceless YouTube Channel'],
+              ['/blog/editing-vs-complete-production/', 'Editing Only or Complete Production?'],
+              ['/blog/outsource-youtube-editing-style/', 'Outsourcing Without Losing Your Style'],
+            ]} />
             <div className="mt-7">
               <h3 className="font-heading text-lg font-bold">Prepare your production brief</h3>
               <GuideLinks />
@@ -1607,8 +1613,12 @@ const ServicesPage = () => {
             <div id="motion-graphics" className="mt-7 scroll-mt-28">
               <h3 className="font-heading text-lg font-bold">Motion graphics and animation</h3>
               <p className="mt-2 text-[#525252]">For animated titles, timelines, diagrams or lower thirds, send your brand assets, the text or data to show and an example of the motion you want. We discuss the required graphics when confirming the production scope.</p>
-              <EditorialLinks links={[['/complete-video-production/', 'See complete production inclusions'], ['/pricing/', 'Estimate your project cost']]} />
+              <EditorialLinks links={[['/blog/youtube-motion-graphics-data/', 'Motion Graphics for YouTube Data Stories'], ['/pricing/', 'Estimate your project cost']]} />
             </div>
+            <details className="col-span-full border-t border-neutral-200 pt-5">
+              <summary className="cursor-pointer py-2 font-semibold text-[#994500] hover:underline">View all editing and production services</summary>
+              <ServiceLinks />
+            </details>
           </div>
         </section>
         <div className="bg-[#F7F7F7] px-4 pb-16 text-center">
