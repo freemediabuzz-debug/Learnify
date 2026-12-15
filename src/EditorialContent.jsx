@@ -142,7 +142,7 @@ export function GuidePage({ guide, logo, analytics, buildWhatsAppLink }) {
               <div className="mt-5 grid gap-5 sm:grid-cols-2">
                 {[second,...Object.keys(posts).filter(k=>k!==slug && k!==first && k!==second).sort((a,b)=>Number(posts[b].category===guide.category)-Number(posts[a].category===guide.category))].slice(0,2).map(k=>
                   <a key={k} className="story-card flex flex-col overflow-hidden rounded-2xl bg-white" href={routePath(k)}>
-                    <img src={posts[k].image} alt="" loading="lazy" width="1200" height="630" className="w-full"/>
+                    <img src={posts[k].image} alt={posts[k].alt} loading="lazy" width="1200" height="630" className="w-full"/>
                     <strong className="p-5 text-lg">{posts[k].heading}</strong>
                     <span className="action read-link ink mx-5 mb-5 mt-auto self-start">Read guide <ArrowRight/></span>
                   </a>)}
