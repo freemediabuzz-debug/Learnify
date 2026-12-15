@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { posts, guides, routePath } from './page-content.js';
 
 export const EditorialLinks = ({ links }) => (
@@ -26,6 +27,25 @@ export function GuideLinks() {
   return <EditorialLinks links={Object.entries(guides).map(([slug, guide]) => [routePath(slug), guide.heading])} />;
 }
 
+function ShareGuide({guide}) {
+  const [notice,setNotice] = useState('');
+  const slug = Object.keys(posts).find(key=>posts[key]===guide);
+  const url = 'https://learnify.dpdns.org'+routePath(slug);
+  const link = encodeURIComponent(url);
+  return <div className="flex flex-wrap items-center gap-4 text-sm font-semibold">
+    <span>Share this guide</span>
+    {[['Facebook','https://www.facebook.com/sharer/sharer.php?u='+link],
+      ['LinkedIn','https://www.linkedin.com/sharing/share-offsite/?url='+link],
+      ['WhatsApp','https://api.whatsapp.com/send?text='+link]].map(([name,href])=>
+      <a key={name} href={href} target="_blank" rel="noopener noreferrer" className="py-3 underline">{name}</a>)}
+    <button className="rounded-lg bg-black px-4 py-3 text-white" onClick={async()=>{
+      try { await navigator.clipboard.writeText(url); setNotice('Link copied'); }
+      catch { setNotice(url); }
+    }}>Copy link</button>
+    <span role="status" className="break-all">{notice}</span>
+  </div>;
+}
+
 export function GuidePage({ guide, logo, analytics }) {
   return (
     <div className="min-h-screen bg-white text-[#121212]">
@@ -50,6 +70,8 @@ export function GuidePage({ guide, logo, analytics }) {
               <h1 className="font-heading text-3xl font-extrabold tracking-tight sm:text-5xl">{guide.heading}</h1>
               <p className="mt-4 text-lg leading-relaxed text-[#404040]">{guide.intro}</p>
               <a href="/about/" className="mt-4 inline-block text-sm font-semibold text-[#994500] underline">Learnify production team</a>
+              <p className="mt-2 text-sm">Blog edition published <time dateTime={guide.published}>{new Date(guide.published).toLocaleDateString('en-US',{dateStyle:'long',timeZone:'UTC'})}</time></p>
+              <img className="mt-6 w-full rounded-xl" width="1200" height="630" src={guide.image} alt={guide.heading}/>
             </div>
           </header>
           <div className="mx-auto max-w-3xl space-y-8 px-5 py-10">
@@ -64,6 +86,7 @@ export function GuidePage({ guide, logo, analytics }) {
               <ul className="mt-3 list-disc space-y-2 pl-5">{guide.template.map(item => <li key={item}>{item}</li>)}</ul>
             </section>
             <EditorialLinks links={guide.links} />
+            <ShareGuide guide={guide} />
             <h2 className="text-xl font-bold">More from Learnify</h2>
             <EditorialLinks links={Object.entries(posts).filter(([,p])=>p!==guide).slice(0,2).map(([slug,p])=>[routePath(slug),p.heading])} />
           </div>

@@ -74,13 +74,17 @@ for (const [path, metadata] of pages) {
     pageSchema.itemListElement[2].position = 3;
     graph['@graph'].push({'@type':'BlogPosting',url,headline:post.heading,description:post.description,
       mainEntityOfPage:url,author:{'@type':'Organization',name:'Learnify',url:base+'/about/'},
-      image:base+'/social-preview.png',isPartOf:{'@id':base+'/blog/#blog'}});
+      image:base+post.image,datePublished:post.published,isPartOf:{'@id':base+'/blog/#blog'}});
   }
   if (path === '/blog/') {
     graph['@graph'].push({'@type':'Blog','@id':url+'#blog',url,name:metadata.title,
-      blogPost:Object.keys(posts).map(slug=>({'@type':'BlogPosting',url:base+routePath(slug),headline:posts[slug].heading}))});
+      blogPost:Object.keys(posts).map(slug=>({'@type':'BlogPosting',url:base+routePath(slug),headline:posts[slug].heading,image:base+posts[slug].image,datePublished:posts[slug].published}))});
   }
-  const source = (post ? template.replace('property="og:type" content="website"', 'property="og:type" content="article"') : template).replace(schemaMatch[1], () => JSON.stringify(graph).replaceAll('<', '\\u003c'));
+  if (post && !existsSync('dist'+post.image)) throw Error('Missing preview '+post.image);
+  const source = (post ? template.replaceAll('/social-preview.png',post.image)
+    .replace('property="og:image:type" content="image/png"','property="og:image:type" content="image/webp"')
+    .replace(/<meta property="og:image:alt"[^>]*>/,'<meta property="og:image:alt" content="'+escapeHtml(post.heading)+'" />')
+    .replace('property="og:type" content="website"', 'property="og:type" content="article"') : template).replace(schemaMatch[1], () => JSON.stringify(graph).replaceAll('<', '\\u003c'));
   const html = setMetadata(source, metadata, url).replace('<div id="root"></div>', () => '<div id="root">' + markup + '</div>');
   if (!html.includes('<title>' + escapeHtml(metadata.title) + '</title>') || !html.includes('name="description" content="' + escapeHtml(metadata.description) + '"') || !html.includes('rel="canonical" href="' + url + '"') || !html.includes('property="og:url" content="' + url + '"')) {
     throw Error('Missing or inconsistent page metadata: ' + path);
