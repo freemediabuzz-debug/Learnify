@@ -1,3 +1,4 @@
+import { validQuoteDuration, validQuoteQuantity } from './quote.js';
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import ServiceLandingPage, { ServiceLinks } from './ServiceLandingPage.jsx';
 import { servicePages } from './service-pages.js';
@@ -104,8 +105,6 @@ const QUOTE_LIMITS = { fullName: 100, email: 254, channelName: 150, channelUrl: 
 const QUOTE_PATH = '/contact/#quote-request';
 const QUOTE_NOTES_KEY = 'learnify_quote_calculator_notes';
 
-const validQuoteDuration = minutes => Number.isFinite(minutes) && minutes >= 0.5 && minutes <= 600;
-const validQuoteQuantity = videos => Number.isSafeInteger(videos) && videos >= 1 && videos <= 100;
 
 const buildQuotePath = (params) => {
   const query = new URLSearchParams(params).toString();
@@ -969,61 +968,9 @@ const PortfolioModal = ({ project, onClose }) => {
  * Dedicated pricing route. Uses a hash route so the page works on GitHub Pages
  * and custom-domain hosting without requiring server-side rewrite rules.
  */
-const CalculatorQuoteActions = ({ service, minutes, videos, total, requirements, valid }) => {
-  const query = { service: service === 'Professional Video Editing' ? 'editing' : 'production', minutes, videos };
-  const href = buildQuotePath(query);
-
-  const saveEstimate = () => {
-    try {
-      sessionStorage.setItem(QUOTE_NOTES_KEY, JSON.stringify({
-        search: `?${new URLSearchParams(query)}`,
-        notes: requirements.trim()
-      }));
-    } catch {
-      // The quote link still carries the package, duration and quantity.
-    }
-    trackEvent('calculator_quote_request', {
-      service_package: service, value: total, currency: 'USD', number_of_videos: videos
-    });
-  };
-
-  const whatsappUrl = valid ? buildWhatsAppLink([
-    'Hello Learnify! I would like to request a quote.',
-    `Service: ${service}`,
-    `Video duration: ${minutes} minutes`,
-    `Number of videos: ${videos}`,
-    `Estimated base price: ${formatCurrency(total)} USD`
-  ].join('\n')) : undefined;
-
-  return (
-    <div className="grid gap-2">
-      {valid ? (
-        <a href={href} onClick={saveEstimate} className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-[#FF8500] px-4 py-3 text-center text-sm font-bold text-[#121212] hover:bg-[#FFAA45] focus-visible:ring-2 focus-visible:ring-white">
-          Request a Quote with This Estimate <ArrowRight className="h-4 w-4 shrink-0" />
-        </a>
-      ) : (
-        <button type="button" disabled className="min-h-[52px] rounded-xl bg-[#FF8500]/50 px-4 py-3 text-sm font-bold text-black">Enter a valid duration and quantity</button>
-      )}
-      {valid && <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-white/30 px-4 py-2 text-sm font-semibold text-white hover:border-[#FF8500] focus-visible:ring-2 focus-visible:ring-white">Ask on WhatsApp <ArrowUpRight className="h-4 w-4" /></a>}
-    </div>
-  );
-};
-
-const PricingPage = () => {
-  const [service, setService] = useState(() => prefersEditingPackage() ? 'Professional Video Editing' : 'Complete Video Production');
-  const [duration, setDuration] = useState('20');
-  const [quantity, setQuantity] = useState('1');
-  const [requirements, setRequirements] = useState('');
-  const rate = service === 'Complete Video Production' ? 2 : 1;
-  const minutes = Number(duration);
-  const videos = Number(quantity);
-  const validDuration = validQuoteDuration(minutes);
-  const validQuantity = validQuoteQuantity(videos);
-  const safeMinutes = validDuration ? minutes : 0;
-  const safeVideos = validQuantity ? videos : 0;
-  const total = rate * safeMinutes * safeVideos;
-  const openPricingWhatsApp = () => {
-    if (!validDuration || !validQuantity) return;
+const openEstimate = (service, minutes, videos, total, requirements) => {
+    const rate = service === 'Complete Video Production' ? 2 : 1;
+    if (!validQuoteDuration(minutes) || !validQuoteQuantity(videos)) return;
     // Build free-text notes only on click, outside link tracking and page markup.
     const message = [
       'Hi Learnify! I would like a quote for this project.',
@@ -1045,6 +992,77 @@ const PricingPage = () => {
     });
     trackEvent('contact_click', { method: 'whatsapp', source: window.location.pathname });
   };
+
+const CalculatorQuoteActions = ({ service, minutes, videos, total, requirements, valid }) => {
+  const query = { service: service === 'Professional Video Editing' ? 'editing' : 'production', minutes, videos };
+  const href = buildQuotePath(query);
+
+  const saveEstimate = () => {
+    try {
+      sessionStorage.setItem(QUOTE_NOTES_KEY, JSON.stringify({
+        search: `?${new URLSearchParams(query)}`,
+        notes: requirements.trim()
+      }));
+    } catch {
+      // The quote link still carries the package, duration and quantity.
+    }
+    trackEvent('calculator_quote_request', {
+      service_package: service, value: total, currency: 'USD', number_of_videos: videos
+    });
+  };
+
+  return (
+    <div className="grid gap-2">
+      <button type="button" disabled={!valid}
+        onClick={() => openEstimate(service, minutes, videos, total, requirements)}
+        className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-[#FF982C] px-4 py-3 text-center text-sm font-bold text-[#121212] hover:bg-[#FFB456] disabled:opacity-50">
+        <MessageSquare size={18} aria-hidden="true" />
+        {valid ? 'Get quote on WhatsApp' : 'Enter a valid duration and quantity'}
+      </button>
+      {valid && <>
+        <p className="text-center text-xs leading-5 text-neutral-300">Review your estimate and project notes in WhatsApp before sending.</p>
+        <a href={href} onClick={saveEstimate} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-white/30 px-4 py-2 text-sm font-semibold text-white hover:border-white">
+          Request a written quote by email <ArrowRight size={16} />
+        </a>
+      </>}
+    </div>
+  );
+};
+
+function MobileNavigation() {
+  const toggle = useRef(null);
+  const [open, setOpen] = useState(false);
+  return <div className="border-t border-white/10 px-4 lg:hidden" onKeyDown={event=>{
+    if(event.key==='Escape'){setOpen(false);toggle.current.focus()}
+  }}>
+    <button type="button" aria-expanded={open} aria-controls="page-menu" ref={toggle}
+      onClick={()=>setOpen(!open)} className="flex min-h-11 w-full items-center justify-between text-sm font-bold text-white">
+      {open?'Close menu':'Menu'}{open?<X size={18}/>:<Menu size={18}/>}
+    </button>
+    <nav id="page-menu" aria-label="Mobile page navigation" hidden={!open}>
+      <div className="grid max-h-[55vh] grid-cols-2 gap-2 overflow-y-auto pb-3">
+        {['Home','About','Services','Portfolio','Pricing','Blog','Team','Contact'].map(label=>
+          <a key={label} className="flex min-h-11 items-center justify-center rounded-lg bg-white/10 text-sm font-semibold text-white hover:text-orange-300"
+            href={label==='Home'?'/':'/'+label.toLowerCase()+'/'}>{label}</a>)}
+      </div>
+    </nav>
+  </div>
+}
+
+const PricingPage = () => {
+  const [service, setService] = useState(() => prefersEditingPackage() ? 'Professional Video Editing' : 'Complete Video Production');
+  const [duration, setDuration] = useState('20');
+  const [quantity, setQuantity] = useState('1');
+  const [requirements, setRequirements] = useState('');
+  const rate = service === 'Complete Video Production' ? 2 : 1;
+  const minutes = Number(duration);
+  const videos = Number(quantity);
+  const validDuration = validQuoteDuration(minutes);
+  const validQuantity = validQuoteQuantity(videos);
+  const safeMinutes = validDuration ? minutes : 0;
+  const safeVideos = validQuantity ? videos : 0;
+  const total = rate * safeMinutes * safeVideos;
+  const openPricingWhatsApp = () => openEstimate(service, minutes, videos, total, requirements);
   const navItems = [
     ['Home', '/'], ['About', '/about/'], ['Services', '/services/'],
     ['Portfolio', '/portfolio/'], ['Pricing', '/pricing/'],
@@ -1073,11 +1091,9 @@ const PricingPage = () => {
           <nav aria-label="Pricing page navigation" className="hidden items-center gap-1 rounded-2xl border border-white/10 bg-white/5 p-1.5 lg:flex">
             {navItems.map(([label, href]) => <a key={label} href={href} aria-current={label === 'Pricing' ? 'page' : undefined} className={`rounded-xl px-3 py-2.5 text-sm font-medium transition hover:bg-white/10 hover:text-[#FFAA45] ${label === 'Pricing' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#E5E5E5]'}`}>{label}</a>)}
           </nav>
-          <a href={QUOTE_PATH} className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#FF8500] px-4 py-2.5 text-sm font-bold text-[#121212] transition hover:bg-[#ff9624]">Get a Quote <ArrowRight className="h-4 w-4" /></a>
+          <a href="/pricing/#estimate" className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#FF8500] px-4 py-2.5 text-sm font-bold text-[#121212] transition hover:bg-[#ff9624]">Get a Quote <ArrowRight className="h-4 w-4" /></a>
         </div>
-        <nav aria-label="Mobile page navigation" className="flex gap-2 overflow-x-auto border-t border-white/10 px-4 py-2 lg:hidden">
-          {navItems.map(([label, href]) => <a key={label} href={href} className={`whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold ${label === 'Pricing' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#D4D4D4]'}`}>{label}</a>)}
-        </nav>
+        <MobileNavigation />
       </header>
 
       <main id="main-content">
@@ -1117,7 +1133,7 @@ const PricingPage = () => {
                 <div className="flex items-center gap-3"><div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FF8500] text-[#121212]"><Calculator className="h-5 w-5" /></div><div><h2 className="text-lg font-bold sm:text-xl">Instant Project Price Calculator</h2><p className="text-xs text-[#A3A3A3]">Calculate your estimated base price in real time</p></div></div>
                 <div className="mt-6 space-y-5">
                   <div><p className="text-xs font-semibold uppercase tracking-wider text-[#D4D4D4]">1. Service Package</p><div className="mt-2 grid gap-2 sm:grid-cols-2">{[['Professional Video Editing','$1 / minute'],['Complete Video Production','$2 / minute']].map(([name,sub]) => <button key={name} type="button" onClick={() => setService(name)} aria-pressed={service === name} className={`rounded-xl border p-3.5 text-left transition ${service === name ? 'border-[#FF8500] bg-[#FF8500]/15 text-white' : 'border-[#333] bg-[#1E1E1E] text-[#D4D4D4]'}`}><span className="block text-xs font-bold">{name}</span><span className="mt-1 block text-[11px] font-semibold text-[#FF8500]">{sub}</span></button>)}</div></div>
-                  <div className="grid gap-4 sm:grid-cols-2"><label className="text-xs font-semibold uppercase tracking-wider text-[#D4D4D4]">2. Video Duration (Minutes)<input type="number" min="0.5" max="600" step="0.5" value={duration} onChange={e => setDuration(e.target.value)} className="mt-2 min-h-[46px] w-full rounded-xl border border-[#333] bg-[#1E1E1E] px-4 py-2.5 text-sm text-white" />{!validDuration && <span className="mt-1 block text-amber-400">Enter 0.5–600 minutes.</span>}</label><label className="text-xs font-semibold uppercase tracking-wider text-[#D4D4D4]">3. Number of Videos<input type="number" min="1" max="100" step="1" value={quantity} onChange={e => setQuantity(e.target.value)} className="mt-2 min-h-[46px] w-full rounded-xl border border-[#333] bg-[#1E1E1E] px-4 py-2.5 text-sm text-white" />{!validQuantity && <span className="mt-1 block text-amber-400">Enter a whole number from 1–100.</span>}</label></div>
+                  <div className="grid gap-4 sm:grid-cols-2"><label className="text-xs font-semibold uppercase tracking-wider text-[#D4D4D4]">2. Video Duration (Minutes)<input type="number" min="0.5" max="600" step="0.01" value={duration} onChange={e => setDuration(e.target.value)} className="mt-2 min-h-[46px] w-full rounded-xl border border-[#333] bg-[#1E1E1E] px-4 py-2.5 text-sm text-white" />{!validDuration && <span className="mt-1 block text-amber-400">Enter 0.5–600 minutes with up to two decimal places.</span>}</label><label className="text-xs font-semibold uppercase tracking-wider text-[#D4D4D4]">3. Number of Videos<input type="number" min="1" max="100" step="1" value={quantity} onChange={e => setQuantity(e.target.value)} className="mt-2 min-h-[46px] w-full rounded-xl border border-[#333] bg-[#1E1E1E] px-4 py-2.5 text-sm text-white" />{!validQuantity && <span className="mt-1 block text-amber-400">Enter a whole number from 1–100.</span>}</label></div>
                   <label className="block text-xs font-semibold uppercase tracking-wider text-[#D4D4D4]">4. Optional Project Requirements<textarea rows="2" maxLength={QUOTE_LIMITS.projectDescription} value={requirements} onChange={e => setRequirements(e.target.value)} placeholder="e.g., Documentary pacing, style references, or target schedule..." className="mt-2 w-full rounded-xl border border-[#333] bg-[#1E1E1E] px-4 py-2.5 text-sm text-white placeholder-[#737373]" /></label>
                   <div aria-live="polite" className="rounded-2xl border border-[#FF8500]/40 bg-[#121212] p-4 sm:p-5"><div className="flex justify-between gap-3 text-xs text-[#A3A3A3]"><span>Selected Package</span><strong className="text-right text-white">{service}</strong></div><div className="mt-2 flex justify-between text-xs text-[#A3A3A3]"><span>Rate Per Minute</span><strong className="text-white">${rate} USD / min</strong></div><div className="mt-2 flex justify-between text-xs text-[#A3A3A3]"><span>Price Per Video</span><strong className="text-white">{formatCurrency(rate * safeMinutes)} USD</strong></div><div className="mt-2 flex justify-between text-xs text-[#A3A3A3]"><span>Number of Videos</span><strong className="text-white">{safeVideos}</strong></div><div className="mt-4 flex flex-wrap items-baseline justify-between gap-3 border-t border-[#FF8500]/30 pt-5"><div><span className="block text-xs font-semibold uppercase tracking-wider text-[#FF8500]">Estimated Base Price</span><span className="text-[11px] text-[#A3A3A3]">Based on final video duration</span></div><strong className="text-3xl text-[#FF8500]">{formatCurrency(total)} <span className="text-sm">USD</span></strong></div></div>
                   <div className="grid gap-3">
@@ -1190,14 +1206,12 @@ const PortfolioPage = () => {
           <nav aria-label="Portfolio page navigation" className="hidden items-center gap-1 rounded-2xl border border-white/10 bg-white/5 p-1.5 lg:flex">
             {[['Home','/'],['About','/about/'],['Services','/services/'],['Portfolio','/portfolio/'],['Pricing','/pricing/'],['Blog','/blog/'], ['Team','/team/'],['Contact','/contact/']].map(([label,href]) => <a key={label} href={href} aria-current={label === 'Portfolio' ? 'page' : undefined} className={`rounded-xl px-3 py-2.5 text-sm font-medium transition hover:bg-white/10 hover:text-[#FFAA45] ${label === 'Portfolio' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#E5E5E5]'}`}>{label}</a>)}
           </nav>
-          <a href={QUOTE_PATH} className="group relative isolate inline-flex min-h-[44px] items-center justify-center gap-2 overflow-hidden rounded-xl border border-[#FFAA45]/80 bg-gradient-to-br from-[#FFB34D] via-[#FF8500] to-[#F57200] px-3 py-1.5 text-left text-[#121212] shadow-[0_4px_20px_rgba(255,133,0,0.3)] transition duration-300 hover:shadow-[0_6px_28px_rgba(255,133,0,0.55)] motion-safe:hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFAA45]"><span aria-hidden="true" className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:translate-x-full" />
+          <a href="/pricing/#estimate" className="group relative isolate inline-flex min-h-[44px] items-center justify-center gap-2 overflow-hidden rounded-xl border border-[#FFAA45]/80 bg-gradient-to-br from-[#FFB34D] via-[#FF8500] to-[#F57200] px-3 py-1.5 text-left text-[#121212] shadow-[0_4px_20px_rgba(255,133,0,0.3)] transition duration-300 hover:shadow-[0_6px_28px_rgba(255,133,0,0.55)] motion-safe:hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFAA45]"><span aria-hidden="true" className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:translate-x-full" />
               <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#191919] text-[#FFAA45]"><Calculator className="h-4 w-4" aria-hidden="true" /></span>
               <span className="relative whitespace-nowrap"><span className="block text-sm font-extrabold leading-tight">Get a Quote</span></span>
               <ArrowUpRight aria-hidden="true" className="relative h-4 w-4 shrink-0 motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" /></a>
         </div>
-        <nav aria-label="Mobile page navigation" className="flex gap-2 overflow-x-auto border-t border-white/10 px-4 py-2 lg:hidden">
-          {[['Home','/'],['About','/about/'],['Services','/services/'],['Portfolio','/portfolio/'],['Pricing','/pricing/'],['Blog','/blog/'], ['Team','/team/'],['Contact','/contact/']].map(([label,href]) => <a key={label} href={href} className={`whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold ${label === 'Portfolio' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#D4D4D4]'}`}>{label}</a>)}
-        </nav>
+        <MobileNavigation />
       </header>
       <main id="main-content">
         <section id="portfolio" className="bg-[radial-gradient(ellipse_at_top_right,_#35210f_0%,_#121212_42%)] py-20 text-white sm:py-28">
@@ -1248,7 +1262,7 @@ const PortfolioPage = () => {
 
             {portfolioFilter === 'All Projects' && (
               <div className="mt-12 rounded-3xl border border-[#FF8500]/25 bg-[#1A1A1A] p-5 shadow-xl sm:p-8">
-                <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#FF8500]"><Sparkles className="h-4 w-4" /> Curated showcase</div><h3 className="text-2xl font-extrabold text-white sm:text-3xl">Featured Projects</h3>
+                <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#FF8500]"><Sparkles className="h-4 w-4" /> Curated showcase</div><h2 className="text-2xl font-extrabold text-white sm:text-3xl">Featured Projects</h2>
                 <p className="mt-1 text-sm text-[#A3A3A3]">Explore selected examples across our media projects.</p>
                 <div className="mt-6 grid gap-5 sm:grid-cols-3">
                   {[PORTFOLIO_PROJECTS[0], PORTFOLIO_PROJECTS[6], PORTFOLIO_PROJECTS[9]].map(project => (
@@ -1291,6 +1305,7 @@ const PortfolioPage = () => {
                   <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#2A2A2A] px-6 py-4">
                     <button
                       type="button"
+                      aria-label={`Project Preview — ${project.title}`}
                       onClick={() => { trackEvent('portfolio_preview'); setSelectedProject(project); }}
                       className="inline-flex min-h-[42px] items-center gap-1.5 text-sm font-semibold text-white transition hover:text-[#FF8500]"
                     >
@@ -1443,14 +1458,12 @@ const ServicesPage = () => {
           <nav aria-label="Services page navigation" className="hidden items-center gap-1 rounded-2xl border border-white/10 bg-white/5 p-1.5 lg:flex">
             {[['Home','/'],['About','/about/'],['Services','/services/'],['Portfolio','/portfolio/'],['Pricing','/pricing/'],['Blog','/blog/'], ['Team','/team/'],['Contact','/contact/']].map(([label,href]) => <a key={label} href={href} aria-current={label === 'Services' ? 'page' : undefined} className={`rounded-xl px-3 py-2.5 text-sm font-medium transition hover:bg-white/10 hover:text-[#FFAA45] ${label === 'Services' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#E5E5E5]'}`}>{label}</a>)}
           </nav>
-          <a href={QUOTE_PATH} className="group relative isolate inline-flex min-h-[44px] items-center justify-center gap-2 overflow-hidden rounded-xl border border-[#FFAA45]/80 bg-gradient-to-br from-[#FFB34D] via-[#FF8500] to-[#F57200] px-3 py-1.5 text-left text-[#121212] shadow-[0_4px_20px_rgba(255,133,0,0.3)] transition duration-300 hover:shadow-[0_6px_28px_rgba(255,133,0,0.55)] motion-safe:hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFAA45]"><span aria-hidden="true" className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:translate-x-full" />
+          <a href="/pricing/#estimate" className="group relative isolate inline-flex min-h-[44px] items-center justify-center gap-2 overflow-hidden rounded-xl border border-[#FFAA45]/80 bg-gradient-to-br from-[#FFB34D] via-[#FF8500] to-[#F57200] px-3 py-1.5 text-left text-[#121212] shadow-[0_4px_20px_rgba(255,133,0,0.3)] transition duration-300 hover:shadow-[0_6px_28px_rgba(255,133,0,0.55)] motion-safe:hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFAA45]"><span aria-hidden="true" className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:translate-x-full" />
               <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#191919] text-[#FFAA45]"><Calculator className="h-4 w-4" aria-hidden="true" /></span>
               <span className="relative whitespace-nowrap"><span className="block text-sm font-extrabold leading-tight">Get a Quote</span></span>
               <ArrowUpRight aria-hidden="true" className="relative h-4 w-4 shrink-0 motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" /></a>
         </div>
-        <nav aria-label="Mobile page navigation" className="flex gap-2 overflow-x-auto border-t border-white/10 px-4 py-2 lg:hidden">
-          {[['Home','/'],['About','/about/'],['Services','/services/'],['Portfolio','/portfolio/'],['Pricing','/pricing/'],['Blog','/blog/'], ['Team','/team/'],['Contact','/contact/']].map(([label,href]) => <a key={label} href={href} className={`whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold ${label === 'Services' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#D4D4D4]'}`}>{label}</a>)}
-        </nav>
+        <MobileNavigation />
       </header>
       <main id="main-content">
         <section id="services" className="relative overflow-hidden bg-[#F7F7F7] py-20 sm:py-28">
@@ -1503,7 +1516,7 @@ const ServicesPage = () => {
                       )}
                     </div>
 
-                    <h3 className="mt-3 text-2xl font-extrabold tracking-tight text-[#121212] sm:text-3xl">{pkg.name}</h3>
+                    <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-[#121212] sm:text-3xl">{pkg.name}</h2>
                     <div className={`mt-5 rounded-2xl p-5 ${pkg.highlighted ? 'bg-[#121212] text-white' : 'bg-[#F5F5F5] text-[#121212]'}`}>
                       <p className="text-xs font-semibold uppercase tracking-widest opacity-80">Starting at</p>
                       <p className="mt-1 flex flex-wrap items-baseline gap-2"><span className={`font-heading text-5xl font-extrabold ${pkg.highlighted ? 'text-[#FF8500]' : 'text-[#A64B00]'}`}>${pkg.rate}</span><span className="text-sm font-semibold">/ minute</span></p>
@@ -1536,7 +1549,7 @@ const ServicesPage = () => {
                       </p>
                       <ul className="mt-4 grid grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2">
                         {pkg.deliverables.map((item) => (
-                          <li key={item} className="flex items-start gap-2.5 rounded-lg bg-[#FAFAFA] p-2.5 text-sm leading-relaxed text-[#303030]">
+                          <li key={item} id={({ 'Engaging Scriptwriting':'scriptwriting', 'AI-Generated Voice-over':'voice-over', 'Background Music and Sound Effects':'sound-design' })[item]} className="scroll-mt-36 flex items-start gap-2.5 rounded-lg bg-[#FAFAFA] p-2.5 text-sm leading-relaxed text-[#303030]">
                             <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#A64B00]" />
                             <span>{item}</span>
                           </li>
@@ -1633,14 +1646,12 @@ const TeamPage = () => {
           <nav aria-label="Team page navigation" className="hidden items-center gap-1 rounded-2xl border border-white/10 bg-white/5 p-1.5 lg:flex">
             {[['Home','/'],['About','/about/'],['Services','/services/'],['Portfolio','/portfolio/'],['Pricing','/pricing/'],['Blog','/blog/'], ['Team','/team/'],['Contact','/contact/']].map(([label,href]) => <a key={label} href={href} aria-current={label === 'Team' ? 'page' : undefined} className={`rounded-xl px-3 py-2.5 text-sm font-medium transition hover:bg-white/10 hover:text-[#FFAA45] ${label === 'Team' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#E5E5E5]'}`}>{label}</a>)}
           </nav>
-          <a href={QUOTE_PATH} className="group relative isolate inline-flex min-h-[44px] items-center justify-center gap-2 overflow-hidden rounded-xl border border-[#FFAA45]/80 bg-gradient-to-br from-[#FFB34D] via-[#FF8500] to-[#F57200] px-3 py-1.5 text-left text-[#121212] shadow-[0_4px_20px_rgba(255,133,0,0.3)] transition duration-300 hover:shadow-[0_6px_28px_rgba(255,133,0,0.55)] motion-safe:hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFAA45]"><span aria-hidden="true" className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:translate-x-full" />
+          <a href="/pricing/#estimate" className="group relative isolate inline-flex min-h-[44px] items-center justify-center gap-2 overflow-hidden rounded-xl border border-[#FFAA45]/80 bg-gradient-to-br from-[#FFB34D] via-[#FF8500] to-[#F57200] px-3 py-1.5 text-left text-[#121212] shadow-[0_4px_20px_rgba(255,133,0,0.3)] transition duration-300 hover:shadow-[0_6px_28px_rgba(255,133,0,0.55)] motion-safe:hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFAA45]"><span aria-hidden="true" className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:translate-x-full" />
               <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#191919] text-[#FFAA45]"><Calculator className="h-4 w-4" aria-hidden="true" /></span>
               <span className="relative whitespace-nowrap"><span className="block text-sm font-extrabold leading-tight">Get a Quote</span></span>
               <ArrowUpRight aria-hidden="true" className="relative h-4 w-4 shrink-0 motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" /></a>
         </div>
-        <nav aria-label="Mobile page navigation" className="flex gap-2 overflow-x-auto border-t border-white/10 px-4 py-2 lg:hidden">
-          {[['Home','/'],['About','/about/'],['Services','/services/'],['Portfolio','/portfolio/'],['Pricing','/pricing/'],['Blog','/blog/'], ['Team','/team/'],['Contact','/contact/']].map(([label,href]) => <a key={label} href={href} className={`whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold ${label === 'Team' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#D4D4D4]'}`}>{label}</a>)}
-        </nav>
+        <MobileNavigation />
       </header>
       <main id="main-content">
         <div className="bg-[#121212] px-4 py-12 text-center text-white sm:py-16">
@@ -1765,9 +1776,7 @@ const InquiryPage = ({
           </nav>
           <a href={defaultWhatsAppHref} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#FF8500] px-4 py-2.5 text-sm font-bold text-[#121212] transition hover:bg-[#ff9624]">WhatsApp Us <ExternalLink className="h-4 w-4" /></a>
         </div>
-        <nav aria-label="Mobile page navigation" className="flex gap-2 overflow-x-auto border-t border-white/10 px-4 py-2 lg:hidden">
-          {[['Home','/'],['Services','/services/'],['Portfolio','/portfolio/'],['Pricing','/pricing/'],['Blog','/blog/'], ['Team','/team/'],['Contact','/contact/']].map(([label,href]) => <a key={label} href={href} className={`whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold ${label === 'Contact' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#D4D4D4]'}`}>{label}</a>)}
-        </nav>
+        <MobileNavigation />
       </header>
       <main id="main-content">
         <div className="bg-[#121212] px-4 py-12 text-center text-white sm:py-16">
@@ -2048,7 +2057,7 @@ const InquiryPage = ({
                         max="600"
                         type="number"
                         min="0.5"
-                        step="0.5"
+                        step="0.01"
                         required
                         value={formData.duration}
                         onChange={(e) => handleFormChange('duration', e.target.value)}
@@ -2200,12 +2209,12 @@ const AboutPage = () => {
         <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:min-h-20 sm:px-6 lg:px-8">
           <a href="/" aria-label="Learnify Home — Creative Production" className="inline-flex items-center gap-3 rounded-lg"><span className="rounded-xl border border-white/10 bg-white px-3 py-2"><LearnifyLogo variant="light" className="h-7 w-auto sm:h-8" /></span><span className="hidden border-l border-white/15 pl-3 text-[10px] font-semibold uppercase leading-tight tracking-widest text-[#D4D4D4] sm:block">Creative <br/>Production</span></a>
           <nav aria-label="About page navigation" className="hidden items-center gap-1 rounded-2xl border border-white/10 bg-white/5 p-1.5 lg:flex">{nav.map(([label,href]) => <a key={label} href={href} aria-current={label === 'About' ? 'page' : undefined} className={`rounded-xl px-3 py-2.5 text-sm font-medium transition hover:bg-white/10 hover:text-[#FFAA45] ${label === 'About' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#E5E5E5]'}`}>{label}</a>)}</nav>
-          <a href={QUOTE_PATH} className="group relative isolate inline-flex min-h-[44px] items-center justify-center gap-2 overflow-hidden rounded-xl border border-[#FFAA45]/80 bg-gradient-to-br from-[#FFB34D] via-[#FF8500] to-[#F57200] px-3 py-1.5 text-left text-[#121212] shadow-[0_4px_20px_rgba(255,133,0,0.3)] transition duration-300 hover:shadow-[0_6px_28px_rgba(255,133,0,0.55)] motion-safe:hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFAA45]"><span aria-hidden="true" className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:translate-x-full" />
+          <a href="/pricing/#estimate" className="group relative isolate inline-flex min-h-[44px] items-center justify-center gap-2 overflow-hidden rounded-xl border border-[#FFAA45]/80 bg-gradient-to-br from-[#FFB34D] via-[#FF8500] to-[#F57200] px-3 py-1.5 text-left text-[#121212] shadow-[0_4px_20px_rgba(255,133,0,0.3)] transition duration-300 hover:shadow-[0_6px_28px_rgba(255,133,0,0.55)] motion-safe:hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFAA45]"><span aria-hidden="true" className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:translate-x-full" />
               <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#191919] text-[#FFAA45]"><Calculator className="h-4 w-4" aria-hidden="true" /></span>
               <span className="relative whitespace-nowrap"><span className="block text-sm font-extrabold leading-tight">Get a Quote</span></span>
               <ArrowUpRight aria-hidden="true" className="relative h-4 w-4 shrink-0 motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" /></a>
         </div>
-        <nav aria-label="Mobile page navigation" className="flex gap-2 overflow-x-auto border-t border-white/10 px-4 py-2 lg:hidden">{nav.map(([label,href]) => <a key={label} href={href} className={`whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold ${label === 'About' ? 'bg-[#FF8500]/15 text-[#FFAA45]' : 'text-[#D4D4D4]'}`}>{label}</a>)}</nav>
+        <MobileNavigation />
       </header>
       <main id="main-content">
         <div className="bg-[#121212] px-4 py-12 text-center text-white sm:py-16"><span className="inline-flex rounded-full border border-[#FF8500]/30 bg-[#FF8500]/10 px-4 py-2 text-xs font-bold uppercase tracking-widest text-[#FF8500]">Who We Are</span><h1 className="mt-5 text-4xl font-extrabold tracking-tight sm:text-6xl">About <span className="text-[#FF8500]">Learnify</span></h1><p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#D4D4D4] sm:text-base">Your reliable creative production partner.</p></div>
@@ -2247,8 +2256,8 @@ const AboutPage = () => {
                   </p>
                 </div>
 
-                <div className="mt-8 grid grid-cols-3 gap-2 sm:gap-4">
-                  {[["Narayanganj","Based in Bangladesh"],["5","Team members"],["5 years","Founder experience"]].map(([value,label]) => (<div key={label} className="min-w-0 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-3 sm:p-5"><p className="font-heading text-xl font-extrabold text-[#A64B00] sm:text-3xl">{value}</p><p className="mt-1 text-xs font-medium text-[#525252]">{label}</p></div>))}
+                <div className="mt-8 grid grid-cols-2 gap-2 sm:gap-4">
+                  {[["Narayanganj","Based in Bangladesh"],["5","Team members"],["5 years","Founder experience"]].map(([value,label]) => (<div key={label} className="first:col-span-2 min-w-0 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-3 sm:p-5"><p className="font-heading text-xl font-extrabold text-[#A64B00] sm:text-3xl">{value}</p><p className="mt-1 text-xs font-medium text-[#525252]">{label}</p></div>))}
                 </div>
                 <div className="mt-8 flex flex-wrap items-center gap-3">
                   <button
@@ -2606,7 +2615,7 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
     }
     const dur = Number(formData.duration);
     if (!validQuoteDuration(dur)) {
-      errors.duration = 'Please enter a duration between 0.5 and 600 minutes.';
+      errors.duration = 'Please enter a duration between 0.5 and 600 minutes with up to two decimal places.';
     }
     const qty = Number(formData.numberOfVideos);
     if (!validQuoteQuantity(qty)) {
@@ -2911,7 +2920,7 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
                   PROFESSIONAL VIDEO PRODUCTION &amp; EDITING AGENCY
                 </div>
 
-                <h1 className="mt-5 text-[2.5rem] font-extrabold leading-[1.04] tracking-tight text-white sm:text-6xl lg:text-[4.25rem]">
+                <h1 className="mt-5 text-[2.5rem] font-extrabold leading-[1.04] tracking-tight text-white sm:text-6xl lg:text-[3.75rem]">
                   Video Editing Agency
                   <br className="hidden sm:block" />
                   <span className="text-[#FF8500]"> for YouTube Creators</span>
@@ -3095,8 +3104,8 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
                   </p>
                 </div>
 
-                <div className="mt-8 grid grid-cols-3 gap-2 sm:gap-4">
-                  {[["Narayanganj","Based in Bangladesh"],["5","Team members"],["5 years","Founder experience"]].map(([value,label]) => (<div key={label} className="min-w-0 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-3 sm:p-5"><p className="font-heading text-xl font-extrabold text-[#A64B00] sm:text-3xl">{value}</p><p className="mt-1 text-xs font-medium text-[#525252]">{label}</p></div>))}
+                <div className="mt-8 grid grid-cols-2 gap-2 sm:gap-4">
+                  {[["Narayanganj","Based in Bangladesh"],["5","Team members"],["5 years","Founder experience"]].map(([value,label]) => (<div key={label} className="first:col-span-2 min-w-0 rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] p-3 sm:p-5"><p className="font-heading text-xl font-extrabold text-[#A64B00] sm:text-3xl">{value}</p><p className="mt-1 text-xs font-medium text-[#525252]">{label}</p></div>))}
                 </div>
                 <div className="mt-8 flex flex-wrap items-center gap-3">
                   <button
@@ -3394,6 +3403,7 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
                   <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#2A2A2A] px-6 py-4">
                     <button
                       type="button"
+                      aria-label={`Project Preview — ${project.title}`}
                       onClick={() => { trackEvent('portfolio_preview'); setSelectedProject(project); }}
                       className="inline-flex min-h-[42px] items-center gap-1.5 text-sm font-semibold text-white transition hover:text-[#FF8500]"
                     >
@@ -3673,7 +3683,7 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
                           type="number"
                           inputMode="decimal"
                           min="0.5"
-                          step="0.5"
+                          step="0.01"
                           value={calcDuration}
                           onChange={(e) => setCalcDuration(e.target.value)}
                           placeholder="20"
@@ -3681,7 +3691,7 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
                         />
                         {!calculatorSummary.isDurationValid && (
                           <p className="mt-1.5 text-xs text-amber-400" role="alert">
-                            Enter a duration between 0.5 and 600 minutes.
+                            Enter a duration between 0.5 and 600 minutes with up to two decimal places.
                           </p>
                         )}
                       </div>
@@ -3964,7 +3974,7 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
             </ol>
             <div className="mt-8 flex flex-col items-start justify-between gap-5 rounded-2xl border border-[#FF8500]/30 bg-[#FF8500]/5 p-6 sm:flex-row sm:items-center">
               <div><h3 className="text-lg font-bold">Ready to start your next video?</h3><p className="mt-1 text-sm text-[#BDBDBD]">Share your requirements with our creative team.</p></div>
-              <a href="#contact" className="group relative isolate inline-flex min-h-[60px] w-full shrink-0 items-center gap-3 overflow-hidden rounded-2xl border border-[#FFC078]/70 bg-gradient-to-br from-[#FFB34D] via-[#FF8500] to-[#ED7100] px-3 py-2.5 text-[#121212] shadow-[0_6px_24px_rgba(255,133,0,0.25)] transition-all duration-300 hover:shadow-[0_8px_30px_rgba(255,133,0,0.45)] motion-safe:hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:w-auto">
+              <a href="/pricing/#estimate" className="group relative isolate inline-flex min-h-[60px] w-full shrink-0 items-center gap-3 overflow-hidden rounded-2xl border border-[#FFC078]/70 bg-gradient-to-br from-[#FFB34D] via-[#FF8500] to-[#ED7100] px-3 py-2.5 text-[#121212] shadow-[0_6px_24px_rgba(255,133,0,0.25)] transition-all duration-300 hover:shadow-[0_8px_30px_rgba(255,133,0,0.45)] motion-safe:hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:w-auto">
                 <span aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:translate-x-full" />
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#171717] text-[#FFAA44]"><ArrowRight aria-hidden="true" className="h-5 w-5" /></span>
                 <span className="flex flex-1 flex-col text-left"><span className="text-[9px] font-extrabold uppercase tracking-widest">Let's create together</span><span className="text-sm font-extrabold">Start Your Project</span></span>
@@ -4322,7 +4332,7 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
                         max="600"
                         type="number"
                         min="0.5"
-                        step="0.5"
+                        step="0.01"
                         required
                         value={formData.duration}
                         onChange={(e) => handleFormChange('duration', e.target.value)}
@@ -4560,20 +4570,15 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
               <h3 className="text-xs font-bold uppercase tracking-widest text-[#FFAA45]">Services</h3>
               <ul className="mt-5 space-y-3 text-sm text-[#D4D4D4]">
                 {[
-                  'Professional Video Editing',
-                  'Complete Video Production',
-                  'Scriptwriting',
-                  'AI Voice-over',
-                  'Motion Graphics',
-                  'Sound Design'
-                ].map((service) => (
+                  ['Professional Video Editing','/youtube-video-editing/'],
+                  ['Complete Video Production','/complete-video-production/'],
+                  ['Scriptwriting','/services/#scriptwriting'],
+                  ['AI Voice-over','/services/#voice-over'],
+                  ['Motion Graphics','/services/#motion-graphics'],
+                  ['Sound Design','/services/#sound-design']
+                ].map(([service,href]) => (
                   <li key={service}>
-                    <a
-                      href="#services"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        scrollToSection('services');
-                      }}
+                    <a href={href}
                       className="inline-flex items-center gap-2 transition hover:text-[#FF8500] focus-visible:outline focus-visible:outline-[#FF8500]"
                     >
                       <span aria-hidden="true" className="text-[#FF8500]">›</span>{service}

@@ -1,3 +1,4 @@
+import { validQuoteDuration, validQuoteQuantity } from './quote.js';
 import {useState,useRef} from 'react';
 import {Menu,X,ArrowRight,Scissors,Clapperboard,Calculator,MessageCircle} from 'lucide-react';
 import './blog.css';
@@ -14,7 +15,7 @@ export function BlogHeader({logo}) {
         <span className="action ghost">{open?<X/>:<Menu/>} Menu</span>
       </button>
       <nav id="studio-menu" aria-label="Main navigation" className={(open?'grid':'hidden')+' w-full grid-cols-2 items-center gap-2 text-sm font-semibold lg:flex lg:w-auto'}>
-        {['Home','Services','Portfolio','Pricing','Team','Blog','Contact'].map(label=>
+        {['Home','About','Services','Portfolio','Pricing','Blog','Team','Contact'].map(label=>
           <a key={label} href={label==='Home'?'/':'/'+label.toLowerCase()+'/'} className={'action '+(label==='Contact'?'primary':label==='Blog'?'ghost':'navitem')}>{label}{label==='Contact'&&<ArrowRight/>}</a>)}
       </nav>
     </div>
@@ -24,17 +25,17 @@ export function BlogHeader({logo}) {
 export function Estimate({plan,guideUrl,buildWhatsAppLink}) {
   const [duration,setDuration]=useState(String(plan?.minutes||20));
   const [count,setCount]=useState(String(plan?.videos||1));
-  const valid=Number(duration)>=0.5 && Number(duration)<=600 && Number.isInteger(duration*2) && Number(count)>=1 && Number(count)<=100 && Number.isInteger(+count);
-  const totalMinutes=Number(duration)*Number(count);
+  const valid=validQuoteDuration(Number(duration)) && validQuoteQuantity(Number(count));
+  const totalMinutes=Number((Number(duration)*Number(count)).toFixed(2));
   return <aside id="estimate" className="studio-banner scroll-mt-6 rounded-3xl p-5 text-white sm:p-8">
     <p className="mb-3 flex items-center gap-2 text-sm font-bold text-orange-300"><Calculator size={19}/> Project estimate · USD</p>
     <h2 className="font-heading text-2xl font-bold">{plan?.note || 'Plan your next video.'}</h2>
     <div className="my-5 grid grid-cols-2 gap-3 text-sm font-semibold">
-      <label>Minutes per video<input className="estimate-input" type="number" min="0.5" max="600" step="0.5" value={duration} onChange={e=>setDuration(e.target.value)}/></label>
+      <label>Minutes per video<input className="estimate-input" type="number" min="0.5" max="600" step="0.01" value={duration} onChange={e=>setDuration(e.target.value)}/></label>
       <label>Videos<input className="estimate-input" type="number" min="1" max="100" step="1" value={count} onChange={e=>setCount(e.target.value)}/></label>
     </div>
     <div aria-live="polite" className="grid gap-4 sm:grid-cols-2">
-      {!valid ? <p className="col-span-full text-orange-200">Enter 0.5–600 minutes in half-minute steps and 1–100 whole videos.</p> :
+      {!valid ? <p className="col-span-full text-orange-200">Enter 0.5–600 minutes with up to two decimal places and 1–100 whole videos.</p> :
         (plan?.service==='production'?['production','editing']:['editing','production']).map((service,i)=>{
           const edit=service==='editing';
           const rate=edit?1:2;

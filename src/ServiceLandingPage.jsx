@@ -1,3 +1,4 @@
+import { BlogHeader } from './BlogControls.jsx';
 import { reading } from './guide-paths.js';
 import { posts, routePath } from './page-content.js';
 import React from 'react';
@@ -22,18 +23,7 @@ export default function ServiceLandingPage({ page, logo, analytics }) {
   return (
     <div className="min-h-screen bg-white text-[#121212] antialiased">
       <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-white focus:p-3">Skip to main content</a>
-      <header className="border-b border-[#FF8500]/30 bg-[#121212] text-white">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-4">
-          <a href="/" aria-label="Learnify Home" className="inline-flex rounded-lg bg-white px-3 py-2">{logo}</a>
-          <nav aria-label="Service navigation" className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold">
-            <a href="/services/" className="hover:underline">Services</a>
-            <a href="/portfolio/" className="hover:underline">Portfolio</a>
-            <a href="/pricing/" className="hover:underline">Pricing</a>
-            <a href="/blog/" className="hover:underline">Blog</a>
-            <a href="/contact/" className="hover:underline">Contact</a>
-          </nav>
-        </div>
-      </header>
+      <div className="studio-ui"><BlogHeader logo={logo}/></div>
       <main id="main-content">
         <section className="border-b border-orange-100 bg-[#FFF6EC] px-5 py-14 sm:py-20">
           <div className="mx-auto max-w-4xl">

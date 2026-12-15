@@ -118,7 +118,7 @@ export const commissioningGuides = {
       ],
       [
         "Normalize credits and minutes",
-        "Vidchops describes a credit system that treats long and short formats differently. When comparing any credit plan, write its current eligibility rules beside the length of your longest episode. If two camera angles or a particular export count change the credit requirement, calculate those separately. Compare against Learnify using the finished minutes of the same episodes, with the script and narration status held constant."
+        "A ten-credit plan covers five episodes if each episode consumes two credits. Check whether a longer cut would use an extra credit. When comparing any credit plan, write its current eligibility rules beside the length of your longest episode. If two camera angles or a particular export count change the credit requirement, calculate those separately. Compare against Learnify using the finished minutes of the same episodes, with the script and narration status held constant."
       ],
       [
         "Build a calendar before a spreadsheet",
@@ -183,10 +183,6 @@ export const commissioningGuides = {
       ]
     ],
     "sources": [
-      [
-        "https://vidchops.com/pricing-details/",
-        "Vidchops · Subscription pricing and credits"
-      ],
       [
         "https://support.google.com/youtube/answer/1270709",
         "YouTube · Schedule a release"

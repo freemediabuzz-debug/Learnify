@@ -17,9 +17,14 @@ body {
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
 
-/* Stable line wrapping in the hero even when the web fonts arrive late. */
-#home, #home h1, #home .font-heading {
-  font-family: system-ui, sans-serif;
+body {font-family: Inter, sans-serif;}
+h1,h2,h3,h4,h5,h6,.font-heading {font-family: Poppins, sans-serif;}
+h1 {text-wrap:balance; overflow-wrap:anywhere;}
+@media(max-width: 639px){
+  #home h1 {font-size:clamp(1.875rem,8vw,2.25rem)}
+  header a[href="/pricing/#estimate"] svg {display:none}
+  header a[href="/pricing/#estimate"] {padding-inline:12px;gap:0}
+  header a[href="/pricing/#estimate"] span:has(>svg){display:none}
 }
 /* Large step numerals on pale cards and on the featured dark card. */
 span[aria-hidden="true"].font-heading.text-5xl.absolute,
