@@ -78,17 +78,27 @@ export function GuidePage({ guide, logo, analytics }) {
             {guide.sections.map(([heading, copy]) => (
               <section key={heading}>
                 <h2 className="font-heading text-xl font-bold">{heading}</h2>
-                <p className="mt-2 leading-relaxed text-[#404040]">{copy}</p>
+                {copy.split('\n\n').map((line,i)=><p key={i} className="mt-3 leading-relaxed text-[#404040]">{line}</p>)}
               </section>
             ))}
+            {guide.grid && <div className="overflow-x-auto rounded-xl border border-neutral-200">
+              <table className="w-full text-left text-sm leading-relaxed">
+                <caption className="p-4 text-left text-lg font-bold">{guide.caption}</caption>
+                <thead className="bg-neutral-900 text-white"><tr>{guide.grid[0].map(h=><th key={h} scope="col" className="p-2 sm:p-4">{h}</th>)}</tr></thead>
+                <tbody>{guide.grid.slice(1).map(row=><tr key={row[0]} className="even:bg-orange-50">{row.map((value,i)=><td className="p-2 sm:p-4" key={i}>{value}</td>)}</tr>)}</tbody>
+              </table>
+            </div>}
             <section className="rounded-xl border border-orange-200 bg-[#FFF6EC] p-5">
               <h2 className="font-heading text-xl font-bold">Checklist for your handoff</h2>
               <ul className="mt-3 list-disc space-y-2 pl-5">{guide.template.map(item => <li key={item}>{item}</li>)}</ul>
             </section>
-            <EditorialLinks links={guide.links} />
+            {guide.grid ? <div className="flex flex-wrap items-center gap-5">
+              <a href={guide.links[0][0]} className="rounded-xl bg-[#ff9020] px-5 py-3 font-bold text-black hover:underline">{guide.links[0][1]} →</a>
+              <a className="font-bold text-[#994500] underline" href={guide.links[1][0]}>{guide.links[1][1]}</a>
+            </div> : <EditorialLinks links={guide.links} />}
             <ShareGuide guide={guide} />
             <h2 className="text-xl font-bold">More from Learnify</h2>
-            <EditorialLinks links={Object.entries(posts).filter(([,p])=>p!==guide).slice(0,2).map(([slug,p])=>[routePath(slug),p.heading])} />
+            <EditorialLinks links={Object.entries(posts).filter(([,p])=>p!==guide).sort(([a],[b])=>Number(b===guide.related)-Number(a===guide.related)).slice(0,2).map(([slug,p])=>[routePath(slug),p.heading])} />
           </div>
         </article>
       </main>

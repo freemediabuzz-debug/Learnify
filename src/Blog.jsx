@@ -63,6 +63,10 @@ export default function Blog({logo, analytics}) {
           <p className="mt-4">If you only have a topic, use the production checklist. Write down the question your video should answer, who will watch it and which sources need to appear on screen. Choose one person to approve the script before recording starts.</p>
           <p className="mt-4">For a series, estimate the finished length of each episode separately. A short introduction and a longer documentary can have very different footage needs. List any maps, archive clips or custom graphics alongside your target delivery dates so the team can quote for the whole series.</p>
         </section>
+        <details className="mt-6 rounded-xl bg-white p-5">
+          <summary className="cursor-pointer text-lg font-bold">Browse all {entries.length} guides</summary>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2">{entries.map(([slug,post])=><li key={slug}><a className="underline underline-offset-4" href={routePath(slug)}>{post.heading}</a></li>)}</ul>
+        </details>
         <aside className="mt-10 flex flex-wrap items-center justify-between gap-5 rounded-2xl bg-neutral-900 p-7 text-white">
           <h2 className="text-2xl font-bold">Planning your next video?</h2>
           <a href="/portfolio/" className="underline">See editing samples</a>

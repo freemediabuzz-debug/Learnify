@@ -140,7 +140,23 @@ for (const [slug, guide] of Object.entries(guides)) {
 if (missing.size) throw Error('Broken internal links:\n' + [...missing].join('\n'));
 console.log('Internal link audit: all ' + rendered.size + ' published pages and their anchors passed');
 
-const results = await Promise.all([...external].map(async url => {
+// Check share payloads locally. A build should never open a compose window.
+const shareTargets = new Map([
+  ['api.whatsapp.com/send', 'text'],
+  ['www.facebook.com/sharer/sharer.php', 'u'],
+  ['www.linkedin.com/sharing/share-offsite/', 'url']
+]);
+const publicLinks = [...external].filter(href => {
+  const url = new URL(href);
+  const key = shareTargets.get(url.hostname + url.pathname);
+  if (key) {
+    const target = new URL(url.searchParams.get(key));
+    if (target.origin !== base || !rendered.has(target.pathname)) throw Error('Invalid article share URL');
+    return false;
+  }
+  return !['wa.me','api.whatsapp.com','web.whatsapp.com'].includes(url.hostname);
+});
+const results = await Promise.all(publicLinks.map(async url => {
   try {
     const response = await fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(12000) });
     await response.body?.cancel();
