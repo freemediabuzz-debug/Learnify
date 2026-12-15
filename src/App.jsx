@@ -821,8 +821,10 @@ const FounderCVButton = () => {
   const url = import.meta.env.BASE_URL + 'Md_Shiam_Ahmed_CV.pdf';
   return (
     <>
-      <button ref={trigger} type="button" onClick={() => dialog.current?.showModal()} className="hero-credential">
-        <FileText size={16} aria-hidden="true" />View My CV
+      <button ref={trigger} type="button" onClick={() => dialog.current?.showModal()} aria-haspopup="dialog" className="hero-action hero-credential hero-cv">
+        <span className="hero-symbol" aria-hidden="true"><FileText size={21}/></span>
+        View My CV
+        <ArrowUpRight size={18} className="hero-arrow" aria-hidden="true" />
       </button>
       <dialog ref={dialog} onClose={() => trigger.current?.focus()} onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close(); }} aria-labelledby="founder-cv-title" className="fixed inset-0 m-auto max-h-[92dvh] w-[94vw] max-w-3xl overflow-y-auto rounded-2xl border border-[#333] bg-[#121212] p-4 text-white shadow-2xl backdrop:bg-black/80 sm:p-6">
         <div className="mb-4 flex items-center justify-between gap-3">
@@ -2950,22 +2952,78 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
                   #home .hero-copy :is(a,button):focus-visible {
                     outline:3px solid #ffad56;outline-offset:5px;
                   }
+                  #home .hero-actions {
+                    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+                    gap:14px 16px;margin-top:2rem;max-width:36rem;
+                  }
+                  #home .hero-action {
+                    position:relative;isolation:isolate;overflow:hidden;
+                    display:flex;align-items:center;gap:13px;padding:12px 19px 12px 13px;
+                    min-height:70px;border-radius:18px;border:1px solid #ffae56;
+                    font:700 17px/1.25 Inter,sans-serif;letter-spacing:-.025em;
+                    transition:transform .22s,box-shadow .22s,border-color .22s;
+                  }
+                  #home .hero-action .hero-symbol {
+                    display:grid;place-items:center;flex:none;width:42px;height:42px;
+                    border-radius:13px;background:#231910;color:#ffb45d;
+                    box-shadow:inset 0 1px 1px #ffffff30,0 3px 8px #0002;
+                  }
+                  #home .hero-action .hero-arrow {flex:none;margin-left:auto;transition:transform .22s}
+                  #home .hero-quote {
+                    background:linear-gradient(115deg,#ffbd64 0%,#ff992c 52%,#ff8412);
+                    color:#1b1004;box-shadow:inset 0 1px 0 #ffdb9e,0 6px 24px #ff830023;
+                  }
+                  #home .hero-work {
+                    color:#fff;background:linear-gradient(115deg,#402917,#211d1a 58%,#191817);
+                    border-color:#dd8b39;box-shadow:inset 0 1px 0 #ffffff1a;
+                  }
+                  #home .hero-work .hero-symbol {
+                    background:linear-gradient(135deg,#ffbd65,#ff8515);color:#21160b;
+                    border-radius:50%;box-shadow:0 0 0 4px #ff9a2621,inset 0 1px 0 #ffe0ac;
+                  }
+                  #home .hero-work .hero-symbol svg {margin-left:2px}
+                  #home .hero-work .hero-arrow {color:#ffb45d}
                   #home .hero-credential {
-                    display:inline-flex;align-items:center;gap:.45rem;min-height:44px;
-                    font-size:.8125rem;font-weight:500;color:#c9c9c9;transition:color .2s;
+                    min-height:58px;font-size:16px;font-weight:600;padding-block:10px;
+                    color:#fafafa;border-radius:15px;border-color:#ffffff36;
+                    background:linear-gradient(110deg,#292929,#1a1918);box-shadow:inset 0 1px 0 #ffffff0d;
                   }
-                  #home .hero-credential:hover {color:#ffad56}
-                  #home .hero-offers {display:grid;grid-template-columns:1fr 1fr;max-width:31rem}
-                  #home .hero-offers a {min-width:0;display:flex;flex-direction:column;gap:.3rem}
-                  #home .hero-offers a+a {border-left:1px solid #ffffff30;padding-left:clamp(.75rem,4cqw,1.75rem)}
+                  #home .hero-credential .hero-symbol {
+                    width:36px;height:36px;border-radius:11px;color:#78e2bd;background:#153d33;
+                    box-shadow:inset 0 0 0 1px #6ae8b635;
+                  }
+                  #home .hero-cv .hero-symbol {color:#a4ccff;background:#203454;box-shadow:inset 0 0 0 1px #a4ccff38}
+                  #home .hero-credential .hero-arrow {color:#ddd}
+                  #home .hero-action:is(:hover,:focus-visible) {
+                    border-color:#ffc275;box-shadow:0 6px 24px #ff8c0026;transform:translateY(-3px);
+                  }
+                  #home .hero-action:is(:hover,:focus-visible) .hero-arrow {transform:translateX(3px)}
+                  #home .hero-action:active {transform:scale(.98)}
+                  @media (prefers-reduced-motion:no-preference) {
+                    #home .hero-action::before {
+                      content:var(--tw-content);position:absolute;inset:0;z-index:-1;pointer-events:none;
+                      background:linear-gradient(110deg,transparent 30%,#ffffff30,transparent 70%);
+                      transform:translateX(-110%);transition:transform .55s;
+                    }
+                    #home .hero-action:hover::before {transform:translateX(110%)}
+                  }
+                  @media (prefers-reduced-motion:reduce) {
+                    #home .hero-actions .hero-action,#home .hero-action .hero-arrow {transform:none;transition:none}
+                  }
+                  @container (max-width: 34rem) {
+                    #home .hero-actions {gap:12px}
+                    #home .hero-action {padding-inline:12px;gap:9px;font-size:15px}
+                    #home .hero-action .hero-arrow {display:none}
+                  }
                   @container (max-width: 27rem) {
-                    #home .hero-actions { display:grid;grid-template-columns:1fr 1fr;gap:.625rem }
-                    #home .hero-actions :is(a,button) {padding-inline:.35rem;font-size:.8125rem;gap:.375rem}
-                    #home .hero-offers a {font-size:.8125rem}
-                  }
-                  @container (max-width: 20rem) {
-                    #home .hero-offers a {font-size:.75rem}
-                    #home .hero-offers a svg,#home .hero-actions svg {display:none}
+                    #home .hero-actions {gap:10px;margin-top:1.5rem}
+                    #home .hero-action {
+                      flex-direction:column;justify-content:center;text-align:center;gap:9px;
+                      padding:14px 4px;font-size:clamp(13px,4.15cqw,16px);border-radius:15px;
+                    }
+                    #home .hero-credential {font-size:clamp(13px,4cqw,15px);padding-block:12px}
+                    #home .hero-action .hero-symbol {width:36px;height:36px}
+                    #home .hero-credential .hero-symbol {width:31px;height:31px}
                   }
                 `}</style>
                 <div className="hero-copy">
@@ -2979,34 +3037,22 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
                   <p className="mt-5 max-w-[54ch] text-base leading-[1.7] text-[#CECECE] sm:text-lg">
                     We edit documentaries and faceless YouTube videos. Send your script and voice-over, or give us a topic and we’ll handle the full production.
                   </p>
-                  <div className="hero-offers mt-7 text-sm">
-                    {[
-                      ['Video editing', '/youtube-video-editing/', 1],
-                      ['Full production', '/complete-video-production/', 2]
-                    ].map(([label, href, rate]) => (
-                      <a key={href} href={href} className="group rounded-sm" aria-label={label + ' from US$' + rate + ' per finished minute'}>
-                        <span className="flex items-center gap-1.5 font-semibold text-white transition-colors group-hover:text-orange-300">
-                          {label}<ArrowUpRight size={14} className="text-[#FFAD59] motion-safe:transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-                        </span>
-                        <span className="flex flex-wrap items-baseline gap-x-1 text-xs text-neutral-300 sm:text-sm">
-                          From <strong className="text-lg font-bold text-[#FFAD59] sm:text-xl">${rate}</strong> per minute
-                        </span>
-                      </a>
-                    ))}
-                  </div>
-                  <div className="hero-actions mt-8 flex flex-wrap gap-4">
-                    <a href="/pricing/#estimate" className="group inline-flex min-h-[52px] items-center justify-center gap-3 rounded-xl bg-[#FF961F] px-7 text-base font-bold text-[#171009] shadow-[0_6px_24px_#ff85001c] transition hover:bg-[#FFAD50] motion-safe:hover:-translate-y-0.5">
-                      Get a Quote <ArrowRight size={18} aria-hidden="true" className="motion-safe:transition-transform group-hover:translate-x-1" />
+                  <div className="hero-actions">
+                    <a href="/pricing/#estimate" className="hero-action hero-quote">
+                      <span className="hero-symbol" aria-hidden="true"><Calculator size={23}/></span>
+                      Get a Quote
+                      <ArrowRight size={21} className="hero-arrow" aria-hidden="true" />
                     </a>
-                    <button type="button" onClick={() => window.location.assign('/portfolio/')} className="group inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-xl border border-white/30 bg-white/[.035] px-6 text-base font-semibold text-white transition hover:border-orange-300 hover:bg-white/10 motion-safe:hover:-translate-y-0.5">
-                      <Play size={16} fill="currentColor" className="text-orange-300" aria-hidden="true" />Explore Our Work
+                    <button type="button" onClick={() => window.location.assign('/portfolio/')} className="hero-action hero-work">
+                      <span className="hero-symbol" aria-hidden="true"><Play size={19} fill="currentColor"/></span>
+                      Explore Our Work
+                      <ArrowUpRight size={21} className="hero-arrow" aria-hidden="true" />
                     </button>
-                  </div>
-                  <div className="mt-3 flex flex-wrap items-center gap-x-5">
-                    <button type="button" onClick={() => document.getElementById('trade-license-dialog')?.showModal()} className="hero-credential">
-                      <ShieldCheck size={16} aria-hidden="true" />View Trade License
+                    <button type="button" aria-haspopup="dialog" onClick={() => document.getElementById('trade-license-dialog')?.showModal()} className="hero-action hero-credential">
+                      <span className="hero-symbol" aria-hidden="true"><ShieldCheck size={22}/></span>
+                      View Trade License
+                      <ArrowUpRight size={18} className="hero-arrow" aria-hidden="true" />
                     </button>
-                    <span aria-hidden="true" className="h-3 w-px bg-white/25" />
                     <FounderCVButton />
                   </div>
                 </div>
