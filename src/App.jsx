@@ -357,6 +357,14 @@ const PORTFOLIO_PROJECTS = [
  * VERIFIED SERVICES, PRICING, TEAM, PROCESS & FAQ DATA
  * ============================================================================
  */
+function retryProjectImage({ currentTarget: image }) {
+  if (image.src.startsWith('https://i.ytimg.com/vi/')) {
+    image.src = image.src.replace('https://i.ytimg.com/', 'https://img.youtube.com/');
+  } else {
+    image.style.display = 'none';
+  }
+}
+
 const SERVICE_PACKAGES = [
   {
     id: 'editing',
@@ -1273,7 +1281,7 @@ const PortfolioPage = () => {
                   {[PORTFOLIO_PROJECTS[0], PORTFOLIO_PROJECTS[6], PORTFOLIO_PROJECTS[9]].map(project => (
                     <button key={project.id} type="button" onClick={() => { trackEvent('portfolio_preview'); setSelectedProject(project); }} className="group overflow-hidden rounded-2xl border border-[#383838] bg-[#121212] text-left transition hover:border-[#FF8500] motion-safe:hover:-translate-y-1 focus-visible:ring-2 focus-visible:ring-[#FF8500]">
                       <div className="relative aspect-video overflow-hidden bg-[#242424]">
-                        <img src={project.thumbnail} alt={project.title || "Video project preview"} loading="lazy" decoding="async" onError={e => { e.currentTarget.hidden = true; }} className="absolute inset-0 h-full w-full object-cover transition duration-500 motion-safe:group-hover:scale-105" />
+                        <img src={project.thumbnail} alt={project.title || "Video project preview"} loading="lazy" decoding="async" onError={retryProjectImage} className="absolute inset-0 h-full w-full object-cover transition duration-500 motion-safe:group-hover:scale-105" />
                         <span className="absolute inset-0 flex items-center justify-center"><span className="rounded-full bg-[#FF8500] p-3 text-[#121212]"><Play className="h-5 w-5 fill-current" /></span></span>
                       </div>
                       <span className="block px-4 pt-4 text-xs font-bold uppercase tracking-wider text-[#FF8500]">{project.platform} · Featured</span><span className="block p-4 pt-2 text-base font-bold text-white">{project.title}</span>
@@ -1292,8 +1300,8 @@ const PortfolioPage = () => {
                 >
                   <div>
                     <button type="button" onClick={() => { trackEvent('portfolio_preview'); setSelectedProject(project); }} aria-label={`Video preview ${project.category} ${project.platform} — ${project.title}`} className="relative block aspect-video w-full overflow-hidden border-b border-[#333333] bg-[#242424] text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#FF8500] focus-visible:outline-offset-[-3px]">
-                      <span className="absolute inset-0 flex items-center justify-center text-sm text-[#D4D4D4]">Video preview</span>{' '}
-                      {project.thumbnail && <img src={project.thumbnail} alt={project.title || "Video project preview"} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={e => { e.currentTarget.hidden = true; }} className="absolute inset-0 h-full w-full object-cover opacity-0 transition duration-300 motion-safe:group-hover:scale-105" onLoad={e => { e.currentTarget.classList.remove('opacity-0'); }} />}
+                      <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-br from-[#583214] via-[#211c18] to-[#121212]"><Film className="absolute bottom-4 left-4 h-8 w-8 text-[#FF8500]" /></span>
+                      {project.thumbnail && <img src={project.thumbnail} alt={project.title || "Video project preview"} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={retryProjectImage} className="absolute inset-0 h-full w-full object-cover transition duration-300 motion-safe:group-hover:scale-105" />}
                       <span className="absolute left-3 top-3 rounded-full bg-[#121212]/90 px-3 py-1 text-xs font-semibold text-white">{project.category}</span>{' '}
                       <span className="absolute right-3 top-3 rounded-full bg-[#121212]/90 px-3 py-1 text-xs font-medium text-white">{project.platform}</span>
                       <span className="absolute inset-0 flex items-center justify-center"><span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#FF8500] text-[#121212] shadow-lg transition group-hover:bg-[#ff9624]"><Play className="ml-0.5 h-6 w-6 fill-current" /></span></span>
@@ -3473,7 +3481,7 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
                   {[PORTFOLIO_PROJECTS[0], PORTFOLIO_PROJECTS[6], PORTFOLIO_PROJECTS[9]].map(project => (
                     <button key={project.id} type="button" onClick={() => { trackEvent('portfolio_preview'); setSelectedProject(project); }} className="group overflow-hidden rounded-2xl border border-[#383838] bg-[#121212] text-left transition hover:border-[#FF8500] motion-safe:hover:-translate-y-1 focus-visible:ring-2 focus-visible:ring-[#FF8500]">
                       <div className="relative aspect-video overflow-hidden bg-[#242424]">
-                        <img src={project.thumbnail} alt={project.title || "Video project preview"} loading="lazy" decoding="async" onError={e => { e.currentTarget.hidden = true; }} className="absolute inset-0 h-full w-full object-cover transition duration-500 motion-safe:group-hover:scale-105" />
+                        <img src={project.thumbnail} alt={project.title || "Video project preview"} loading="lazy" decoding="async" onError={retryProjectImage} className="absolute inset-0 h-full w-full object-cover transition duration-500 motion-safe:group-hover:scale-105" />
                         <span className="absolute inset-0 flex items-center justify-center"><span className="rounded-full bg-[#FF8500] p-3 text-[#121212]"><Play className="h-5 w-5 fill-current" /></span></span>
                       </div>
                       <span className="block px-4 pt-4 text-xs font-bold uppercase tracking-wider text-[#FF8500]">{project.platform} · Featured</span><span className="block p-4 pt-2 text-base font-bold text-white">{project.title}</span>
@@ -3492,8 +3500,8 @@ export default function App({ initialPath = typeof window === 'undefined' ? '/' 
                 >
                   <div>
                     <button type="button" onClick={() => { trackEvent('portfolio_preview'); setSelectedProject(project); }} aria-label={`Video preview ${project.category} ${project.platform} — ${project.title}`} className="relative block aspect-video w-full overflow-hidden border-b border-[#333333] bg-[#242424] text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#FF8500] focus-visible:outline-offset-[-3px]">
-                      <span className="absolute inset-0 flex items-center justify-center text-sm text-[#D4D4D4]">Video preview</span>{' '}
-                      {project.thumbnail && <img src={project.thumbnail} alt={project.title || "Video project preview"} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={e => { e.currentTarget.hidden = true; }} className="absolute inset-0 h-full w-full object-cover opacity-0 transition duration-300 motion-safe:group-hover:scale-105" onLoad={e => { e.currentTarget.classList.remove('opacity-0'); }} />}
+                      <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-br from-[#583214] via-[#211c18] to-[#121212]"><Film className="absolute bottom-4 left-4 h-8 w-8 text-[#FF8500]" /></span>
+                      {project.thumbnail && <img src={project.thumbnail} alt={project.title || "Video project preview"} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={retryProjectImage} className="absolute inset-0 h-full w-full object-cover transition duration-300 motion-safe:group-hover:scale-105" />}
                       <span className="absolute left-3 top-3 rounded-full bg-[#121212]/90 px-3 py-1 text-xs font-semibold text-white">{project.category}</span>{' '}
                       <span className="absolute right-3 top-3 rounded-full bg-[#121212]/90 px-3 py-1 text-xs font-medium text-white">{project.platform}</span>
                       <span className="absolute inset-0 flex items-center justify-center"><span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#FF8500] text-[#121212] shadow-lg transition group-hover:bg-[#ff9624]"><Play className="ml-0.5 h-6 w-6 fill-current" /></span></span>
